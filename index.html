@@ -1,0 +1,3394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英作文・完全制覇トレーニング (Chapter 7 & 8 本番完全対応版)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #f8fafc;
+    }
+    .red-sheet-active .secret-text {
+      color: transparent !important;
+      background-color: #fecdd3 !important;
+      border-radius: 4px;
+      user-select: none;
+      transition: all 0.2s;
+    }
+    .red-sheet-active .secret-text:hover,
+    .red-sheet-active .secret-text.revealed {
+      color: inherit !important;
+      background-color: #fef08a !important;
+    }
+    .bracket-tag {
+      color: #0284c7;
+      font-weight: 600;
+      background-color: #e0f2fe;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+    .paren-tag {
+      color: #64748b;
+      background-color: #f1f5f9;
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+    .exam-underline {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: #334155;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="bg-indigo-600 text-white font-bold px-2.5 py-1 rounded-lg text-sm tracking-wider shadow-sm">完全制覇</span>
+        <h1 class="text-base md:text-xl font-bold tracking-tight">動詞の語法(SVOC)・関係詞 全別解＆本番完全対応マスター</h1>
+        <a href="code_artifact.html" class="text-xs bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 px-2.5 py-1 rounded-full transition">
+          ◀ 前回範囲 (Ch.5 & 6)
+        </a>
+      </div>
+
+      <!-- Overall Progress & Controls -->
+      <div class="flex items-center gap-3 text-sm">
+        <div class="flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+          <span class="text-slate-400 text-xs">総制覇率:</span>
+          <div class="w-24 sm:w-32 bg-slate-700 h-2.5 rounded-full overflow-hidden">
+            <div id="overall-progress-bar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="overall-progress-text" class="font-mono font-bold text-emerald-400">0%</span>
+        </div>
+        <button id="reset-progress-btn" class="text-xs text-slate-400 hover:text-rose-400 transition px-2 py-1 rounded border border-slate-700 hover:border-rose-400">
+          記録リセット
+        </button>
+      </div>
+    </div>
+
+    <!-- Mode Selector Tabs -->
+    <div class="bg-slate-800 border-t border-slate-700">
+      <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto no-scrollbar">
+        <button data-mode="chunk" class="mode-tab flex-shrink-0 px-4 py-2.5 text-sm font-medium border-b-2 border-indigo-400 text-indigo-300 bg-slate-900/50 transition">
+          ① 本番Q2対策：穴埋め＆【指定語句】
+        </button>
+        <button data-mode="full" class="mode-tab flex-shrink-0 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white transition">
+          ② 全別解コンプリート入力
+        </button>
+        <button data-mode="jp" class="mode-tab flex-shrink-0 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white transition">
+          ③ 英文和訳（一言一句一致）
+        </button>
+        <button data-mode="corr" class="mode-tab flex-shrink-0 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white transition">
+          ④ 本番Q1対策：誤文訂正
+        </button>
+        <button data-mode="study" class="mode-tab flex-shrink-0 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white transition">
+          ⑤ 全別解・言い換え暗記シート
+        </button>
+        <button data-mode="mock" class="mode-tab flex-shrink-0 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-amber-300 hover:text-amber-200 transition">
+          ⑥ 実戦模擬テスト (Part 2 本番演習)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <div class="max-w-7xl mx-auto w-full flex-1 flex flex-col md:flex-row gap-6 p-4">
+
+    <!-- Left Sidebar: Chapter & Question List -->
+    <aside id="sidebar-panel" class="w-full md:w-76 lg:w-80 flex-shrink-0 flex flex-col gap-4">
+      <!-- Chapter Filter -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3 space-y-2.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">対象チャプター</label>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="chap-btn-all" onclick="setChapterFilter('all')" class="chap-btn col-span-2 py-1.5 px-3 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm">すべて表示 (Ch.7 & 8)</button>
+            <button id="chap-btn-7" onclick="setChapterFilter(7)" class="chap-btn py-1.5 px-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">7 動詞の語法</button>
+            <button id="chap-btn-8" onclick="setChapterFilter(8)" class="chap-btn py-1.5 px-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">8 関係詞</button>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+          <label class="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none">
+            <input id="unmastered-only-chk" type="checkbox" onchange="toggleUnmasteredFilter()" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+            未制覇の問題のみ表示
+          </label>
+          <button onclick="toggleMobileList()" class="md:hidden text-xs font-bold text-indigo-600">リスト開閉</button>
+        </div>
+      </div>
+
+      <!-- Question Navigation List -->
+      <div id="question-list-card" class="bg-white rounded-xl shadow-sm border border-slate-200 flex-1 flex flex-col overflow-hidden max-h-[50vh] md:max-h-[calc(100vh-260px)]">
+        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+          <span class="font-bold text-xs text-slate-600">問題リスト</span>
+          <span id="question-count-badge" class="text-xs bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full font-mono">20問</span>
+        </div>
+        <div id="question-list" class="divide-y divide-slate-100 overflow-y-auto flex-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="flex-1 flex flex-col gap-4 min-w-0">
+      <div id="workspace-container" class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 md:p-6 flex-1 flex flex-col justify-between">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="modal-overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">確認</h3>
+      <p id="modal-msg" class="text-sm text-slate-600 mb-6">学習記録をリセットしますか？</p>
+      <div class="flex justify-end gap-3">
+        <button id="modal-cancel" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">キャンセル</button>
+        <button id="modal-ok" class="px-4 py-2 rounded-lg text-sm font-medium bg-rose-600 text-white hover:bg-rose-700">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 完全データベース (Chapters 7 & 8: 202612091558.pdf 全文完全準拠)
+    // =========================================================================
+    const CORRECTIONS_DATA = [
+      // Chapter 7 EXERCISES A-1
+      {
+        id: "c7-a1-1",
+        chapter: 7,
+        num: "(1)",
+        jp: "そのとき，私は男がその建物から出てくるのを見た。",
+        sentence: "I [came] out of the building at the time.",
+        fullSentence: "I saw a man [came] out of the building at the time.",
+        examParts: [
+          { pre: "I ", letter: "ア", text: "saw" },
+          { pre: " a man ", letter: "イ", text: "came" },
+          { pre: " ", letter: "ウ", text: "out of" },
+          { pre: " the building ", letter: "エ", text: "at the time" }
+        ],
+        noErrorLetter: "オ",
+        answerLetter: "イ",
+        before: "came",
+        after: "come / coming",
+        accepted: ["come", "coming", "come / coming", "coming / come"],
+        correctSentence: "I saw a man come [coming] out of the building at the time.",
+        note: "知覚動詞 see + O + 原形不定詞 (come) または現在分詞 (coming) を用いる。過去形 came は不可。"
+      },
+      {
+        id: "c7-a1-2",
+        chapter: 7,
+        num: "(2)",
+        jp: "今朝，私はタクミが電話で流暢に英語を話しているのを聞いた。",
+        fullSentence: "This morning I heard Takumi [spoke] English fluently on his phone.",
+        examParts: [
+          { pre: "This morning I ", letter: "ア", text: "heard" },
+          { pre: " Takumi ", letter: "イ", text: "spoke" },
+          { pre: " English ", letter: "ウ", text: "fluently" },
+          { pre: " ", letter: "エ", text: "on his phone" }
+        ],
+        noErrorLetter: "オ",
+        answerLetter: "イ",
+        before: "spoke",
+        after: "speaking / speak",
+        accepted: ["speaking", "speak", "speaking / speak", "speak / speaking"],
+        correctSentence: "This morning I heard Takumi speaking [speak] English fluently on his phone.",
+        note: "知覚動詞 hear + O + 現在分詞 (speaking) または原形不定詞 (speak) を用いる。過去形 spoke は不可。"
+      },
+      {
+        id: "c7-a1-3",
+        chapter: 7,
+        num: "(3)",
+        jp: "彼の手助けのおかげで，私は宿題をより早く終えることができた。",
+        fullSentence: "His help enabled me [finish] my homework sooner.",
+        examParts: [
+          { pre: "His help ", letter: "ア", text: "enabled" },
+          { pre: " me ", letter: "イ", text: "finish" },
+          { pre: " my homework ", letter: "ウ", text: "sooner" }
+        ],
+        noErrorLetter: "エ",
+        answerLetter: "イ",
+        before: "finish",
+        after: "to finish",
+        accepted: ["to finish"],
+        correctSentence: "His help enabled me to finish my homework sooner.",
+        note: "enable + O + to do（Oが〜するのを可能にする）の語法をとるため to 不定詞にする。"
+      },
+      {
+        id: "c7-a1-4",
+        chapter: 7,
+        num: "(4)",
+        jp: "私は今日，バスの定期券を更新してもらった。",
+        fullSentence: "I had my bus pass [renew] today.",
+        examParts: [
+          { pre: "I ", letter: "ア", text: "had" },
+          { pre: " my bus pass ", letter: "イ", text: "renew" },
+          { pre: " ", letter: "ウ", text: "today" }
+        ],
+        noErrorLetter: "エ",
+        answerLetter: "イ",
+        before: "renew",
+        after: "renewed",
+        accepted: ["renewed"],
+        correctSentence: "I had my bus pass renewed today.",
+        note: "使役動詞 have + O + 過去分詞。O（my bus pass）は「更新される」受動関係なので過去分詞 renewed にする。"
+      },
+      {
+        id: "c7-a1-5",
+        chapter: 7,
+        num: "(5)",
+        jp: "インターンシップは実用的な経験を得るのに役立つ。",
+        fullSentence: "An internship helps you [gaining] practical experience.",
+        examParts: [
+          { pre: "An internship ", letter: "ア", text: "helps" },
+          { pre: " you ", letter: "イ", text: "gaining" },
+          { pre: " ", letter: "ウ", text: "practical" },
+          { pre: " experience", letter: null, text: "" }
+        ],
+        noErrorLetter: "エ",
+        answerLetter: "イ",
+        before: "gaining",
+        after: "(to) gain",
+        accepted: ["gain", "to gain", "(to) gain"],
+        correctSentence: "An internship helps you (to) gain practical experience.",
+        note: "help + O + (to) do の語法をとるため gain または to gain にする。動名詞 gaining は不可。"
+      },
+      // Chapter 8 EXERCISES A-1
+      {
+        id: "c8-a1-1",
+        chapter: 8,
+        num: "(1)",
+        jp: "このごろでは，ペットと一緒に入れる場所が人気になっている。",
+        fullSentence: "Nowadays, places [where] can be entered with pets are becoming popular.",
+        examParts: [
+          { pre: "Nowadays, places ", letter: "ア", text: "where" },
+          { pre: " ", letter: "イ", text: "can be entered" },
+          { pre: " ", letter: "ウ", text: "with pets" },
+          { pre: " ", letter: "エ", text: "are becoming" },
+          { pre: " popular", letter: null, text: "" }
+        ],
+        noErrorLetter: "オ",
+        answerLetter: "ア",
+        before: "where",
+        after: "that [which]",
+        accepted: ["that", "which", "that [which]", "that / which"],
+        correctSentence: "Nowadays, places that [which] can be entered with pets are becoming popular.",
+        note: "後ろに動詞 can be entered が続き主語が欠けているため，関係副詞 where ではなく主格の関係代名詞 that [which] を用いる。"
+      },
+      {
+        id: "c8-a1-2",
+        chapter: 8,
+        num: "(2)",
+        jp: "ジムが私たちに教えてくれたレストランに行くのはどうですか。",
+        fullSentence: "What do you say to going to [the restaurant Jim told us]?",
+        examParts: [
+          { pre: "What do you ", letter: "ア", text: "say to" },
+          { pre: " ", letter: "イ", text: "going to" },
+          { pre: " ", letter: "ウ", text: "the restaurant Jim told us" }
+        ],
+        endPunct: "?",
+        noErrorLetter: "エ",
+        answerLetter: "ウ",
+        before: "the restaurant Jim told us",
+        after: "the restaurant (that / which) Jim told us about",
+        accepted: [
+          "the restaurant Jim told us about",
+          "the restaurant that Jim told us about",
+          "the restaurant which Jim told us about",
+          "told us about"
+        ],
+        correctSentence: "What do you say to going to the restaurant (that / which) Jim told us about?",
+        note: "「人に〜のことを話す・教える」は tell + 人 + about ~ なので末尾に前置詞 about が必要。"
+      },
+      {
+        id: "c8-a1-3",
+        chapter: 8,
+        num: "(3)",
+        jp: "言語を話すことは，人間が互いに意思疎通する最も重要な方法の1つである。",
+        fullSentence: "Speaking a language is one of the most important ways [how] humans communicate with each other.",
+        examParts: [
+          { pre: "Speaking a language is one of ", letter: "ア", text: "the most important ways" },
+          { pre: " ", letter: "イ", text: "how" },
+          { pre: " humans ", letter: "ウ", text: "communicate with" },
+          { pre: " ", letter: "エ", text: "each other" }
+        ],
+        noErrorLetter: "オ",
+        answerLetter: "イ",
+        before: "how",
+        after: "howを削除 / in which / that",
+        accepted: ["in which", "that", "howを削除", "削除", "削除する", "(削除)", "×", "delete"],
+        allowDeleteHelper: true,
+        correctSentence: "Speaking a language is one of the most important ways (in which / that) humans communicate with each other.",
+        note: "先行詞 the way(s) と関係副詞 how は並べて使えないため，how を削除するか，in which または that に変える。"
+      },
+      {
+        id: "c8-a1-4",
+        chapter: 8,
+        num: "(4)",
+        jp: "ウィリアムがあなたにそんなひどいことを言ったなんて信じられない。",
+        fullSentence: "I cannot believe [what] William said such a cruel thing to you.",
+        examParts: [
+          { pre: "I cannot believe ", letter: "ア", text: "what" },
+          { pre: " William ", letter: "イ", text: "said" },
+          { pre: " ", letter: "ウ", text: "such a cruel thing" },
+          { pre: " ", letter: "エ", text: "to you" }
+        ],
+        noErrorLetter: "オ",
+        answerLetter: "ア",
+        before: "what",
+        after: "that",
+        accepted: ["that"],
+        correctSentence: "I cannot believe that William said such a cruel thing to you.",
+        note: "後ろの節（William said such a cruel thing to you）は完全な文なので，関係代名詞 what ではなく接続詞 that を用いる。"
+      },
+      {
+        id: "c8-a1-5",
+        chapter: 8,
+        num: "(5)",
+        jp: "多様な民族集団がいるニューヨーク市はとても刺激的だ。",
+        fullSentence: "New York [City where] there are a variety of ethnic [groups is] very exciting.",
+        examParts: [
+          { pre: "New York ", letter: "ア", text: "City where there are a variety of ethnic groups is" },
+          { pre: " ", letter: "イ", text: "very" },
+          { pre: " ", letter: "ウ", text: "exciting" }
+        ],
+        noErrorLetter: "エ",
+        answerLetter: "ア",
+        before: "City where ... groups is",
+        multiBefore: ["City where", "groups is"],
+        after: "City, where と groups, is",
+        accepted: [
+          "City, where / groups, is",
+          "City, where と groups, is",
+          "City, where, groups, is",
+          "City, where there are a variety of ethnic groups, is",
+          "City, where ... groups, is"
+        ],
+        commaHint: "「City, where / groups, is」または全文「City, where there are a variety of ethnic groups, is」で入力",
+        correctSentence: "New York City, where there are a variety of ethnic groups, is very exciting.",
+        note: "固有名詞（New York City）を先行詞とする場合は非制限用法にするため，City と where の間，および groups と is の間にコンマを入れる。"
+      }
+    ];
+
+    const QUESTIONS_DATA = [
+      // ==================== CHAPTER 7: EXERCISES A - 2 ====================
+      {
+        id: "c7-a2-1",
+        chapter: 7,
+        section: "EXERCISES A - 2",
+        num: "(1)",
+        jp: "このごろでは，通りや広場で遊んでいる子どもたちの姿を見ることはめったにありません。",
+        answers: [
+          {
+            label: "解答",
+            raw: "Nowadays [These days] (,) you rarely [hardly ever / seldom] see children playing [play] on [in] the street(s) or in (the) parks.",
+            tpl: "{{Nowadays|These days}}{{|,}} you {{rarely|hardly ever|seldom}} see children {{playing|play}} {{on|in}} the {{street|streets}} or in {{|the}} parks.",
+            hint: "Nowadays + rarely see O doing [do] 構文",
+            kw: "rarely / children / park",
+            parts: [
+              { pre: "", target: "Nowadays", post: "," },
+              { pre: "you ", target: "rarely see children playing on the streets or in parks", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "Nowadays(,) children are rarely seen playing [to play] in the streets or parks.",
+            tpl: "Nowadays{{|,}} children are rarely seen {{playing|to play}} in the streets or parks.",
+            hint: "受動態 children are rarely seen playing [to play] 構文",
+            kw: "Nowadays / seen / park",
+            parts: [
+              { pre: "", target: "Nowadays", post: "," },
+              { pre: "children ", target: "are rarely seen playing in the streets or parks", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "Nowadays(,) it is unusual [uncommon / not usual / not common] to see children playing on the streets and in (the) parks.",
+            tpl: "Nowadays{{|,}} it is {{unusual|uncommon|not usual|not common}} to see children playing on the streets and in {{|the}} parks.",
+            hint: "形式主語 It is unusual to see O doing 構文",
+            kw: "unusual / see / playing",
+            parts: [
+              { pre: "", target: "Nowadays", post: "," },
+              { pre: "it ", target: "is unusual to see children playing on the streets and in parks", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c7-a2-2",
+        chapter: 7,
+        section: "EXERCISES A - 2",
+        num: "(2)",
+        jp: "お金をたくさん持つことが必ずしも幸福を約束するとはかぎりません。",
+        answers: [
+          {
+            label: "解答",
+            raw: "Having a lot of money does not always [necessarily] make you happy.",
+            tpl: "Having a lot of money does not {{always|necessarily}} make you happy.",
+            hint: "動名詞主語 + 部分否定 not always + make O C",
+            kw: "Having / always / make",
+            parts: [
+              { pre: "", target: "Having a lot of money does not always make you happy", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "Even if you are rich [wealthy / well-off], you are not always [necessarily] happy.",
+            tpl: "Even if you are {{rich|wealthy|well-off}}, you are not {{always|necessarily}} happy.",
+            hint: "Even if ~ + 部分否定",
+            kw: "Even if / rich / always",
+            parts: [
+              { pre: "", target: "Even if you are rich", post: "," },
+              { pre: "you ", target: "are not always happy", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "However [No matter how] much money you have, you are not always [necessarily] happy.",
+            tpl: "{{However|No matter how}} much money you have, you are not {{always|necessarily}} happy.",
+            hint: "譲歩 However [No matter how] much money you have",
+            kw: "However / money / always",
+            parts: [
+              { pre: "", target: "However much money you have", post: "," },
+              { pre: "you ", target: "are not always happy", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "Those who have a lot of money are not always [necessarily] happy.",
+            tpl: "Those who have a lot of money are not {{always|necessarily}} happy.",
+            hint: "Those who ~ を主語にした部分否定",
+            kw: "Those / money / always",
+            parts: [
+              { pre: "Those who ", target: "have a lot of money are not always happy", post: "." }
+            ]
+          },
+          {
+            label: "別解4",
+            raw: "Being rich [wealthy / well-off] does not always [necessarily] bring you happiness.",
+            tpl: "Being {{rich|wealthy|well-off}} does not {{always|necessarily}} bring you happiness.",
+            hint: "動名詞主語 Being rich + bring you happiness",
+            kw: "Being / bring / happiness",
+            parts: [
+              { pre: "", target: "Being rich does not always bring you happiness", post: "." }
+            ]
+          },
+          {
+            label: "別解5",
+            raw: "Being rich [wealthy / well-off] does not always [necessarily] lead to [guarantee] happiness.",
+            tpl: "Being {{rich|wealthy|well-off}} does not {{always|necessarily}} {{lead to|guarantee}} happiness.",
+            hint: "動名詞主語 Being rich + lead to [guarantee] happiness",
+            kw: "Being / lead / happiness",
+            parts: [
+              { pre: "", target: "Being rich does not always lead to happiness", post: "." }
+            ]
+          },
+          {
+            label: "別解6",
+            raw: "Not everyone is [feels] happy even if they have a lot of money.",
+            tpl: "Not everyone {{is|feels}} happy even if they have a lot of money.",
+            hint: "部分否定 Not everyone + even if they have ~",
+            kw: "everyone / even if / money",
+            parts: [
+              { pre: "Not everyone ", target: "is happy even if they have a lot of money", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c7-a2-3",
+        chapter: 7,
+        section: "EXERCISES A - 2",
+        num: "(3)",
+        jp: "自分の考えを他の人に話すことは，考えを明確にし，整理するのにとても役立つ。",
+        answers: [
+          {
+            label: "解答",
+            raw: "Talking about your ideas [thoughts / opinions] (to others [to other people]) greatly helps you (to) clarify [refine] and organize them.",
+            tpl: "Talking about your {{ideas|thoughts|opinions}} {{|to others|to other people}} greatly helps you {{|to}} {{clarify|refine}} and organize them.",
+            hint: "Talking about ~ + help O (to) do 構文",
+            kw: "Talking / clarify / organize",
+            parts: [
+              { pre: "Talking about ", target: "your ideas greatly helps you clarify and organize them", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "Telling others [other people] about your ideas [thoughts / opinions] helps you greatly [a great deal / immensely] to clarify [refine] and organize them.",
+            tpl: "Telling {{others|other people}} about your {{ideas|thoughts|opinions}} helps you {{greatly|a great deal|immensely}} to {{clarify|refine}} and organize them.",
+            hint: "Telling others about ~ + helps you greatly to do",
+            kw: "Telling / greatly / clarify",
+            parts: [
+              { pre: "Telling others ", target: "about your ideas helps you greatly to clarify and organize them", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "Telling other people what you think is a very useful [effective] way to think clearly and logically [coherently].",
+            tpl: "Telling other people what you think is a very {{useful|effective}} way to think clearly and {{logically|coherently}}.",
+            hint: "what you think + useful way to think clearly and logically",
+            kw: "what / way / logically",
+            parts: [
+              { pre: "", target: "Telling other people what you think is a very useful way to think clearly and logically", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "Talking about your thoughts to others is very helpful in clarifying and organizing them.",
+            tpl: "Talking about your thoughts to others is very helpful in clarifying and organizing them.",
+            hint: "be helpful in ~ing 構文",
+            kw: "thoughts / helpful / organize",
+            parts: [
+              { pre: "", target: "Talking about your thoughts to others is very helpful in clarifying and organizing them", post: "." }
+            ]
+          },
+          {
+            label: "別解4",
+            raw: "If you talk about your thoughts to other people, you can clarify and organize them.",
+            tpl: "If you talk about your thoughts to other people, you can clarify and organize them.",
+            hint: "If節を使った複文構成",
+            kw: "If / thoughts / clarify",
+            parts: [
+              { pre: "If ", target: "you talk about your thoughts to other people", post: "," },
+              { pre: "you ", target: "can clarify and organize them", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c7-a2-4",
+        chapter: 7,
+        section: "EXERCISES A - 2",
+        num: "(4)",
+        jp: "海外の観光地で，日本人が始終互いの写真を撮っているのをよく目にする。",
+        answers: [
+          {
+            label: "解答",
+            raw: "At [In] overseas tourist destinations, you [we] often see Japanese tourists taking pictures [photos / photographs] of each other all the time [everywhere].",
+            tpl: "{{At|In}} overseas tourist destinations, {{you|we}} often see Japanese tourists taking {{pictures|photos|photographs}} of each other {{all the time|everywhere}}.",
+            hint: "overseas tourist destinations + see O doing",
+            kw: "overseas / destination / each other",
+            parts: [
+              { pre: "", target: "At overseas tourist destinations", post: "," },
+              { pre: "you ", target: "often see Japanese tourists taking pictures of each other all the time", post: "." }
+            ]
+          },
+          {
+            label: "別解",
+            raw: "In tourist areas [resorts] abroad [overseas], you often see Japanese (people) doing nothing but take pictures of each other.",
+            tpl: "In tourist {{areas|resorts}} {{abroad|overseas}}, you often see {{Japanese|Japanese people}} doing nothing but take pictures of each other.",
+            hint: "see O doing nothing but do（〜ばかりしているのを見る）",
+            kw: "abroad / nothing / take",
+            parts: [
+              { pre: "", target: "In tourist areas abroad", post: "," },
+              { pre: "you ", target: "often see Japanese doing nothing but take pictures of each other", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c7-a2-5",
+        chapter: 7,
+        section: "EXERCISES A - 2",
+        num: "(5)",
+        jp: "私が子どものときに，私の両親は，私が困難な時期を克服するのを助けてくれた。",
+        answers: [
+          {
+            label: "解答",
+            raw: "When I was a child, my parents helped me (to) get through difficult times.",
+            tpl: "When I was a child, my parents helped me {{|to}} get through difficult times.",
+            hint: "When節 + help me (to) get through difficult times",
+            kw: "When / help / through",
+            parts: [
+              { pre: "When ", target: "I was a child", post: "," },
+              { pre: "my parents ", target: "helped me get through difficult times", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "As a child, my parents helped me (to) get over the difficulties (that / which) I faced (at that time).",
+            tpl: "As a child, my parents helped me {{|to}} get over the difficulties {{|that|which}} I faced {{|at that time}}.",
+            hint: "As a child + get over the difficulties I faced",
+            kw: "As / over / face",
+            parts: [
+              { pre: "", target: "As a child", post: "," },
+              { pre: "my parents ", target: "helped me get over the difficulties I faced", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "In my childhood, my parents helped me (to) deal with the problems (that / which) I faced (at that time).",
+            tpl: "In my childhood, my parents helped me {{|to}} deal with the problems {{|that|which}} I faced {{|at that time}}.",
+            hint: "In my childhood + deal with the problems I faced",
+            kw: "childhood / deal / face",
+            parts: [
+              { pre: "", target: "In my childhood", post: "," },
+              { pre: "my parents ", target: "helped me deal with the problems I faced", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "When I was a child, my parents gave me a (helping) hand [lent me a (helping) hand / gave help / gave assistance / gave support] when I was having difficult times.",
+            tpl: "When I was a child, my parents {{gave me a hand|gave me a helping hand|lent me a hand|lent me a helping hand|gave help|gave assistance|gave support}} when I was having difficult times.",
+            hint: "gave me a (helping) hand + when I was having difficult times",
+            kw: "hand / when / having",
+            parts: [
+              { pre: "When ", target: "I was a child", post: "," },
+              { pre: "my parents ", target: "gave me a hand when I was having difficult times", post: "." }
+            ]
+          }
+        ]
+      },
+
+      // ==================== CHAPTER 7: EXERCISES B ====================
+      {
+        id: "c7-b-1",
+        chapter: 7,
+        section: "EXERCISES B",
+        num: "(1)",
+        jp: "おもしろい本や映画は，友達と感想や意見を交換することによって，さらに強い印象を残すと私は思う。",
+        answers: [
+          {
+            label: "解答",
+            raw: "I believe [think] (that) exchanging [sharing your] feelings and opinions about interesting books or movies with friends makes them (even) more impressive.",
+            tpl: "I {{believe|think}} {{|that}} {{exchanging|sharing your}} feelings and opinions about interesting books or movies with friends makes them {{|even}} more impressive.",
+            hint: "動名詞主語 exchanging ~ + makes them (even) more impressive",
+            kw: "exchange / make / impressive",
+            parts: [
+              { pre: "I believe ", target: "exchanging feelings and opinions about interesting books or movies with friends makes them more impressive", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "I believe (that) interesting books or films become more impressive when you share your feelings and opinions about them with friends.",
+            tpl: "I believe {{|that}} interesting books or films become more impressive when you share your feelings and opinions about them with friends.",
+            hint: "interesting books or films become more impressive + when節",
+            kw: "film / share / when",
+            parts: [
+              { pre: "I believe ", target: "interesting books or films become more impressive when you share your feelings and opinions about them with friends", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "I believe that if you talk about [discuss] how you feel or what you think about interesting books or movies with friends, you get an even stronger impression of them [from them] [feel even more impressed by [with] them].",
+            tpl: "I believe that if you {{talk about|discuss}} how you feel or what you think about interesting books or movies with friends, you {{get an even stronger impression of them|get an even stronger impression from them|feel even more impressed by them|feel even more impressed with them}}.",
+            hint: "if you talk about how you feel or what you think + stronger impression",
+            kw: "how / what / impression",
+            parts: [
+              { pre: "I believe that if ", target: "you talk about how you feel or what you think about interesting books or movies with friends", post: "," },
+              { pre: "you ", target: "get an even stronger impression of them", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "In my opinion, interesting books or movies impress you more (strongly / greatly) [become more impressive / leave a stronger impression on you] if you exchange your thoughts and opinions about them with (your) friends.",
+            tpl: "In my opinion, interesting books or movies {{impress you more|impress you more strongly|impress you more greatly|become more impressive|leave a stronger impression on you}} if you exchange your thoughts and opinions about them with {{|your}} friends.",
+            hint: "In my opinion + impress you more + if you exchange ~",
+            kw: "opinion / impress / exchange",
+            parts: [
+              { pre: "", target: "In my opinion", post: "," },
+              { pre: "", target: "interesting books or movies impress you more if you exchange your thoughts and opinions about them with friends", post: "." }
+            ]
+          },
+          {
+            label: "別解4",
+            raw: "I think (that) you will have an even stronger impression of interesting books or films by sharing your thoughts and opinions about them with friends.",
+            tpl: "I think {{|that}} you will have an even stronger impression of interesting books or films by sharing your thoughts and opinions about them with friends.",
+            hint: "have an even stronger impression of ~ + by sharing ~",
+            kw: "impression / by / share",
+            parts: [
+              { pre: "I think ", target: "you will have an even stronger impression of interesting books or films by sharing your thoughts and opinions about them with friends", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c7-b-2",
+        chapter: 7,
+        section: "EXERCISES B",
+        num: "(2)",
+        jp: "最近，スマートフォンの画面を見ながら通りを歩いたり，階段を上り下りしたりする人をよく見かける。",
+        answers: [
+          {
+            label: "解答",
+            raw: "Nowadays [These days / Today] (,) you [we] often see people looking at the screen of their (smart)phone while walking along the streets or going up and down (the) stairs.",
+            tpl: "{{Nowadays|These days|Today}}{{|,}} {{you|we}} often see people looking at the screen of their {{phone|smartphone}} while walking along the streets or going up and down {{|the}} stairs.",
+            hint: "see O doing + while ~ing or ~ing",
+            kw: "screen / while / stairs",
+            parts: [
+              { pre: "", target: "Nowadays", post: "," },
+              { pre: "you ", target: "often see people looking at the screen of their phone while walking along the streets or going up and down stairs", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "Nowadays [These days / Today](,) people are often seen walking down the streets or going up and down stairs, using their (smart)phones.",
+            tpl: "{{Nowadays|These days|Today}}{{|,}} people are often seen walking down the streets or going up and down stairs, using their {{phones|smartphones}}.",
+            hint: "受動態 people are often seen walking ~ + 分詞構文 using ~",
+            kw: "seen / stairs / using",
+            parts: [
+              { pre: "", target: "Nowadays", post: "," },
+              { pre: "people ", target: "are often seen walking down the streets or going up and down stairs", post: "," },
+              { pre: "", target: "using their phones", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "Nowadays [These days / Today](,) you often see people walking along the streets or going up and down (the) stairs with their eyes (fixed) on their (smart)phone screen.",
+            tpl: "{{Nowadays|These days|Today}}{{|,}} you often see people walking along the streets or going up and down {{|the}} stairs with their eyes {{|fixed}} on their {{phone|smartphone}} screen.",
+            hint: "see O doing + 付帯状況 with their eyes (fixed) on ~",
+            kw: "stairs / eyes / screen",
+            parts: [
+              { pre: "", target: "Nowadays", post: "," },
+              { pre: "you ", target: "often see people walking along the streets or going up and down stairs with their eyes on their phone screen", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c7-b-3",
+        chapter: 7,
+        section: "EXERCISES B",
+        num: "(3)",
+        jp: "インターネットでは，あらゆる種類の欲しい情報を即座に入手できるのは確かだが，情報の質には注意しなくてはならない。",
+        answers: [
+          {
+            label: "解答",
+            raw: "It is true (that) the internet enables you [allows you / makes it possible for you] to have instant [quick] access to all kinds of [any kind of] information (that / which) you want [need] (to get). However, you have to [need to / must / should] remember [be aware] (that) not all of its information [all information on the internet] is reliable [accurate / true].",
+            tpl: "It is true {{|that}} the internet {{enables you|allows you|makes it possible for you}} to have {{instant|quick}} access to {{all kinds of|any kind of}} information {{|that|which}} you {{want|need}} {{|to get}}. However, you {{have to|need to|must|should}} {{remember|be aware}} {{|that}} not {{all of its information|all information on the internet}} is {{reliable|accurate|true}}.",
+            hint: "It is true + enable O to do + 2文目 However, not all ~ is reliable",
+            kw: "enable / access / reliable",
+            parts: [
+              { pre: "It is true ", target: "the internet enables you to have instant access to all kinds of information you want", post: ". However," },
+              { pre: "you ", target: "have to remember not all of its information is reliable", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "Certainly, thanks to the internet, you can instantly [immediately / quickly] access [get / obtain / acquire] all kinds [any kind] of information (that / which) you want [need]. However, you have to [need to / must] think carefully about whether it is reliable [accurate / true] or not.",
+            tpl: "Certainly, thanks to the internet, you can {{instantly|immediately|quickly}} {{access|get|obtain|acquire}} {{all kinds|any kind}} of information {{|that|which}} you {{want|need}}. However, you {{have to|need to|must}} think carefully about whether it is {{reliable|accurate|true}} or not.",
+            hint: "Certainly, thanks to ~ + whether it is reliable or not",
+            kw: "Certainly / whether / reliable",
+            parts: [
+              { pre: "", target: "Certainly", post: "," },
+              { pre: "", target: "thanks to the internet", post: "," },
+              { pre: "you ", target: "can instantly access all kinds of information you want", post: ". However," },
+              { pre: "you ", target: "have to think carefully about whether it is reliable or not", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "There is no doubt that we can quickly get all kinds of information (that) we need on the internet, but we must make sure that it is from a reliable source.",
+            tpl: "There is no doubt that we can quickly get all kinds of information {{|that}} we need on the internet, but we must make sure that it is from a reliable source.",
+            hint: "There is no doubt that ~, but make sure that ~",
+            kw: "doubt / make sure / source",
+            parts: [
+              { pre: "There is no doubt that ", target: "we can quickly get all kinds of information we need on the internet", post: "," },
+              { pre: "but we ", target: "must make sure that it is from a reliable source", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c7-b-4",
+        chapter: 7,
+        section: "EXERCISES B",
+        num: "(4)",
+        jp: "オンラインで英語を母語とする人たちと話をすることにより，外国に行かなくても自宅で英会話の練習ができるのである。",
+        answers: [
+          {
+            label: "解答",
+            raw: "Talking online [on the internet] with native English speakers enables us [allows us / makes it possible for us] to practice speaking English [to improve our English] at home, without having to go to their countries [having to go to English-speaking countries].",
+            tpl: "Talking {{online|on the internet}} with native English speakers {{enables us|allows us|makes it possible for us}} {{to practice speaking English|to improve our English}} at home, without {{having to go to their countries|having to go to English-speaking countries}}.",
+            hint: "Talking online ~ enables us to do ~, without having to ~",
+            kw: "native / enable / without",
+            parts: [
+              { pre: "", target: "Talking online with native English speakers enables us to practice speaking English at home", post: "," },
+              { pre: "without ", target: "having to go to their countries", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "You can practice speaking English [improve your English] at home without having to go abroad [overseas / to foreign countries] by talking [chatting] with native English speakers [native speakers of English / people whose mother tongue is English] online [on the internet].",
+            tpl: "You can {{practice speaking English|improve your English}} at home without having to go {{abroad|overseas|to foreign countries}} by {{talking|chatting}} with {{native English speakers|native speakers of English|people whose mother tongue is English}} {{online|on the internet}}.",
+            hint: "You can practice ~ at home without ~ by talking with ~",
+            kw: "practice / abroad / native",
+            parts: [
+              { pre: "You ", target: "can practice speaking English at home without having to go abroad by talking with native English speakers online", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "The internet enables us [allows us / makes it possible for us] to practice speaking English at home with native speakers without studying in countries where English is spoken.",
+            tpl: "The internet {{enables us|allows us|makes it possible for us}} to practice speaking English at home with native speakers without studying in countries where English is spoken.",
+            hint: "The internet enables us to ~ without studying in countries where ~",
+            kw: "internet / enable / where",
+            parts: [
+              { pre: "The internet ", target: "enables us to practice speaking English at home with native speakers without studying in countries where English is spoken", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "By talking [chatting] with native English speakers online, you [we] can practice speaking English at home, without having to go to countries where English is spoken [having to go to English-speaking countries].",
+            tpl: "By {{talking|chatting}} with native English speakers online, {{you|we}} can practice speaking English at home, without {{having to go to countries where English is spoken|having to go to English-speaking countries}}.",
+            hint: "By talking ~ online, you can practice ~, without ~",
+            kw: "By / online / where",
+            parts: [
+              { pre: "By ", target: "talking with native English speakers online", post: "," },
+              { pre: "you ", target: "can practice speaking English at home", post: "," },
+              { pre: "without ", target: "having to go to countries where English is spoken", post: "." }
+            ]
+          },
+          {
+            label: "別解4",
+            raw: "If you talk with native English speakers online at home, you do not have to go to their countries (in order) to practice speaking English.",
+            tpl: "If you talk with native English speakers online at home, you do not have to go to their countries {{|in order}} to practice speaking English.",
+            hint: "If節 + do not have to go ~ to practice ~",
+            kw: "If / native / have to",
+            parts: [
+              { pre: "If ", target: "you talk with native English speakers online at home", post: "," },
+              { pre: "you ", target: "do not have to go to their countries to practice speaking English", post: "." }
+            ]
+          },
+          {
+            label: "別解5",
+            raw: "Talking with native English speakers online at home saves us the trouble of going to their countries to learn English.",
+            tpl: "Talking with native English speakers online at home saves us the trouble of going to their countries to learn English.",
+            hint: "save O the trouble of ~ing（〜する手間を省く）",
+            kw: "save / trouble / learn",
+            parts: [
+              { pre: "", target: "Talking with native English speakers online at home saves us the trouble of going to their countries to learn English", post: "." }
+            ]
+          },
+          {
+            label: "別解6",
+            raw: "If you want to practice speaking English, you do not have to go abroad because you can talk with native English speakers at home online.",
+            tpl: "If you want to practice speaking English, you do not have to go abroad because you can talk with native English speakers at home online.",
+            hint: "If you want to ~ + because節",
+            kw: "want / abroad / because",
+            parts: [
+              { pre: "If ", target: "you want to practice speaking English", post: "," },
+              { pre: "you ", target: "do not have to go abroad because you can talk with native English speakers at home online", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c7-b-5",
+        chapter: 7,
+        section: "EXERCISES B",
+        num: "(5)",
+        jp: "数多くの失敗から立ち上がった経験が，とんでもない困難に直面した時に，それを乗り越える大きな武器となるにちがいない。",
+        answers: [
+          {
+            label: "解答",
+            raw: "The experience of recovering from many [repeated] failures [every time you fail / whenever you fail] will no doubt [certainly / surely] greatly help you (to) overcome [deal with] (any) enormous [tremendous / immense / huge / grave] difficulties [hardships] (that / which) you may [might] face.",
+            tpl: "The experience of recovering {{from many failures|from repeated failures|every time you fail|whenever you fail}} will {{no doubt|certainly|surely}} greatly help you {{|to}} {{overcome|deal with}} {{|any}} {{enormous|tremendous|immense|huge|grave}} {{difficulties|hardships}} {{|that|which}} you {{may|might}} face.",
+            hint: "The experience of recovering ~ + will no doubt greatly help you overcome ~",
+            kw: "recover / doubt / overcome",
+            parts: [
+              { pre: "The experience of ", target: "recovering from many failures will no doubt greatly help you overcome enormous difficulties you may face", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "The experience of getting back up [bouncing back / getting up on your feet] after [in spite of] many [repeated] failures will no doubt [certainly / surely] give you the great strength [power] to solve [resolve / overcome / deal with] (any) serious [difficult / grave] problems facing you.",
+            tpl: "The experience of {{getting back up|bouncing back|getting up on your feet}} {{after|in spite of}} {{many|repeated}} failures will {{no doubt|certainly|surely}} give you the great {{strength|power}} to {{solve|resolve|overcome|deal with}} {{|any}} {{serious|difficult|grave}} problems facing you.",
+            hint: "getting back up ~ + give you the great strength to solve ~ facing you",
+            kw: "back / strength / facing",
+            parts: [
+              { pre: "The experience of ", target: "getting back up after many failures will no doubt give you the great strength to solve serious problems facing you", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "There is no doubt [I am sure / It goes without saying] (that) the experience of recovering from many failures will be a great help [be very helpful / stand you in good stead] when you face [are faced with] (any) great difficulties.",
+            tpl: "{{There is no doubt|I am sure|It goes without saying}} {{|that}} the experience of recovering from many failures will {{be a great help|be very helpful|stand you in good stead}} when you {{face|are faced with}} {{|any}} great difficulties.",
+            hint: "There is no doubt ~ + will be a great help when you face ~",
+            kw: "doubt / recover / face",
+            parts: [
+              { pre: "", target: "There is no doubt the experience of recovering from many failures will be a great help when you face great difficulties", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "If you have recovered from many failures, the experience will no doubt help you a great deal [greatly / immensely] to overcome (any) great difficulties that you may face.",
+            tpl: "If you have recovered from many failures, the experience will no doubt help you {{a great deal|greatly|immensely}} to overcome {{|any}} great difficulties that you may face.",
+            hint: "If you have recovered ~ + help you a great deal to overcome ~",
+            kw: "If / recovered / deal",
+            parts: [
+              { pre: "If ", target: "you have recovered from many failures", post: "," },
+              { pre: "the experience ", target: "will no doubt help you a great deal to overcome great difficulties that you may face", post: "." }
+            ]
+          }
+        ]
+      },
+
+      // ==================== CHAPTER 8: EXERCISES A - 2 ====================
+      {
+        id: "c8-a2-1",
+        chapter: 8,
+        section: "EXERCISES A - 2",
+        num: "(1)",
+        jp: "人は知らないことや新しいことに出合うと好奇心が刺激され，もっと多くのことを学びたくなります。",
+        answers: [
+          {
+            label: "解答",
+            raw: "When we discover something unfamiliar or new, we become curious and eager to learn more about it.",
+            tpl: "When we discover something unfamiliar or new, we become curious and eager to learn more about it.",
+            hint: "something unfamiliar or new + curious and eager to learn more",
+            kw: "discover / curious / eager",
+            parts: [
+              { pre: "When ", target: "we discover something unfamiliar or new", post: "," },
+              { pre: "we ", target: "become curious and eager to learn more about it", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "When we come across unknown or new things, it will stimulate our curiosity and make us eager to learn more about them.",
+            tpl: "When we come across unknown or new things, it will stimulate our curiosity and make us eager to learn more about them.",
+            hint: "come across ~ + stimulate our curiosity and make us eager to ~",
+            kw: "across / stimulate / curiosity",
+            parts: [
+              { pre: "When ", target: "we come across unknown or new things", post: "," },
+              { pre: "it ", target: "will stimulate our curiosity and make us eager to learn more about them", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "When we encounter unknown or new things, we want to learn more because our curiosity is stimulated.",
+            tpl: "When we encounter unknown or new things, we want to learn more because our curiosity is stimulated.",
+            hint: "encounter ~ + because our curiosity is stimulated",
+            kw: "encounter / because / stimulate",
+            parts: [
+              { pre: "When ", target: "we encounter unknown or new things", post: "," },
+              { pre: "we ", target: "want to learn more because our curiosity is stimulated", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "Encountering something (that / which) we do not know or new to us excites our curiosity to learn more about it.",
+            tpl: "Encountering something {{|that|which}} we do not know or new to us excites our curiosity to learn more about it.",
+            hint: "動名詞主語 Encountering ~ + excites our curiosity",
+            kw: "Encountering / excite / curiosity",
+            parts: [
+              { pre: "", target: "Encountering something we do not know or new to us excites our curiosity to learn more about it", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c8-a2-2",
+        chapter: 8,
+        section: "EXERCISES A - 2",
+        num: "(2)",
+        jp: "最近のある研究によると，一週間に数回，30分くらいのジョギングをする人は，長生きする可能性が高いそうだ。",
+        answers: [
+          {
+            label: "解答",
+            raw: "According to recent research, those [people] who jog [go jogging] for about thirty minutes [for half an hour] several [a few / a couple of] times a week are very likely to [will probably] live longer (than those who do not) [have a long life / live (for) a long time / live a long life].",
+            tpl: "According to recent research, {{those|people}} who {{jog|go jogging}} {{for about thirty minutes|for about 30 minutes|for half an hour}} {{several|a few|a couple of}} times a week {{are very likely to|will probably}} {{live longer|live longer than those who do not|have a long life|live a long time|live for a long time|live a long life}}.",
+            hint: "According to recent research, those who jog ~ are very likely to live longer",
+            kw: "According / jog / likely",
+            parts: [
+              { pre: "", target: "According to recent research", post: "," },
+              { pre: "", target: "those who jog for about thirty minutes several times a week are very likely to live longer", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "A recent study shows that if you spend about thirty minutes jogging several days a week, you are more likely to live a long life.",
+            tpl: "A recent study shows that if you spend about {{thirty|30}} minutes jogging several days a week, you are more likely to live a long life.",
+            hint: "A recent study shows that if you spend ~ jogging, you are more likely to ~",
+            kw: "study / spend / likely",
+            parts: [
+              { pre: "A recent study shows that if ", target: "you spend about thirty minutes jogging several days a week", post: "," },
+              { pre: "you ", target: "are more likely to live a long life", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "A recent study shows that jogging for about thirty minutes several times a week will probably enable you [allow you / make it possible (for you)] to live longer than those who do not.",
+            tpl: "A recent study shows that jogging for about {{thirty|30}} minutes several times a week will probably {{enable you|allow you|make it possible|make it possible for you}} to live longer than those who do not.",
+            hint: "jogging ~ will probably enable you to live longer than those who do not",
+            kw: "study / enable / those",
+            parts: [
+              { pre: "A recent study shows that ", target: "jogging for about thirty minutes several times a week will probably enable you to live longer than those who do not", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "A recent study shows that jogging for about thirty minutes several times a week will probably prolong [extend] your life.",
+            tpl: "A recent study shows that jogging for about {{thirty|30}} minutes several times a week will probably {{prolong|extend}} your life.",
+            hint: "will probably prolong [extend] your life",
+            kw: "study / probably / prolong",
+            parts: [
+              { pre: "A recent study shows that ", target: "jogging for about thirty minutes several times a week will probably prolong your life", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c8-a2-3",
+        chapter: 8,
+        section: "EXERCISES A - 2",
+        num: "(3)",
+        jp: "人間の多くの仕事をAIが代わりにしてくれる時代が目の前に来ている。",
+        answers: [
+          {
+            label: "解答",
+            raw: "The time [The day(s) / The age / The era] will soon come when AI [artificial intelligence] will do [does] a lot of work [a lot of jobs / many jobs / a lot] instead of humans [instead of human beings / for humans / for human beings].",
+            tpl: "{{The time|The day|The days|The age|The era}} will soon come when {{AI|artificial intelligence}} {{will do|does}} {{a lot of work|a lot of jobs|many jobs|a lot}} {{instead of humans|instead of human beings|for humans|for human beings}}.",
+            hint: "関係副詞 when（先行詞 The time と離れた位置）",
+            kw: "come / when / instead",
+            parts: [
+              { pre: "The time ", target: "will soon come when AI will do a lot of work instead of humans", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "The time is coming [is almost here / is nearly here / is not so far off] when AI will do a lot of work (that / which) humans do [human beings do / people do / we do].",
+            tpl: "The time {{is coming|is almost here|is nearly here|is not so far off}} when AI will do a lot of work {{|that|which}} {{humans do|human beings do|people do|we do}}.",
+            hint: "The time is coming when AI will do a lot of work humans do",
+            kw: "coming / when / work",
+            parts: [
+              { pre: "The time ", target: "is coming when AI will do a lot of work humans do", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "It will not be long before AI works a lot for people.",
+            tpl: "It will not be long before AI works a lot for people.",
+            hint: "It will not be long before ~（まもなく〜するだろう）",
+            kw: "long / before / work",
+            parts: [
+              { pre: "It ", target: "will not be long before AI works a lot for people", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "The day will soon come when AI will take over many people's jobs [will take the place of humans in many jobs].",
+            tpl: "The day will soon come when AI {{will take over many people's jobs|will take the place of humans in many jobs}}.",
+            hint: "The day will soon come when + take over ~",
+            kw: "day / when / take over",
+            parts: [
+              { pre: "The day ", target: "will soon come when AI will take over many people's jobs", post: "." }
+            ]
+          },
+          {
+            label: "別解4",
+            raw: "AI will soon do much of the work many people do [many human jobs].",
+            tpl: "AI will soon do {{much of the work many people do|many human jobs}}.",
+            hint: "関係代名詞の省略（the work many people do）",
+            kw: "soon / much / work",
+            parts: [
+              { pre: "AI ", target: "will soon do much of the work many people do", post: "." }
+            ]
+          },
+          {
+            label: "別解5",
+            raw: "AI will soon do many jobs instead of humans.",
+            tpl: "AI will soon do many jobs instead of humans.",
+            hint: "単文構成: AI will soon do many jobs instead of humans.",
+            kw: "soon / jobs / instead",
+            parts: [
+              { pre: "AI ", target: "will soon do many jobs instead of humans", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c8-a2-4",
+        chapter: 8,
+        section: "EXERCISES A - 2",
+        num: "(4)",
+        jp: "高い知性を持っているチンパンジーやボノボでもことばだけは歯が立ちません。",
+        answers: [
+          {
+            label: "解答",
+            raw: "Neither chimpanzees nor bonobos, which are highly intelligent, can use [speak / have] language.",
+            tpl: "Neither chimpanzees nor bonobos, which are highly intelligent, can {{use|speak|have}} language.",
+            hint: "Neither A nor B + 非制限用法 which",
+            kw: "Neither / intelligent / language",
+            parts: [
+              { pre: "", target: "Neither chimpanzees nor bonobos", post: "," },
+              { pre: "", target: "which are highly intelligent", post: "," },
+              { pre: "can ", target: "use language", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "Even chimpanzees and bonobos, which are highly intelligent, are unable to use language.",
+            tpl: "Even chimpanzees and bonobos, which are highly intelligent, are unable to use language.",
+            hint: "Even A and B, which ~, are unable to ~",
+            kw: "Even / which / unable",
+            parts: [
+              { pre: "", target: "Even chimpanzees and bonobos", post: "," },
+              { pre: "", target: "which are highly intelligent", post: "," },
+              { pre: "are ", target: "unable to use language", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "Neither chimpanzees nor bonobos, though they are highly intelligent, can use complex language as humans [such complex language as humans' / use language as well as humans].",
+            tpl: "Neither chimpanzees nor bonobos, though they are highly intelligent, can {{use complex language as humans|use such complex language as humans'|use language as well as humans}}.",
+            hint: "挿入節 though they are highly intelligent + complex language",
+            kw: "Neither / though / complex",
+            parts: [
+              { pre: "", target: "Neither chimpanzees nor bonobos", post: "," },
+              { pre: "", target: "though they are highly intelligent", post: "," },
+              { pre: "can ", target: "use complex language as humans", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "Neither chimpanzees nor bonobos, which have (such) high intelligence, can match humans in their language ability [are comparable to humans in terms of language].",
+            tpl: "Neither chimpanzees nor bonobos, which have {{|such}} high intelligence, {{can match humans in their language ability|are comparable to humans in terms of language}}.",
+            hint: "which have high intelligence + match humans in ~",
+            kw: "Neither / intelligence / match",
+            parts: [
+              { pre: "", target: "Neither chimpanzees nor bonobos", post: "," },
+              { pre: "", target: "which have high intelligence", post: "," },
+              { pre: "", target: "can match humans in their language ability", post: "." }
+            ]
+          },
+          {
+            label: "別解4",
+            raw: "Even highly intelligent animals such as chimpanzees or bonobos cannot use language.",
+            tpl: "Even highly intelligent animals such as chimpanzees or bonobos cannot use language.",
+            hint: "such as ~ を使った単文構成",
+            kw: "Even / such as / language",
+            parts: [
+              { pre: "", target: "Even highly intelligent animals such as chimpanzees or bonobos cannot use language", post: "." }
+            ]
+          },
+          {
+            label: "別解5",
+            raw: "Chimpanzees and bonobos are highly intelligent, but neither of them can use language.",
+            tpl: "Chimpanzees and bonobos are highly intelligent, but neither of them can use language.",
+            hint: "等位接続詞 but neither of them can ~",
+            kw: "intelligent / neither / language",
+            parts: [
+              { pre: "", target: "Chimpanzees and bonobos are highly intelligent", post: "," },
+              { pre: "but ", target: "neither of them can use language", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c8-a2-5",
+        chapter: 8,
+        section: "EXERCISES A - 2",
+        num: "(5)",
+        jp: "たぶんまだ君が食べたことがない，いかにも日本的な食事に連れて行ってあげたいとずっと思っていたんだ。",
+        answers: [
+          {
+            label: "解答",
+            raw: "I have been thinking for a long time about [of] taking you out for [taking you out to eat] a typical [traditional] Japanese meal [(some) typical [traditional] Japanese food] (that / which) you probably have [have probably] never [not] eaten before.",
+            tpl: "I have been thinking for a long time {{about|of}} {{taking you out for|taking you out to eat}} {{a typical Japanese meal|a traditional Japanese meal|typical Japanese food|some typical Japanese food|traditional Japanese food|some traditional Japanese food}} {{|that|which}} you {{probably have|have probably}} {{never|not}} eaten before.",
+            hint: "現在完了進行形 + take O out for ~ + 目的格関係代名詞",
+            kw: "thinking / typical / before",
+            parts: [
+              { pre: "I ", target: "have been thinking for a long time about taking you out for a typical Japanese meal you probably have never eaten before", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "I have always wanted to take you to a Japanese-style restaurant and buy you food [cuisine / a meal] (that / which) you probably have not tried yet.",
+            tpl: "I have always wanted to take you to a Japanese-style restaurant and buy you {{food|cuisine|a meal}} {{|that|which}} you probably have not tried yet.",
+            hint: "Japanese-style restaurant + buy you food (that) you ~ yet",
+            kw: "always / restaurant / tried",
+            parts: [
+              { pre: "I ", target: "have always wanted to take you to a Japanese-style restaurant and buy you food you probably have not tried yet", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "I have always wanted to take you to a restaurant where you can eat traditional Japanese food (that / which) you might [may] not have eaten [tried] before [yet].",
+            tpl: "I have always wanted to take you to a restaurant where you can eat traditional Japanese food {{|that|which}} you {{might|may}} not have {{eaten|tried}} {{before|yet}}.",
+            hint: "関係副詞 where + 助動詞完了形 might not have p.p.",
+            kw: "where / traditional / might",
+            parts: [
+              { pre: "I ", target: "have always wanted to take you to a restaurant where you can eat traditional Japanese food you might not have eaten before", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "I have always wanted to take you to a restaurant that [which] serves [offers] typical Japanese meals (that / which) you might [may] not have eaten [tried] before [yet].",
+            tpl: "I have always wanted to take you to a restaurant {{that|which}} {{serves|offers}} typical Japanese meals {{|that|which}} you {{might|may}} not have {{eaten|tried}} {{before|yet}}.",
+            hint: "関係代名詞 that serves + might not have eaten before",
+            kw: "serve / typical / might",
+            parts: [
+              { pre: "I ", target: "have always wanted to take you to a restaurant that serves typical Japanese meals you might not have eaten before", post: "." }
+            ]
+          },
+          {
+            label: "別解4",
+            raw: "I have long wanted to eat something traditionally Japanese with you that I think you have never eaten before.",
+            tpl: "I have long wanted to eat something traditionally Japanese with you that I think you have never eaten before.",
+            hint: "連鎖関係代名詞 that I think you have never eaten before",
+            kw: "traditionally / think / before",
+            parts: [
+              { pre: "I ", target: "have long wanted to eat something traditionally Japanese with you that I think you have never eaten before", post: "." }
+            ]
+          }
+        ]
+      },
+
+      // ==================== CHAPTER 8: EXERCISES B ====================
+      {
+        id: "c8-b-1",
+        chapter: 8,
+        section: "EXERCISES B",
+        num: "(1)",
+        jp: "大昔，雨の多い日本の国土はほとんど森林に覆われていたに違いない。",
+        answers: [
+          {
+            label: "解答",
+            raw: "In ancient times, a large part of Japan, which has [gets] a lot of rain, must have been covered with [by] forests [forest].",
+            tpl: "In ancient times, a large part of Japan, which {{has|gets}} a lot of rain, must have been covered {{with|by}} {{forests|forest}}.",
+            hint: "非制限用法 which + must have been p.p.",
+            kw: "ancient / which / must",
+            parts: [
+              { pre: "", target: "In ancient times", post: "," },
+              { pre: "", target: "a large part of Japan", post: "," },
+              { pre: "", target: "which has a lot of rain", post: "," },
+              { pre: "", target: "must have been covered with forests", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "A long time ago, most of Japan's land was surely covered with forests, because it rains a lot in Japan.",
+            tpl: "A long time ago, most of Japan's land was surely covered with forests, because it rains a lot in Japan.",
+            hint: "surely covered with forests, because節",
+            kw: "ago / surely / because",
+            parts: [
+              { pre: "", target: "A long time ago", post: "," },
+              { pre: "", target: "most of Japan's land was surely covered with forests", post: "," },
+              { pre: "because ", target: "it rains a lot in Japan", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "Japan has a lot of rain, so it must have been mostly covered with forest in ancient times.",
+            tpl: "Japan has a lot of rain, so it must have been mostly covered with forest in ancient times.",
+            hint: "等位接続詞 so + must have been mostly covered",
+            kw: "rain / mostly / ancient",
+            parts: [
+              { pre: "", target: "Japan has a lot of rain", post: "," },
+              { pre: "so ", target: "it must have been mostly covered with forest in ancient times", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c8-b-2",
+        chapter: 8,
+        section: "EXERCISES B",
+        num: "(2)",
+        jp: "かつて世界への玄関口として知られていた横浜は，今は日本で人口が2番目の都市である。",
+        answers: [
+          {
+            label: "解答",
+            raw: "Yokohama, which used to be known as a gateway to the world, (is the city that [which]) has the second largest population in Japan now.",
+            tpl: "Yokohama, which used to be known as a gateway to the world, {{|is the city that|is the city which}} has the second largest population in Japan now.",
+            hint: "非制限用法 which used to be known as ~ + second largest population",
+            kw: "gateway / second / population",
+            parts: [
+              { pre: "", target: "Yokohama", post: "," },
+              { pre: "", target: "which used to be known as a gateway to the world", post: "," },
+              { pre: "", target: "has the second largest population in Japan now", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "Yokohama, (which was) once known as a gateway to the world, is now the second most populated city in Japan [the second most populous city in Japan / the second largest city in Japan in terms of population].",
+            tpl: "Yokohama, {{|which was}} once known as a gateway to the world, is now {{the second most populated city in Japan|the second most populous city in Japan|the second largest city in Japan in terms of population}}.",
+            hint: "分詞構文/非制限用法 once known as ~ + second most populated city",
+            kw: "once / gateway / populated",
+            parts: [
+              { pre: "", target: "Yokohama", post: "," },
+              { pre: "", target: "once known as a gateway to the world", post: "," },
+              { pre: "is ", target: "now the second most populated city in Japan", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "The population of Yokohama, (which was) formerly known as a gateway to the world, is now the second largest in Japan.",
+            tpl: "The population of Yokohama, {{|which was}} formerly known as a gateway to the world, is now the second largest in Japan.",
+            hint: "The population of Yokohama を主語にした構文",
+            kw: "population / formerly / largest",
+            parts: [
+              { pre: "The population of Yokohama", target: "", post: "," },
+              { pre: "", target: "formerly known as a gateway to the world", post: "," },
+              { pre: "is ", target: "now the second largest in Japan", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "Yokohama was once known as a gateway to the world, and its population is now the second largest in Japan.",
+            tpl: "Yokohama was once known as a gateway to the world, and its population is now the second largest in Japan.",
+            hint: "等位接続詞 and で2文をつなぐ構文",
+            kw: "once / gateway / population",
+            parts: [
+              { pre: "", target: "Yokohama was once known as a gateway to the world", post: "," },
+              { pre: "and ", target: "its population is now the second largest in Japan", post: "." }
+            ]
+          },
+          {
+            label: "別解4",
+            raw: "The city of Yokohama, once known as a gateway to the world, now has the second largest population in Japan.",
+            tpl: "The city of Yokohama, once known as a gateway to the world, now has the second largest population in Japan.",
+            hint: "The city of Yokohama + 分詞句 once known as ~",
+            kw: "city / once / population",
+            parts: [
+              { pre: "", target: "The city of Yokohama", post: "," },
+              { pre: "", target: "once known as a gateway to the world", post: "," },
+              { pre: "now ", target: "has the second largest population in Japan", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c8-b-3",
+        chapter: 8,
+        section: "EXERCISES B",
+        num: "(3)",
+        jp: "昔，外資系企業で働いていた私の父は，英語以外の外国語をもう1つ勉強しなさいといつも言います。",
+        answers: [
+          {
+            label: "解答",
+            raw: "My father, who used to work [once worked] for a foreign company, always tells [is always telling] me to learn another language in addition to [besides / as well as / on top of] English.",
+            tpl: "My father, who {{used to work|once worked}} for a foreign company, {{always tells|is always telling}} me to learn another language {{in addition to|besides|as well as|on top of}} English.",
+            hint: "非制限用法 who used to work ~ + tell O to do + in addition to",
+            kw: "used to / foreign / addition",
+            parts: [
+              { pre: "My father", target: "", post: "," },
+              { pre: "who ", target: "used to work for a foreign company", post: "," },
+              { pre: "always ", target: "tells me to learn another language in addition to English", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "My father is always telling me that I should learn another language [another foreign language] as well as English, perhaps because he used to work for a foreign company [he used to be an employee of a foreign company].",
+            tpl: "My father is always telling me that I should learn {{another language|another foreign language}} as well as English, perhaps because {{he used to work for a foreign company|he used to be an employee of a foreign company}}.",
+            hint: "is always telling me that ~, perhaps because ~",
+            kw: "always / as well as / perhaps",
+            parts: [
+              { pre: "My father ", target: "is always telling me that I should learn another language as well as English", post: "," },
+              { pre: "perhaps because ", target: "he used to work for a foreign company", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "My father, having worked for a foreign company, is always telling me that I should learn another language, not only English.",
+            tpl: "My father, having worked for a foreign company, is always telling me that I should learn another language, not only English.",
+            hint: "完了分詞構文 having worked ~ の挿入",
+            kw: "having / foreign / not only",
+            parts: [
+              { pre: "My father", target: "", post: "," },
+              { pre: "", target: "having worked for a foreign company", post: "," },
+              { pre: "is ", target: "always telling me that I should learn another language", post: "," },
+              { pre: "", target: "not only English", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c8-b-4",
+        chapter: 8,
+        section: "EXERCISES B",
+        num: "(4)",
+        jp: "医学の勉強でロンドンにいた時，私は，その都市に暮らした偉大な芸術家ゆかりの歴史的建造物をしばしば訪れた。",
+        answers: [
+          {
+            label: "解答",
+            raw: "While I was (living) in London studying medicine, I often visited historic buildings (that were) associated with great artists who had lived there [in that city].",
+            tpl: "While I was {{|living}} in London studying medicine, I often visited historic buildings {{|that were}} associated with great artists who had lived {{there|in that city}}.",
+            hint: "be associated with ~ + 過去完了 had lived there",
+            kw: "medicine / historic / associated",
+            parts: [
+              { pre: "While ", target: "I was in London studying medicine", post: "," },
+              { pre: "I ", target: "often visited historic buildings associated with great artists who had lived there", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "While I was (living) in London as a medical student, I often visited historic buildings that [which] had something to do with great artists who had lived there [in that city].",
+            tpl: "While I was {{|living}} in London as a medical student, I often visited historic buildings {{that|which}} had something to do with great artists who had lived {{there|in that city}}.",
+            hint: "as a medical student + have something to do with ~",
+            kw: "medical / something / artists",
+            parts: [
+              { pre: "While ", target: "I was in London as a medical student", post: "," },
+              { pre: "I ", target: "often visited historic buildings that had something to do with great artists who had lived there", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "During my time in London as a medical student, I often visited historic buildings associated with great artists who had lived there.",
+            tpl: "During my time in London as a medical student, I often visited historic buildings associated with great artists who had lived there.",
+            hint: "During my time in London ~ + 過去分詞 associated with",
+            kw: "During / medical / associated",
+            parts: [
+              { pre: "", target: "During my time in London as a medical student", post: "," },
+              { pre: "I ", target: "often visited historic buildings associated with great artists who had lived there", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c8-b-5",
+        chapter: 8,
+        section: "EXERCISES B",
+        num: "(5)",
+        jp: "昨日は部活でクタクタだったので，電車の中で本を読んでいたら，眠ってしまった。あやうく乗り過ごすところだったけれど，たまたま同じ電車に乗っていた中学のときの友だちが，起こしてくれた。",
+        answers: [
+          {
+            label: "解答",
+            raw: "Yesterday(,) I was exhausted [very tired] after [from] (doing) (my) club activities and I fell asleep on the train while reading. I almost missed [nearly missed / almost went past] my station [my stop], but a friend from (the same) junior high school who happened to be on the same train woke me (up).",
+            tpl: "Yesterday{{|,}} I was {{exhausted|very tired}} {{after|from}} {{|doing}} {{|my}} club activities and I fell asleep on the train while reading. I {{almost missed|nearly missed|almost went past}} {{my station|my stop}}, but a friend from {{|the same}} junior high school who happened to be on the same train woke me {{|up}}.",
+            hint: "exhausted after club activities + almost missed + happened to be on the same train",
+            kw: "exhausted / miss / happen",
+            parts: [
+              { pre: "", target: "Yesterday I was exhausted after club activities and I fell asleep on the train while reading", post: "." },
+              { pre: "I ", target: "almost missed my station", post: "," },
+              { pre: "but ", target: "a friend from junior high school who happened to be on the same train woke me", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "I was so tired after (my) club practice [after (my) sports practice] yesterday that I went to sleep while I was reading on the train. I was about to miss my stop, but a friend from junior high school who happened to be on the same train [take the same train] woke me up.",
+            tpl: "I was so tired {{after club practice|after my club practice|after sports practice|after my sports practice}} yesterday that I went to sleep while I was reading on the train. I was about to miss my stop, but a friend from junior high school who happened to {{be on the same train|take the same train}} woke me up.",
+            hint: "so ~ that 構文 + be about to miss my stop + happened to ~",
+            kw: "so / about / happen",
+            parts: [
+              { pre: "I ", target: "was so tired after club practice yesterday that I went to sleep while I was reading on the train", post: "." },
+              { pre: "I ", target: "was about to miss my stop", post: "," },
+              { pre: "but ", target: "a friend from junior high school who happened to be on the same train woke me up", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "Yesterday I fell asleep while reading on the train, because I was exhausted from club activities. I managed to get off at my station, because I was woken up by an old friend from junior high school who happened to be on the same train.",
+            tpl: "Yesterday I fell asleep while reading on the train, because I was exhausted from club activities. I managed to get off at my station, because I was woken up by an old friend from junior high school who happened to be on the same train.",
+            hint: "2文とも理由 because節 + managed to get off + was woken up by",
+            kw: "exhausted / manage / woken",
+            parts: [
+              { pre: "", target: "Yesterday I fell asleep while reading on the train", post: "," },
+              { pre: "because ", target: "I was exhausted from club activities", post: "." },
+              { pre: "I ", target: "managed to get off at my station", post: "," },
+              { pre: "because ", target: "I was woken up by an old friend from junior high school who happened to be on the same train", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "Yesterday I was so tired after club activities that I fell asleep on the train while reading [while [when] I was reading on the train I fell asleep]. I was so sound asleep that I almost missed my station, but thanks to the friend from junior high school, who took the same train by chance, I woke up and got off at my stop [was able to get off the train / managed to get off the train / did not miss my station].",
+            tpl: "Yesterday I was so tired after club activities that {{I fell asleep on the train while reading|while I was reading on the train I fell asleep|when I was reading on the train I fell asleep}}. I was so sound asleep that I almost missed my station, but thanks to the friend from junior high school, who took the same train by chance, I woke up and {{got off at my stop|was able to get off the train|managed to get off the train|did not miss my station}}.",
+            hint: "sound asleep + thanks to ~, who took the same train by chance, ~",
+            kw: "sound / thanks / chance",
+            parts: [
+              { pre: "", target: "Yesterday I was so tired after club activities that I fell asleep on the train while reading", post: "." },
+              { pre: "I ", target: "was so sound asleep that I almost missed my station", post: "," },
+              { pre: "but thanks to ", target: "the friend from junior high school", post: "," },
+              { pre: "who ", target: "took the same train by chance", post: "," },
+              { pre: "I ", target: "woke up and got off at my stop", post: "." }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 厳密採点エンジン (Chain-DAG Viterbi DP) & テキスト正規化
+    // =========================================================================
+
+    function normalizeEnglish(str) {
+      return String(str || '')
+        .replace(/[“”]/g, '"')
+        .replace(/[’‘]/g, "'")
+        .replace(/\s+/g, ' ')
+        .replace(/\s+([.,?!])/g, '$1')
+        .trim();
+    }
+
+    // 短縮形・表記ゆれをマッチング用に展開するマップ
+    const CONTRACTION_RULES = [
+      [/\bcan't\b/gi, 'cannot'],
+      [/\bwon't\b/gi, 'will not'],
+      [/\bshan't\b/gi, 'shall not'],
+      [/\bdon't\b/gi, 'do not'],
+      [/\bdoesn't\b/gi, 'does not'],
+      [/\bdidn't\b/gi, 'did not'],
+      [/\bisn't\b/gi, 'is not'],
+      [/\baren't\b/gi, 'are not'],
+      [/\bwasn't\b/gi, 'was not'],
+      [/\bweren't\b/gi, 'were not'],
+      [/\bhaven't\b/gi, 'have not'],
+      [/\bhasn't\b/gi, 'has not'],
+      [/\bhadn't\b/gi, 'had not'],
+      [/\bwouldn't\b/gi, 'would not'],
+      [/\bcouldn't\b/gi, 'could not'],
+      [/\bshouldn't\b/gi, 'should not'],
+      [/\bmustn't\b/gi, 'must not'],
+      [/\bmightn't\b/gi, 'might not'],
+      [/\bi'm\b/gi, 'i am'],
+      [/\byou're\b/gi, 'you are'],
+      [/\bwe're\b/gi, 'we are'],
+      [/\bthey're\b/gi, 'they are'],
+      [/\bit's\b/gi, 'it is'],
+      [/\bthat's\b/gi, 'that is'],
+      [/\bthere's\b/gi, 'there is'],
+      [/\bi've\b/gi, 'i have'],
+      [/\byou've\b/gi, 'you have'],
+      [/\bwe've\b/gi, 'we have'],
+      [/\bthey've\b/gi, 'they have'],
+      [/\bi'll\b/gi, 'i will'],
+      [/\byou'll\b/gi, 'you will'],
+      [/\bwe'll\b/gi, 'we will'],
+      [/\bthey'll\b/gi, 'they will'],
+      [/\bit'll\b/gi, 'it will'],
+      [/\bhe'll\b/gi, 'he will'],
+      [/\bshe'll\b/gi, 'she will'],
+      [/\bcan not\b/gi, 'cannot']
+    ];
+
+    function expandContractions(str) {
+      let s = normalizeEnglish(str);
+      for (const [regex, rep] of CONTRACTION_RULES) {
+        s = s.replace(regex, rep);
+      }
+      return s;
+    }
+
+    // 英文をトークン列に分解（句読点 .,?! は独立トークン化）
+    function tokenizeEnglish(str, forMatch = false) {
+      let s = forMatch ? expandContractions(str) : normalizeEnglish(str);
+      if (!s) return [];
+      s = s.replace(/([.,?!])/g, ' $1 ');
+      const rawTokens = s.split(/\s+/).filter(Boolean);
+      return forMatch ? rawTokens.map(t => t.toLowerCase()) : rawTokens;
+    }
+
+    function detokenizeEnglish(tokens) {
+      return tokens.join(' ').replace(/\s+([.,?!])/g, '$1').trim();
+    }
+
+    // テキスト原文表記から標準1文を抽出（カッコ内省略可否を選択）
+    function getPrimarySentence(raw, includeParens = false) {
+      let s = raw;
+      while (/\[[^\[\]]*\]/.test(s)) {
+        s = s.replace(/\[[^\[\]]*\]/g, '');
+      }
+      s = s.replace(/\(\s*,\s*\)/g, '');
+      if (includeParens) {
+        s = s.replace(/\(([^()]*)\)/g, (_, inner) => inner.split('/')[0].trim());
+      } else {
+        s = s.replace(/\([^()]*\)/g, '');
+      }
+      return normalizeEnglish(s);
+    }
+
+    // tpl 文字列を Chain-DAG セグメント配列にパース
+    function parseTemplateSegments(tpl) {
+      const segments = [];
+      const regex = /\{\{([^{}]*)\}\}/g;
+      let lastIdx = 0;
+      let match;
+
+      const pushFixed = (text) => {
+        const displayTokens = tokenizeEnglish(text, false);
+        const matchTokens = tokenizeEnglish(text, true);
+        if (displayTokens.length > 0 || matchTokens.length > 0) {
+          segments.push({
+            type: 'fixed',
+            options: [{ displayTokens, matchTokens }]
+          });
+        }
+      };
+
+      while ((match = regex.exec(tpl)) !== null) {
+        if (match.index > lastIdx) {
+          pushFixed(tpl.slice(lastIdx, match.index));
+        }
+        const rawOpts = match[1].split('|');
+        const options = rawOpts.map(opt => ({
+          rawOpt: opt,
+          displayTokens: tokenizeEnglish(opt, false),
+          matchTokens: tokenizeEnglish(opt, true)
+        }));
+        segments.push({ type: 'choice', options });
+        lastIdx = regex.lastIndex;
+      }
+
+      if (lastIdx < tpl.length) {
+        pushFixed(tpl.slice(lastIdx));
+      }
+      return segments;
+    }
+
+    // 単一セグメント候補 optTokens と ユーザー配列 U[startIdx..m-1] の各終端 j までの編集距離を一括計算
+    function computeOptionEditDistances(userTokens, startIdx, optTokens) {
+      const m = userTokens.length;
+      const rem = m - startIdx;
+      const k = optTokens.length;
+      // dp[r][c]: userTokens[startIdx .. startIdx+r-1] と optTokens[0 .. c-1] の編集距離
+      let prev = new Array(k + 1);
+      for (let c = 0; c <= k; c++) prev[c] = c;
+
+      const distToEnd = new Array(rem + 1);
+      distToEnd[0] = prev[k];
+
+      for (let r = 1; r <= rem; r++) {
+        const curr = new Array(k + 1);
+        curr[0] = r;
+        const uTok = userTokens[startIdx + r - 1];
+        for (let c = 1; c <= k; c++) {
+          const cost = uTok === optTokens[c - 1] ? 0 : 1;
+          curr[c] = Math.min(
+            curr[c - 1] + 1,      // insert opt token
+            prev[c] + 1,          // delete user token
+            prev[c - 1] + cost    // match / substitute
+          );
+        }
+        distToEnd[r] = curr[k];
+        prev = curr;
+      }
+      return distToEnd;
+    }
+
+    // Chain-DAG 上の厳密 Viterbi DP マッチャー
+    function matchTemplateDAG(userInput, tpl) {
+      const userTokens = tokenizeEnglish(userInput, true);
+      const segments = parseTemplateSegments(tpl);
+      const S = segments.length;
+      const m = userTokens.length;
+
+      const INF = 1e9;
+      const dp = Array.from({ length: S + 1 }, () => new Array(m + 1).fill(INF));
+      const parent = Array.from({ length: S + 1 }, () => new Array(m + 1).fill(null));
+      dp[0][0] = 0;
+
+      for (let s = 0; s < S; s++) {
+        const seg = segments[s];
+        for (let i = 0; i <= m; i++) {
+          if (dp[s][i] >= INF) continue;
+          const baseCost = dp[s][i];
+          for (let optIdx = 0; optIdx < seg.options.length; optIdx++) {
+            const opt = seg.options[optIdx];
+            const dists = computeOptionEditDistances(userTokens, i, opt.matchTokens);
+            for (let r = 0; r <= m - i; r++) {
+              const j = i + r;
+              const newCost = baseCost + dists[r];
+              if (newCost < dp[s + 1][j]) {
+                dp[s + 1][j] = newCost;
+                parent[s + 1][j] = { prevI: i, optIdx };
+              }
+            }
+          }
+        }
+      }
+
+      const bestCost = dp[S][m];
+      // バックトラックして最適パス（closest英文）を復元
+      const chosenTokens = [];
+      let curI = m;
+      for (let s = S; s >= 1; s--) {
+        const info = parent[s][curI];
+        if (!info) break;
+        const opt = segments[s - 1].options[info.optIdx];
+        chosenTokens.unshift(...opt.displayTokens);
+        curI = info.prevI;
+      }
+
+      const closest = detokenizeEnglish(chosenTokens);
+      return {
+        isCorrect: bestCost === 0,
+        distance: bestCost,
+        closest
+      };
+    }
+
+    function checkEnglishAnswer(userInput, ansOrTpl) {
+      const tpl = typeof ansOrTpl === 'string' ? ansOrTpl : (ansOrTpl.tpl || ansOrTpl.raw);
+      const normUser = normalizeEnglish(userInput);
+      if (!normUser) {
+        const fallback = typeof ansOrTpl === 'object' && ansOrTpl.raw
+          ? getPrimarySentence(ansOrTpl.raw, false)
+          : matchTemplateDAG('', tpl).closest;
+        return { isCorrect: false, distance: 999, closest: fallback };
+      }
+      return matchTemplateDAG(normUser, tpl);
+    }
+
+    // tpl から言い換え・省略リストを正確に抽出（暗記シート・ヒント用）
+    function extractParaphraseList(ans) {
+      if (!ans || !ans.tpl) return [];
+      const list = [];
+      const segments = parseTemplateSegments(ans.tpl);
+      segments.forEach(seg => {
+        if (seg.type !== 'choice') return;
+        const nonEmpty = seg.options.map(o => o.rawOpt).filter(s => s !== '');
+        const hasEmpty = seg.options.some(o => o.rawOpt === '');
+        if (nonEmpty.length === 1 && nonEmpty[0] === ',') return; // カンマのみの省略はスキップ
+        if (hasEmpty && nonEmpty.length === 1) {
+          list.push({ type: 'optional', items: nonEmpty });
+        } else if (nonEmpty.length >= 2) {
+          list.push({ type: 'alt', items: nonEmpty, optional: hasEmpty });
+        }
+      });
+      return list;
+    }
+
+    // 単語単位の差分HTML生成（大文字小文字無視・句読点分離）
+    function renderWordDiff(userStr, targetStr) {
+      const userWords = tokenizeEnglish(userStr, false);
+      const targetWords = tokenizeEnglish(targetStr, false);
+      const m = userWords.length;
+      const n = targetWords.length;
+
+      const eq = (w1, w2) => w1.toLowerCase() === w2.toLowerCase();
+
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          if (eq(userWords[i - 1], targetWords[j - 1])) {
+            dp[i][j] = dp[i - 1][j - 1];
+          } else {
+            dp[i][j] = 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+          }
+        }
+      }
+
+      let i = m, j = n;
+      const ops = [];
+      while (i > 0 || j > 0) {
+        if (i > 0 && j > 0 && eq(userWords[i - 1], targetWords[j - 1])) {
+          ops.push({ type: 'match', word: targetWords[j - 1] });
+          i--; j--;
+        } else if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + 1) {
+          ops.push({ type: 'missing', word: targetWords[j - 1] });
+          ops.push({ type: 'extra', word: userWords[i - 1] });
+          i--; j--;
+        } else if (j > 0 && (i === 0 || dp[i][j - 1] <= dp[i - 1][j])) {
+          ops.push({ type: 'missing', word: targetWords[j - 1] });
+          j--;
+        } else {
+          ops.push({ type: 'extra', word: userWords[i - 1] });
+          i--;
+        }
+      }
+      ops.reverse();
+
+      return ops.map(op => {
+        const escaped = op.word.replace(/</g, '&lt;');
+        if (op.type === 'match') {
+          return `<span class="text-slate-800">${escaped}</span>`;
+        }
+        if (op.type === 'missing') {
+          return `<span class="inline-block bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded border-b-2 border-emerald-500 mx-0.5" title="正解の語句">${escaped}</span>`;
+        }
+        return `<span class="inline-block bg-rose-100 text-rose-700 line-through px-1.5 py-0.5 rounded mx-0.5" title="不要・誤りの語句">${escaped}</span>`;
+      }).join(' ');
+    }
+
+    // 文字単位の差分HTML生成（日本語モード用）
+    function renderCharDiff(userStr, targetStr) {
+      const m = userStr.length;
+      const n = targetStr.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          if (userStr[i - 1] === targetStr[j - 1]) {
+            dp[i][j] = dp[i - 1][j - 1];
+          } else {
+            dp[i][j] = 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+          }
+        }
+      }
+
+      let i = m, j = n;
+      const ops = [];
+      while (i > 0 || j > 0) {
+        if (i > 0 && j > 0 && userStr[i - 1] === targetStr[j - 1]) {
+          ops.push({ type: 'match', char: userStr[i - 1] });
+          i--; j--;
+        } else if (j > 0 && (i === 0 || dp[i][j - 1] <= dp[i - 1][j])) {
+          ops.push({ type: 'missing', char: targetStr[j - 1] });
+          j--;
+        } else {
+          ops.push({ type: 'extra', char: userStr[i - 1] });
+          i--;
+        }
+      }
+      ops.reverse();
+
+      return ops.map(op => {
+        const escaped = op.char === ' ' ? '&nbsp;' : op.char.replace(/</g, '&lt;');
+        if (op.type === 'match') return `<span class="text-slate-700">${escaped}</span>`;
+        if (op.type === 'missing') return `<span class="bg-emerald-100 text-emerald-800 font-bold px-0.5 rounded border-b-2 border-emerald-500" title="不足している文字">${escaped}</span>`;
+        return `<span class="bg-rose-100 text-rose-700 line-through px-0.5 rounded" title="余分・誤り">${escaped}</span>`;
+      }).join('');
+    }
+
+    function formatTextbookRaw(raw, useSecretSpan = false) {
+      let html = raw
+        .replace(/\[([^\[\]]+)\]/g, '<span class="bracket-tag">[$1]</span>')
+        .replace(/\(([^()]+)\)/g, '<span class="paren-tag">($1)</span>');
+      if (useSecretSpan) {
+        return `<span class="secret-text cursor-pointer px-1" onclick="this.classList.toggle('revealed')">${html}</span>`;
+      }
+      return html;
+    }
+
+    // 指定語句（不規則変化や語形変化を含む）が使用されているかをチェック
+    function checkKeywordsUsed(sentence, kwString) {
+      if (!kwString) return { ok: true, missing: [] };
+      const lowerSent = ' ' + expandContractions(sentence).toLowerCase() + ' ';
+      const words = lowerSent.replace(/[^a-z0-9'\s-]/g, ' ').split(/\s+/).filter(Boolean);
+      const reqList = kwString.split('/').map(s => s.trim()).filter(Boolean);
+      const missing = [];
+
+      const IRREGULAR_MAP = {
+        see: ['see', 'saw', 'seen', 'seeing', 'sees'],
+        have: ['have', 'has', 'had', 'having'],
+        make: ['make', 'made', 'making', 'makes'],
+        give: ['give', 'gave', 'given', 'giving', 'gives'],
+        take: ['take', 'took', 'taken', 'taking', 'takes'],
+        get: ['get', 'got', 'gotten', 'getting', 'gets'],
+        be: ['be', 'am', 'is', 'are', 'was', 'were', 'been', 'being'],
+        go: ['go', 'went', 'gone', 'going', 'goes'],
+        come: ['come', 'came', 'coming', 'comes'],
+        find: ['find', 'found', 'finding', 'finds'],
+        think: ['think', 'thought', 'thinking', 'thinks'],
+        feel: ['feel', 'felt', 'feeling', 'feels'],
+        know: ['know', 'knew', 'known', 'knowing', 'knows'],
+        spend: ['spend', 'spent', 'spending', 'spends'],
+        lead: ['lead', 'led', 'leading', 'leads'],
+        tell: ['tell', 'told', 'telling', 'tells'],
+        wake: ['wake', 'woke', 'woken', 'waking', 'wakes'],
+        meet: ['meet', 'met', 'meeting', 'meets'],
+        eat: ['eat', 'ate', 'eaten', 'eating', 'eats'],
+        try: ['try', 'tried', 'trying', 'tries']
+      };
+
+      for (const req of reqList) {
+        const cleanReq = req.toLowerCase();
+        // フレーズ（複数語）の場合は部分一致または各語の存在をチェック
+        if (cleanReq.includes(' ')) {
+          const phraseOk = lowerSent.includes(cleanReq) ||
+            cleanReq.split(/\s+/).every(rw => words.some(w => w.startsWith(rw.slice(0, Math.max(3, rw.length - 1)))));
+          if (!phraseOk) missing.push(req);
+          continue;
+        }
+        const forms = IRREGULAR_MAP[cleanReq];
+        let found = false;
+        if (forms) {
+          found = words.some(w => forms.includes(w));
+        } else {
+          // 活用語尾変化（-s, -es, -ed, -d, -ing, -y->ied）を柔軟に許容
+          const stem = cleanReq.length >= 4 ? cleanReq.replace(/(e|y|ing|ed|s)$/, '') : cleanReq;
+          found = words.some(w => w === cleanReq || w.startsWith(stem));
+        }
+        if (!found) missing.push(req);
+      }
+      return { ok: missing.length === 0, missing };
+    }
+
+    // =========================================================================
+    // 3. 状態管理 & LocalStorage 永続化
+    // =========================================================================
+    const STORAGE_KEY = "eisaku_ch7_8_mastery_v1";
+    let state = {
+      mode: "chunk",           // 'chunk' | 'full' | 'jp' | 'corr' | 'study' | 'mock'
+      chapterFilter: "all",    // 'all' | 7 | 8
+      unmasteredOnly: false,
+      currentQuestionId: "c7-a2-1",
+      currentAnsIdx: 0,
+      chunkStyle: "cloze",     // 'cloze' (パターンB: 区切り穴埋め) | 'line' (パターンA: 一本線全文)
+      corrSubMode: "exam",     // 'exam' (本番Q1形式: ア〜オ選択+訂正) | 'quick' (高速確認)
+      corrShuffle: false,
+      corrIncludeNoError: false,
+      corrOrder: [],           // シャッフル・ダミー情報保持
+      corrSelections: {},      // { corrId: 'ア' }
+      redSheet: false,
+      mockState: null,
+      progress: {
+        chunk: {}, // `${qId}_${ansIdx}` -> boolean
+        full: {},  // `${qId}_${ansIdx}` -> boolean
+        jp: {},    // `${qId}` -> boolean
+        corr: {}   // `${corrId}` -> boolean
+      }
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.progress = {
+            chunk: parsed.chunk || {},
+            full: parsed.full || {},
+            jp: parsed.jp || {},
+            corr: parsed.corr || {}
+          };
+        }
+      } catch (e) {
+        console.warn("Failed to load progress", e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+      } catch (e) {
+        console.warn("Failed to save progress", e);
+      }
+      updateOverallProgressUI();
+      renderSidebarList();
+    }
+
+    function calculateOverallProgress() {
+      let totalItems = 0;
+      let doneItems = 0;
+
+      QUESTIONS_DATA.forEach(q => {
+        totalItems += 1;
+        if (state.progress.jp[q.id]) doneItems += 1;
+
+        q.answers.forEach((_, idx) => {
+          totalItems += 2;
+          if (state.progress.chunk[`${q.id}_${idx}`]) doneItems += 1;
+          if (state.progress.full[`${q.id}_${idx}`]) doneItems += 1;
+        });
+      });
+
+      CORRECTIONS_DATA.forEach(c => {
+        totalItems += 1;
+        if (state.progress.corr[c.id]) doneItems += 1;
+      });
+
+      const pct = totalItems === 0 ? 0 : Math.round((doneItems / totalItems) * 100);
+      return { totalItems, doneItems, pct };
+    }
+
+    function updateOverallProgressUI() {
+      const { pct } = calculateOverallProgress();
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+      document.getElementById('overall-progress-text').textContent = `${pct}%`;
+    }
+
+    function isQuestionMastered(q) {
+      const totalAns = q.answers.length;
+      let clearedChunk = 0;
+      let clearedFull = 0;
+      q.answers.forEach((_, idx) => {
+        if (state.progress.chunk[`${q.id}_${idx}`]) clearedChunk++;
+        if (state.progress.full[`${q.id}_${idx}`]) clearedFull++;
+      });
+      return clearedChunk === totalAns && clearedFull === totalAns && !!state.progress.jp[q.id];
+    }
+
+    function getFilteredQuestions() {
+      let list = state.chapterFilter === 'all'
+        ? QUESTIONS_DATA
+        : QUESTIONS_DATA.filter(q => q.chapter === state.chapterFilter);
+      if (state.unmasteredOnly) {
+        const unmastered = list.filter(q => !isQuestionMastered(q));
+        if (unmastered.length > 0) list = unmastered;
+      }
+      return list;
+    }
+
+    function getCurrentQuestion() {
+      const list = getFilteredQuestions();
+      return list.find(q => q.id === state.currentQuestionId) || list[0];
+    }
+
+    // =========================================================================
+    // 4. UI ナビゲーション & サイドバー
+    // =========================================================================
+    function setChapterFilter(filter) {
+      state.chapterFilter = filter;
+      document.querySelectorAll('.chap-btn').forEach(btn => {
+        btn.className = "chap-btn py-1.5 px-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+      const activeBtn = document.getElementById(`chap-btn-${filter}`);
+      if (activeBtn) {
+        activeBtn.className = (filter === 'all' ? "col-span-2 " : "") + "chap-btn py-1.5 px-3 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm";
+      }
+
+      const filtered = getFilteredQuestions();
+      if (!filtered.some(q => q.id === state.currentQuestionId)) {
+        state.currentQuestionId = filtered[0].id;
+        state.currentAnsIdx = 0;
+      }
+      renderSidebarList();
+      renderWorkspace();
+    }
+
+    function toggleUnmasteredFilter() {
+      state.unmasteredOnly = document.getElementById('unmastered-only-chk').checked;
+      const filtered = getFilteredQuestions();
+      if (!filtered.some(q => q.id === state.currentQuestionId)) {
+        state.currentQuestionId = filtered[0].id;
+        state.currentAnsIdx = 0;
+      }
+      renderSidebarList();
+      renderWorkspace();
+    }
+
+    function toggleMobileList() {
+      const card = document.getElementById('question-list-card');
+      card.classList.toggle('hidden');
+    }
+
+    function selectQuestion(qId) {
+      state.currentQuestionId = qId;
+      state.currentAnsIdx = 0;
+      renderSidebarList();
+      renderWorkspace();
+    }
+
+    function switchMode(newMode, qId = null) {
+      state.mode = newMode;
+      if (qId) {
+        state.currentQuestionId = qId;
+        state.currentAnsIdx = 0;
+      }
+      document.querySelectorAll('.mode-tab').forEach(t => {
+        const m = t.getAttribute('data-mode');
+        if (m === newMode) {
+          t.className = `mode-tab flex-shrink-0 px-4 py-2.5 text-sm font-bold border-b-2 ${m === 'mock' ? 'border-amber-400 text-amber-300' : 'border-indigo-400 text-indigo-300'} bg-slate-900/50 transition`;
+        } else {
+          t.className = `mode-tab flex-shrink-0 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent ${m === 'mock' ? 'text-amber-300 hover:text-amber-200' : 'text-slate-300 hover:text-white'} transition`;
+        }
+      });
+      renderSidebarList();
+      renderWorkspace();
+    }
+
+    function renderSidebarList() {
+      const listEl = document.getElementById('question-list');
+      const filtered = getFilteredQuestions();
+      document.getElementById('question-count-badge').textContent = `${filtered.length}問`;
+
+      listEl.innerHTML = filtered.map(q => {
+        const isCurrent = q.id === state.currentQuestionId;
+        const totalAns = q.answers.length;
+        let clearedChunk = 0;
+        let clearedFull = 0;
+        q.answers.forEach((_, idx) => {
+          if (state.progress.chunk[`${q.id}_${idx}`]) clearedChunk++;
+          if (state.progress.full[`${q.id}_${idx}`]) clearedFull++;
+        });
+        const clearedJp = !!state.progress.jp[q.id];
+        const allDone = (clearedChunk === totalAns) && (clearedFull === totalAns) && clearedJp;
+
+        return `
+          <button onclick="selectQuestion('${q.id}')" class="w-full text-left px-4 py-3 transition flex flex-col gap-1 ${isCurrent ? 'bg-indigo-50/90 border-l-4 border-indigo-600' : 'hover:bg-slate-50'}">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-bold ${isCurrent ? 'text-indigo-700' : 'text-slate-600'}">
+                Ch.${q.chapter} ${q.section} ${q.num}
+              </span>
+              <div class="flex items-center gap-1">
+                ${allDone ? '<span class="bg-emerald-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">完全制覇</span>' : ''}
+                <span class="text-[11px] font-mono bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded border border-slate-200" title="穴埋め / 全文 / 和訳">
+                  穴${clearedChunk}/${totalAns}・全${clearedFull}/${totalAns}・和${clearedJp ? '○' : '×'}
+                </span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-700 truncate">${q.jp}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderWorkspace() {
+      const container = document.getElementById('workspace-container');
+      const q = getCurrentQuestion();
+
+      if (state.mode === 'chunk') {
+        renderChunkMode(container, q);
+      } else if (state.mode === 'full') {
+        renderFullMode(container, q);
+      } else if (state.mode === 'jp') {
+        renderJpMode(container, q);
+      } else if (state.mode === 'corr') {
+        renderCorrMode(container);
+      } else if (state.mode === 'study') {
+        renderStudyMode(container, q);
+      } else if (state.mode === 'mock') {
+        renderMockMode(container);
+      }
+    }
+
+    // =========================================================================
+    // Mode 1: 本番Q2対策：穴埋め＆【指定語句】モード (パターンA・B切替対応)
+    // =========================================================================
+    function renderChunkMode(container, q) {
+      if (state.currentAnsIdx >= q.answers.length) state.currentAnsIdx = 0;
+      const ans = q.answers[state.currentAnsIdx];
+      const parts = ans.parts;
+      const isCleared = !!state.progress.chunk[`${q.id}_${state.currentAnsIdx}`];
+      const paraphrases = extractParaphraseList(ans);
+
+      const wordCountSummary = parts.map((p, idx) => {
+        const wc = p.target.trim() ? p.target.trim().split(/\s+/).length : 0;
+        return `空欄${idx + 1}＝約${wc}語`;
+      }).join('、');
+
+      const initialsSummary = parts.map((p, idx) => {
+        const trimmed = p.target.trim();
+        if (!trimmed) return `<div><span class="font-sans font-bold">空欄${idx + 1}の頭文字:</span> (空欄なし・カンマ区切り)</div>`;
+        const initStr = trimmed.split(/\s+/).map(w => w[0] + '_'.repeat(Math.max(1, w.length - 1))).join(' ');
+        return `<div><span class="font-sans font-bold">空欄${idx + 1}の頭文字:</span> ${initStr}</div>`;
+      }).join('');
+
+      const kwDisplay = ans.kw.split('/').map(s => s.trim()).join(' / ');
+
+      container.innerHTML = `
+        <div>
+          <!-- Question Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded">Chapter ${q.chapter}</span>
+              <span class="font-bold text-slate-700">${q.section} ${q.num}</span>
+              <!-- Pattern A / B Switch -->
+              <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200 ml-1">
+                <button onclick="setChunkStyle('cloze')" class="px-2.5 py-1 rounded-md text-xs font-bold transition ${state.chunkStyle === 'cloze' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-500 hover:text-slate-700'}">
+                  ①②区切り穴埋め (本番B)
+                </button>
+                <button onclick="setChunkStyle('line')" class="px-2.5 py-1 rounded-md text-xs font-bold transition ${state.chunkStyle === 'line' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-500 hover:text-slate-700'}">
+                  一本線 全文記述 (本番A)
+                </button>
+              </div>
+            </div>
+            <!-- Route Selector Pills -->
+            <div class="flex flex-wrap gap-1.5">
+              ${q.answers.map((a, idx) => {
+                const done = !!state.progress.chunk[`${q.id}_${idx}`];
+                const active = idx === state.currentAnsIdx;
+                return `
+                  <button onclick="switchChunkRoute(${idx})" class="px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1 ${
+                    active ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }">
+                    ${a.label} ${done ? '<span class="text-emerald-300">✓</span>' : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Japanese Prompt -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5">
+            <div class="text-xs font-bold text-slate-400 uppercase mb-1">課題文（日本語）</div>
+            <p class="text-base md:text-lg font-bold text-slate-800 leading-relaxed">${q.jp}</p>
+          </div>
+
+          <!-- Exam Style Keyword Box + On-Demand Hint Buttons -->
+          <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-3.5 mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-0.5 rounded">${ans.label}ルート</span>
+                <span class="text-sm font-mono font-bold bg-white border border-indigo-200 text-indigo-900 px-2.5 py-0.5 rounded shadow-2xs">
+                  【 ${kwDisplay} 】
+                </span>
+                ${isCleared ? '<span class="text-xs bg-emerald-100 text-emerald-700 font-bold px-2 py-0.5 rounded">クリア済 ✓</span>' : ''}
+              </div>
+
+              <!-- Progressive Hint Buttons -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="toggleChunkHint('syntax')" class="text-xs bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold px-2.5 py-1 rounded-lg transition">
+                  💡 ヒント1(構文・語数)
+                </button>
+                <button onclick="toggleChunkHint('initial')" class="text-xs bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold px-2.5 py-1 rounded-lg transition">
+                  🔤 ヒント2(頭文字)
+                </button>
+                ${paraphrases.length > 0 ? `
+                  <button onclick="toggleChunkHint('para')" class="text-xs bg-white hover:bg-sky-100 text-sky-700 border border-sky-200 font-semibold px-2.5 py-1 rounded-lg transition">
+                    🔄 [ ] 言い換え一覧
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Hidden Progressive Hint Panels -->
+            <div id="chunk-hint-syntax" class="hidden mt-3 pt-2.5 border-t border-indigo-100 text-xs text-indigo-950">
+              <span class="font-bold">構文のポイント:</span> ${ans.hint} ／ <span class="font-mono">${wordCountSummary}</span>
+            </div>
+            <div id="chunk-hint-initial" class="hidden mt-2 pt-2 border-t border-indigo-100 text-xs font-mono text-indigo-950 space-y-1">
+              ${initialsSummary}
+            </div>
+            <div id="chunk-hint-para" class="hidden mt-2 pt-2 border-t border-indigo-100">
+              <div class="flex flex-wrap gap-1.5">
+                ${paraphrases.map(p => {
+                  if (p.type === 'optional') {
+                    return `<span class="text-xs bg-white border border-slate-200 text-slate-600 px-2 py-0.5 rounded">省略可: <span class="font-mono font-bold">(${p.items[0]})</span></span>`;
+                  }
+                  return `<span class="text-xs bg-white border border-sky-200 text-sky-900 px-2 py-0.5 rounded">言い換え: <span class="font-mono font-bold">[ ${p.items.join(' / ')} ]</span>${p.optional ? ' (省略可)' : ''}</span>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+
+          ${state.chunkStyle === 'cloze' ? `
+            <!-- Pattern B: Multi-Part Cloze Input Form -->
+            <div class="space-y-3 mb-6">
+              <div class="text-xs font-bold text-slate-500">
+                本番の①②穴埋め形式で空欄を埋めてください（※前後の印字語句を含めて入力しても自動で重複補正して採点します）:
+              </div>
+              <div class="p-4 bg-white border-2 border-slate-200 rounded-xl leading-loose text-base md:text-lg font-medium text-slate-800 space-y-2.5">
+                ${parts.map((p, idx) => `
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-mono font-bold text-indigo-500 w-6 select-none">${['①','②','③','④','⑤'][idx] || `(${idx+1})`}</span>
+                    ${p.pre.trim() ? `<span class="bg-slate-100 text-slate-700 font-mono px-2 py-1 rounded border border-slate-200 text-sm md:text-base">${p.pre.trim()}</span>` : ''}
+                    <input id="chunk-input-${idx}" type="text" placeholder="${p.target ? `空欄 ${idx + 1} を入力...` : '(入力不要)'}" autocomplete="off" spellcheck="false"
+                      class="chunk-field flex-1 min-w-[220px] px-3 py-1.5 text-base font-mono border-b-2 border-indigo-500 bg-indigo-50/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400 rounded-md text-indigo-950"
+                    >
+                    ${p.post.trim() ? `<span class="bg-slate-100 text-slate-700 font-mono px-2 py-1 rounded border border-slate-200 text-sm md:text-base">${p.post.trim()}</span>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : `
+            <!-- Pattern A: Single Full Line Input -->
+            <div class="space-y-3 mb-6">
+              <div class="text-xs font-bold text-slate-500">
+                本番のパターンA（一本線記述）形式で、【 ${kwDisplay} 】を使って全文を入力してください:
+              </div>
+              <div class="p-4 bg-white border-2 border-slate-200 rounded-xl">
+                <input id="chunk-line-input" type="text" placeholder="英文を1文まるごと入力してください..." autocomplete="off" spellcheck="false"
+                  class="chunk-field w-full px-3 py-2 text-base font-mono border-b-2 border-indigo-500 bg-indigo-50/20 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400 rounded-md text-indigo-950"
+                >
+              </div>
+            </div>
+          `}
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <button onclick="gradeChunkMode()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm transition text-sm">
+              採点する (Enter)
+            </button>
+            <button onclick="fillChunkAnswer()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition text-sm">
+              模範解答を表示して確認
+            </button>
+          </div>
+
+          <!-- Feedback Area -->
+          <div id="chunk-feedback" class="hidden mt-4"></div>
+        </div>
+
+        ${renderQuestionNavFooter(q)}
+      `;
+
+      const inputs = container.querySelectorAll('.chunk-field');
+      if (inputs.length > 0) {
+        inputs[0].focus();
+        inputs.forEach((inp, idx) => {
+          inp.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              if (idx + 1 < inputs.length) {
+                inputs[idx + 1].focus();
+              } else {
+                gradeChunkMode();
+              }
+            }
+          });
+        });
+      }
+    }
+
+    function setChunkStyle(style) {
+      state.chunkStyle = style;
+      renderWorkspace();
+    }
+
+    function toggleChunkHint(type) {
+      const el = document.getElementById(`chunk-hint-${type}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function switchChunkRoute(idx) {
+      state.currentAnsIdx = idx;
+      renderWorkspace();
+    }
+
+    function stripAccidentalOverlap(val, prefix, suffix) {
+      let cleaned = val.trim();
+      const cleanPre = prefix.trim().replace(/^["']+\s*/, '');
+      const cleanSuf = suffix.trim().replace(/^[.,?!"]+\s*/, '');
+
+      if (prefix.trim().startsWith('"') && cleaned.startsWith('"')) {
+        cleaned = cleaned.slice(1).trim();
+      }
+      if (cleanPre && cleaned.toLowerCase().startsWith(cleanPre.toLowerCase() + ' ')) {
+        cleaned = cleaned.slice(cleanPre.length).trim();
+      }
+      if (suffix.trim() && /[.,?!"]$/.test(cleaned)) {
+        cleaned = cleaned.replace(/[.,?!"]+$/, '').trim();
+      }
+      if (cleanSuf && cleaned.toLowerCase().endsWith(' ' + cleanSuf.toLowerCase())) {
+        cleaned = cleaned.slice(0, cleaned.length - cleanSuf.length).trim();
+      }
+      return cleaned;
+    }
+
+    function gradeChunkMode() {
+      const q = getCurrentQuestion();
+      const ans = q.answers[state.currentAnsIdx];
+      let assembled = '';
+
+      if (state.chunkStyle === 'cloze') {
+        const segments = ans.parts.map((p, idx) => {
+          const el = document.getElementById(`chunk-input-${idx}`);
+          const rawVal = el ? el.value : '';
+          const cleanedVal = stripAccidentalOverlap(rawVal, p.pre, p.post);
+          return `${p.pre}${cleanedVal}${p.post}`;
+        });
+        assembled = segments.join(' ');
+      } else {
+        const el = document.getElementById('chunk-line-input');
+        assembled = el ? el.value.trim() : '';
+      }
+
+      const res = checkEnglishAnswer(assembled, ans);
+      const fb = document.getElementById('chunk-feedback');
+      fb.classList.remove('hidden');
+
+      if (res.isCorrect) {
+        state.progress.chunk[`${q.id}_${state.currentAnsIdx}`] = true;
+        saveProgress();
+
+        const hasNextRoute = state.currentAnsIdx + 1 < q.answers.length;
+        fb.innerHTML = `
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-bold text-base text-emerald-700">🎉 正解です！（${ans.label}クリア）</span>
+              ${hasNextRoute ? `
+                <button onclick="switchChunkRoute(${state.currentAnsIdx + 1})" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow-2xs">
+                  次の別解ルート (${q.answers[state.currentAnsIdx + 1].label}) へ ➔
+                </button>
+              ` : ''}
+            </div>
+            <div class="text-sm font-mono bg-white p-3 rounded-lg border border-emerald-100 text-slate-800">
+              ${formatTextbookRaw(ans.raw)}
+            </div>
+          </div>
+        `;
+      } else {
+        const diffHtml = renderWordDiff(assembled, res.closest);
+        fb.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 space-y-2">
+            <div class="font-bold text-sm text-rose-700">❌ もう一歩！スペル・時制・語順を確認しましょう</div>
+            <div class="text-xs text-slate-600">あなたの入力と最も近い正解パターンの比較（<span class="bg-emerald-100 text-emerald-800 font-bold px-1 rounded">緑＝正解の語句</span> / <span class="bg-rose-100 text-rose-700 line-through px-1 rounded">赤＝不要・誤りの語句</span>）:</div>
+            <div class="p-3 bg-white rounded-lg border border-rose-100 font-mono text-sm leading-relaxed break-words">
+              ${diffHtml}
+            </div>
+            <div class="text-xs text-slate-600 pt-1">
+              <span class="font-bold">テキスト表記:</span> <span class="font-mono">${formatTextbookRaw(ans.raw)}</span>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function fillChunkAnswer() {
+      const q = getCurrentQuestion();
+      const ans = q.answers[state.currentAnsIdx];
+      if (state.chunkStyle === 'cloze') {
+        ans.parts.forEach((p, idx) => {
+          const el = document.getElementById(`chunk-input-${idx}`);
+          if (el) el.value = p.target;
+        });
+      } else {
+        const el = document.getElementById('chunk-line-input');
+        if (el) el.value = getPrimarySentence(ans.raw, false);
+      }
+    }
+
+    // =========================================================================
+    // Mode 2: 全別解コンプリート（全文入力）モード
+    // =========================================================================
+    function renderFullMode(container, q) {
+      container.innerHTML = `
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-5">
+            <div class="flex items-center gap-2">
+              <span class="bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded">Chapter ${q.chapter}</span>
+              <span class="font-bold text-slate-700">${q.section} ${q.num}</span>
+              <span class="text-xs bg-indigo-100 text-indigo-800 font-bold px-2.5 py-0.5 rounded-full">全 ${q.answers.length} パターン</span>
+            </div>
+            <button onclick="gradeAllFullAnswers()" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg shadow-sm">
+              すべて一括採点する
+            </button>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6">
+            <div class="text-xs font-bold text-slate-400 uppercase mb-1">課題文（日本語）</div>
+            <p class="text-base md:text-lg font-bold text-slate-800">${q.jp}</p>
+          </div>
+
+          <div class="space-y-5 mb-6">
+            ${q.answers.map((ans, idx) => {
+              const isDone = !!state.progress.full[`${q.id}_${idx}`];
+              const firstTwoWords = getPrimarySentence(ans.raw).split(' ').slice(0, 2).join(' ');
+              return `
+                <div class="p-4 rounded-xl border ${isDone ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200 bg-white'} shadow-2xs">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded text-xs font-bold ${isDone ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-white'}">
+                        ${ans.label} ${isDone ? '✓' : ''}
+                      </span>
+                      <span class="text-xs text-slate-600 font-medium">${ans.hint}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-[11px] font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded">出だし: "${firstTwoWords}..."</span>
+                      <button onclick="showSingleFullAnswer(${idx})" class="text-xs text-indigo-600 hover:underline font-medium">解答を見る</button>
+                    </div>
+                  </div>
+                  <div class="flex gap-2">
+                    <input id="full-input-${idx}" type="text" placeholder="${ans.label}の英文を全文入力..." autocomplete="off" spellcheck="false"
+                      onkeydown="if(event.key==='Enter'){event.preventDefault(); gradeSingleFullAnswer(${idx});}"
+                      class="flex-1 px-3.5 py-2 border border-slate-300 rounded-lg font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    >
+                    <button onclick="gradeSingleFullAnswer(${idx})" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-lg flex-shrink-0">
+                      判定
+                    </button>
+                  </div>
+                  <div id="full-feedback-${idx}" class="hidden mt-2"></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        ${renderQuestionNavFooter(q)}
+      `;
+    }
+
+    function gradeSingleFullAnswer(idx) {
+      const q = getCurrentQuestion();
+      const ans = q.answers[idx];
+      const inputEl = document.getElementById(`full-input-${idx}`);
+      const fbEl = document.getElementById(`full-feedback-${idx}`);
+      const val = inputEl.value.trim();
+
+      const res = checkEnglishAnswer(val, ans);
+      fbEl.classList.remove('hidden');
+
+      if (res.isCorrect) {
+        state.progress.full[`${q.id}_${idx}`] = true;
+        saveProgress();
+        fbEl.innerHTML = `
+          <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-900 space-y-1">
+            <div class="font-bold text-emerald-700">🎉 完全一致！ (${ans.label} クリア)</div>
+            <div class="font-mono text-slate-700">${formatTextbookRaw(ans.raw)}</div>
+          </div>
+        `;
+      } else {
+        const diffHtml = renderWordDiff(val, res.closest);
+        fbEl.innerHTML = `
+          <div class="p-3 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-900 space-y-1.5">
+            <div class="font-bold text-rose-700">❌ 差分があります（緑＝正解の語句、赤＝不要・誤りの語句）</div>
+            <div class="p-2.5 bg-white rounded border border-rose-100 font-mono text-sm leading-relaxed break-words">${diffHtml}</div>
+            <div class="text-slate-600"><span class="font-bold">テキスト表記:</span> <span class="font-mono">${formatTextbookRaw(ans.raw)}</span></div>
+          </div>
+        `;
+      }
+    }
+
+    function gradeAllFullAnswers() {
+      const q = getCurrentQuestion();
+      q.answers.forEach((_, idx) => gradeSingleFullAnswer(idx));
+    }
+
+    function showSingleFullAnswer(idx) {
+      const q = getCurrentQuestion();
+      const ans = q.answers[idx];
+      const inputEl = document.getElementById(`full-input-${idx}`);
+      inputEl.value = getPrimarySentence(ans.raw, false);
+      const fbEl = document.getElementById(`full-feedback-${idx}`);
+      fbEl.classList.remove('hidden');
+      fbEl.innerHTML = `
+        <div class="p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs text-slate-700 font-mono">
+          ${formatTextbookRaw(ans.raw)}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // Mode 3: 英文和訳（一言一句・完全一致）モード
+    // =========================================================================
+    function renderJpMode(container, q) {
+      const isCleared = !!state.progress.jp[q.id];
+
+      container.innerHTML = `
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-5">
+            <div class="flex items-center gap-2">
+              <span class="bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded">Chapter ${q.chapter}</span>
+              <span class="font-bold text-slate-700">${q.section} ${q.num}</span>
+              <span class="text-xs bg-amber-100 text-amber-800 font-bold px-2.5 py-0.5 rounded-full">一言一句・完全一致判定</span>
+            </div>
+            ${isCleared ? '<span class="text-xs bg-emerald-100 text-emerald-700 font-bold px-2.5 py-1 rounded-lg">和訳クリア済 ✓</span>' : ''}
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5 space-y-2">
+            <div class="text-xs font-bold text-slate-400 uppercase">以下の英文に対応する「問題冊子の日本語文」を一言一句違わず入力してください</div>
+            ${q.answers.map(a => `
+              <div class="flex items-baseline gap-2">
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded flex-shrink-0">${a.label}</span>
+                <p class="font-mono text-sm md:text-base text-slate-800">${getPrimarySentence(a.raw, false)}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 mb-4 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-bold">⚠️ 厳密判定ルール:</span> 漢字・ひらがな・算用数字・句読点の位置までテキストと1文字の狂いもなく一致する必要があります。（※「、」と「，」、全角英数字は自動統一されます）
+            </div>
+            <div class="font-mono bg-white px-2.5 py-1 rounded border border-amber-200 text-amber-950">
+              文字数: <span class="font-bold">${q.jp.length}文字</span> / 先頭3文字: 「<span class="font-bold">${q.jp.slice(0, 3)}...</span>」
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <textarea id="jp-input" rows="3" placeholder="ここに問題文の日本語を一言一句そのまま入力..."
+              onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); gradeJpMode();}"
+              class="w-full p-4 border-2 border-slate-300 rounded-xl text-base md:text-lg font-medium focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-200"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <button onclick="gradeJpMode()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm transition text-sm">
+              一言一句チェック (Enter)
+            </button>
+            <button onclick="fillJpAnswer()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition text-sm">
+              正解の日本文をセットして確認
+            </button>
+          </div>
+
+          <div id="jp-feedback" class="hidden mt-4"></div>
+        </div>
+
+        ${renderQuestionNavFooter(q)}
+      `;
+
+      const jpIn = document.getElementById('jp-input');
+      if (jpIn) jpIn.focus();
+    }
+
+    function normalizeJapanesePunctuation(str) {
+      return String(str || '')
+        .replace(/、/g, '，')
+        .replace(/[Ａ-Ｚａ-ｚ０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .trim();
+    }
+
+    function gradeJpMode() {
+      const q = getCurrentQuestion();
+      const rawUser = document.getElementById('jp-input').value;
+      const normUser = normalizeJapanesePunctuation(rawUser);
+      const normTarget = normalizeJapanesePunctuation(q.jp);
+
+      const fb = document.getElementById('jp-feedback');
+      fb.classList.remove('hidden');
+
+      if (normUser === normTarget) {
+        state.progress.jp[q.id] = true;
+        saveProgress();
+        fb.innerHTML = `
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+            <div class="font-bold text-base text-emerald-700 mb-1">🎉 一言一句・完全一致です！</div>
+            <p class="text-base font-bold bg-white p-3 rounded-lg border border-emerald-100">${q.jp}</p>
+          </div>
+        `;
+      } else {
+        const diffHtml = renderCharDiff(normUser, normTarget);
+        fb.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 space-y-2">
+            <div class="font-bold text-sm text-rose-700">❌ 一言一句一致していません！（1文字単位の差分ハイライト）</div>
+            <div class="text-xs text-slate-600"><span class="bg-emerald-100 text-emerald-800 font-bold px-1 rounded">緑色</span>＝足りない文字、<span class="bg-rose-100 text-rose-700 line-through px-1 rounded">赤色打ち消し線</span>＝余分または表記が違う文字</div>
+            <div class="p-3.5 bg-white rounded-lg border border-rose-100 text-base md:text-lg leading-relaxed tracking-wide">
+              ${diffHtml}
+            </div>
+            <div class="text-xs text-slate-600 pt-1">
+              <span class="font-bold">問題冊子の原文:</span> ${q.jp}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function fillJpAnswer() {
+      const q = getCurrentQuestion();
+      document.getElementById('jp-input').value = q.jp;
+    }
+
+    // =========================================================================
+    // Mode 4: 本番Q1対策：誤文訂正 (EXERCISES A-1) モード
+    // =========================================================================
+    function buildCorrDisplayList() {
+      let base = state.chapterFilter === 'all'
+        ? [...CORRECTIONS_DATA]
+        : CORRECTIONS_DATA.filter(c => c.chapter === state.chapterFilter);
+
+      if (state.corrShuffle && state.corrOrder.length === base.length) {
+        base.sort((a, b) => state.corrOrder.indexOf(a.id) - state.corrOrder.indexOf(b.id));
+      }
+      return base.map((c, idx) => {
+        // NO ERROR ダミー混入時は、決まった位置（シャッフル時または偶数番目など約3割）を正文として出題
+        const isDummyNoError = state.corrIncludeNoError && (idx % 3 === 1);
+        return { item: c, isDummyNoError };
+      });
+    }
+
+    function shuffleCorrList() {
+      state.corrShuffle = true;
+      const list = state.chapterFilter === 'all' ? CORRECTIONS_DATA : CORRECTIONS_DATA.filter(c => c.chapter === state.chapterFilter);
+      state.corrOrder = [...list.map(c => c.id)].sort(() => Math.random() - 0.5);
+      state.corrSelections = {};
+      renderWorkspace();
+    }
+
+    function toggleCorrNoError() {
+      state.corrIncludeNoError = !state.corrIncludeNoError;
+      state.corrSelections = {};
+      renderWorkspace();
+    }
+
+    function setCorrSubMode(sub) {
+      state.corrSubMode = sub;
+      renderWorkspace();
+    }
+
+    function renderExamSentenceHtml(c, isDummyNoError) {
+      const endPunct = c.endPunct || '.';
+      if (isDummyNoError && c.id === 'c8-a1-5') {
+        // コンマ挿入済みの正文表示
+        return `New York <span class="text-xs font-bold text-indigo-700 mr-0.5">ア</span><span class="exam-underline">City, where there are a variety of ethnic groups, is</span> <span class="text-xs font-bold text-indigo-700 mr-0.5">イ</span><span class="exam-underline">very</span> <span class="text-xs font-bold text-indigo-700 mr-0.5">ウ</span><span class="exam-underline">exciting</span>${endPunct} <span class="ml-2 inline-block text-xs font-bold text-slate-700">エ NO ERROR</span>`;
+      }
+      const partsHtml = c.examParts.map(p => {
+        let txt = p.text;
+        if (isDummyNoError && p.letter === c.answerLetter) {
+          // 正文ダミー用の置換
+          if (c.id === 'c7-a1-1') txt = 'come';
+          else if (c.id === 'c7-a1-2') txt = 'speaking';
+          else if (c.id === 'c7-a1-3') txt = 'to finish';
+          else if (c.id === 'c7-a1-4') txt = 'renewed';
+          else if (c.id === 'c7-a1-5') txt = 'gain';
+          else if (c.id === 'c8-a1-1') txt = 'that';
+          else if (c.id === 'c8-a1-2') txt = 'the restaurant Jim told us about';
+          else if (c.id === 'c8-a1-3') txt = 'in which';
+          else if (c.id === 'c8-a1-4') txt = 'that';
+        }
+        if (!p.letter) return p.pre + txt;
+        return `${p.pre}<span class="text-xs font-bold text-indigo-700 mr-0.5">${p.letter}</span><span class="exam-underline">${txt}</span>`;
+      }).join('');
+      return `${partsHtml}${endPunct} <span class="ml-2 inline-block text-xs font-bold text-slate-700">${c.noErrorLetter} NO ERROR</span>`;
+    }
+
+    function selectCorrLetter(corrId, letter, isDummyNoError) {
+      state.corrSelections[corrId] = letter;
+      const c = CORRECTIONS_DATA.find(x => x.id === corrId);
+      const btns = document.querySelectorAll(`[data-corr-btn="${corrId}"]`);
+      btns.forEach(b => {
+        const l = b.getAttribute('data-letter');
+        if (l === letter) {
+          b.className = "px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-xs transition";
+        } else {
+          b.className = "px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        }
+      });
+      const inputEl = document.getElementById(`corr-in-${corrId}`);
+      if (inputEl && c) {
+        if (letter === c.noErrorLetter) {
+          inputEl.disabled = true;
+          inputEl.placeholder = "NO ERROR のため訂正入力不要";
+        } else {
+          inputEl.disabled = false;
+          inputEl.placeholder = c.commaHint || "正しい語句を入力...";
+          inputEl.focus();
+        }
+      }
+    }
+
+    function renderCorrMode(container) {
+      const displayList = buildCorrDisplayList();
+
+      container.innerHTML = `
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 mb-5">
+            <div>
+              <h2 class="text-base md:text-lg font-bold text-slate-800">EXERCISES A - 大問1 誤文訂正トレーニング</h2>
+              <p class="text-xs text-slate-500">前回テストQ1（和訳付き・ア〜オ記号選択＋訂正）形式で完璧に対策できます。</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+                <button onclick="setCorrSubMode('exam')" class="px-2.5 py-1 rounded-md text-xs font-bold transition ${state.corrSubMode === 'exam' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-500'}">
+                  本番Q1形式 (記号+訂正)
+                </button>
+                <button onclick="setCorrSubMode('quick')" class="px-2.5 py-1 rounded-md text-xs font-bold transition ${state.corrSubMode === 'quick' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-500'}">
+                  高速確認モード
+                </button>
+              </div>
+              ${state.corrSubMode === 'exam' ? `
+                <button onclick="toggleCorrNoError()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition ${state.corrIncludeNoError ? 'bg-amber-100 text-amber-900 border-amber-300' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                  ${state.corrIncludeNoError ? '✓ NO ERROR 混入中' : '+ NO ERROR を混ぜる'}
+                </button>
+              ` : ''}
+              <button onclick="shuffleCorrList()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white transition">
+                🔀 シャッフル
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            ${displayList.map(({ item: c, isDummyNoError }) => {
+              const isDone = !!state.progress.corr[c.id];
+              const letters = c.examParts.filter(p => p.letter).map(p => p.letter).concat([c.noErrorLetter]);
+              const selectedLetter = state.corrSelections[c.id] || '';
+
+              if (state.corrSubMode === 'exam') {
+                return `
+                  <div class="p-4 rounded-xl border ${isDone ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200 bg-white'}">
+                    <div class="flex items-center justify-between mb-2">
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold bg-slate-800 text-white px-2 py-0.5 rounded">Ch.${c.chapter} EX-A 1 ${c.num}</span>
+                        ${isDummyNoError ? '<span class="text-[11px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded">本番ダミー演習中</span>' : ''}
+                      </div>
+                      ${isDone ? '<span class="text-xs font-bold text-emerald-700">クリア済 ✓</span>' : ''}
+                    </div>
+                    <p class="text-sm font-bold text-slate-700 mb-1.5">${c.jp}</p>
+                    <p class="font-mono text-sm md:text-base text-slate-900 leading-relaxed mb-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                      ${renderExamSentenceHtml(c, isDummyNoError)}
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                      <span class="text-xs font-bold text-slate-500">誤り記号:</span>
+                      ${letters.map(l => `
+                        <button data-corr-btn="${c.id}" data-letter="${l}" onclick="selectCorrLetter('${c.id}', '${l}', ${isDummyNoError})"
+                          class="px-3 py-1 rounded-lg text-xs font-bold transition ${selectedLetter === l ? 'bg-indigo-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                          ${l}
+                        </button>
+                      `).join('')}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-xs font-bold text-slate-500">訂正語句:</span>
+                      <input id="corr-in-${c.id}" type="text" placeholder="${c.commaHint || '正しい語句を入力...'}" autocomplete="off" spellcheck="false"
+                        onkeydown="if(event.key==='Enter'){event.preventDefault(); gradeCorrItem('${c.id}', ${isDummyNoError});}"
+                        class="px-3 py-1.5 border border-slate-300 rounded-lg font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 flex-1 min-w-[200px] max-w-md disabled:bg-slate-100 disabled:text-slate-400"
+                      >
+                      ${c.allowDeleteHelper ? `
+                        <button onclick="document.getElementById('corr-in-${c.id}').value='howを削除'" class="px-2.5 py-1.5 bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-bold rounded-lg">
+                          「howを削除」をセット
+                        </button>
+                      ` : ''}
+                      <button onclick="gradeCorrItem('${c.id}', ${isDummyNoError})" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg">
+                        判定
+                      </button>
+                      <button onclick="showCorrAnswer('${c.id}', ${isDummyNoError})" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold rounded-lg">
+                        解答を見る
+                      </button>
+                    </div>
+                    <div id="corr-fb-${c.id}" class="hidden mt-2"></div>
+                  </div>
+                `;
+              } else {
+                // 高速確認モード
+                let formattedSentence = c.fullSentence;
+                if (c.multiBefore) {
+                  c.multiBefore.forEach(mb => {
+                    formattedSentence = formattedSentence.replace(
+                      `[${mb}]`,
+                      `<span class="bg-rose-100 text-rose-800 font-bold underline decoration-rose-500 px-1.5 py-0.5 rounded">${mb}</span>`
+                    );
+                  });
+                } else {
+                  formattedSentence = formattedSentence.replace(
+                    `[${c.before}]`,
+                    `<span class="bg-rose-100 text-rose-800 font-bold underline decoration-rose-500 px-1.5 py-0.5 rounded">${c.before}</span>`
+                  );
+                }
+                return `
+                  <div class="p-4 rounded-xl border ${isDone ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200 bg-white'}">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-xs font-bold bg-slate-800 text-white px-2 py-0.5 rounded">Ch.${c.chapter} EX-A 1 ${c.num}</span>
+                      ${isDone ? '<span class="text-xs font-bold text-emerald-700">クリア済 ✓</span>' : ''}
+                    </div>
+                    <p class="text-xs text-slate-500 mb-1">${c.jp}</p>
+                    <p class="font-mono text-sm md:text-base text-slate-800 mb-3">${formattedSentence}</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-xs font-bold text-slate-500">訂正後:</span>
+                      <input id="corr-in-${c.id}" type="text" placeholder="${c.commaHint || '正しい語句を入力...'}" autocomplete="off" spellcheck="false"
+                        onkeydown="if(event.key==='Enter'){event.preventDefault(); gradeCorrItem('${c.id}', false);}"
+                        class="px-3 py-1.5 border border-slate-300 rounded-lg font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 flex-1 min-w-[200px] max-w-md"
+                      >
+                      ${c.allowDeleteHelper ? `
+                        <button onclick="document.getElementById('corr-in-${c.id}').value='howを削除'" class="px-2.5 py-1.5 bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-bold rounded-lg">
+                          「howを削除」をセット
+                        </button>
+                      ` : ''}
+                      <button onclick="gradeCorrItem('${c.id}', false)" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg">
+                        判定
+                      </button>
+                      <button onclick="showCorrAnswer('${c.id}', false)" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold rounded-lg">
+                        解答を見る
+                      </button>
+                    </div>
+                    <div id="corr-fb-${c.id}" class="hidden mt-2"></div>
+                  </div>
+                `;
+              }
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkCorrectionAnswer(c, userText, selectedLetter = null, isDummyNoError = false) {
+      if (isDummyNoError) {
+        if (selectedLetter === c.noErrorLetter) {
+          return { ok: true, msg: `正解！この文には誤りがありません（${c.noErrorLetter} NO ERROR）。` };
+        }
+        return { ok: false, msg: `不正解。この文は正しい英文なので ${c.noErrorLetter}（NO ERROR）が正解です。` };
+      }
+
+      if (selectedLetter !== null && selectedLetter !== c.answerLetter) {
+        return { ok: false, msg: `誤りの記号が違います。正解は「${c.answerLetter}」➔ ${c.after} です。` };
+      }
+
+      const normVal = normalizeEnglish(userText).toLowerCase();
+      const matched = c.accepted.some(acc => normalizeEnglish(acc).toLowerCase() === normVal);
+      if (matched) {
+        return { ok: true, msg: `正解！ ${selectedLetter ? `記号「${c.answerLetter}」➔ ` : ''}${c.after}` };
+      }
+      return { ok: false, msg: `訂正語句が違います。正解は ${c.answerLetter} ➔ ${c.after} です。` };
+    }
+
+    function gradeCorrItem(corrId, isDummyNoError = false) {
+      const c = CORRECTIONS_DATA.find(item => item.id === corrId);
+      const val = document.getElementById(`corr-in-${corrId}`).value;
+      const fb = document.getElementById(`corr-fb-${corrId}`);
+      fb.classList.remove('hidden');
+
+      const selectedLetter = state.corrSubMode === 'exam' ? (state.corrSelections[corrId] || '') : null;
+      if (state.corrSubMode === 'exam' && !selectedLetter) {
+        fb.innerHTML = `<div class="text-xs font-bold text-amber-700 bg-amber-50 p-2 rounded border border-amber-200">⚠️ まず誤っている箇所の記号（ア〜${c.noErrorLetter}）を選択してください。</div>`;
+        return;
+      }
+
+      const res = checkCorrectionAnswer(c, val, selectedLetter, isDummyNoError);
+      if (res.ok) {
+        if (!isDummyNoError) {
+          state.progress.corr[corrId] = true;
+          saveProgress();
+        }
+        fb.innerHTML = `<div class="text-xs font-bold text-emerald-700 bg-emerald-50 p-2.5 rounded border border-emerald-200">🎉 ${res.msg}<div class="font-normal text-emerald-900 mt-1">${c.note}</div></div>`;
+      } else {
+        fb.innerHTML = `<div class="text-xs font-bold text-rose-700 bg-rose-50 p-2.5 rounded border border-rose-200">❌ ${res.msg}<div class="font-normal text-rose-900 mt-1">${c.note}</div></div>`;
+      }
+    }
+
+    function showCorrAnswer(corrId, isDummyNoError = false) {
+      const c = CORRECTIONS_DATA.find(item => item.id === corrId);
+      const fb = document.getElementById(`corr-fb-${corrId}`);
+      fb.classList.remove('hidden');
+      if (isDummyNoError) {
+        if (state.corrSubMode === 'exam') selectCorrLetter(corrId, c.noErrorLetter, true);
+        fb.innerHTML = `<div class="text-xs text-slate-700 bg-slate-100 p-2.5 rounded">正解: <span class="font-bold">${c.noErrorLetter} NO ERROR</span> — ${c.note}</div>`;
+        return;
+      }
+      if (state.corrSubMode === 'exam') selectCorrLetter(corrId, c.answerLetter, false);
+      document.getElementById(`corr-in-${corrId}`).value = c.accepted[0];
+      fb.innerHTML = `<div class="text-xs text-slate-700 bg-slate-100 p-2.5 rounded">正解表記: <span class="font-bold">${c.answerLetter}</span> ➔ <span class="font-mono font-bold">${c.after}</span> — ${c.note}</div>`;
+    }
+
+    // =========================================================================
+    // Mode 5: 全別解・言い換え暗記シート（赤シート機能付き）
+    // =========================================================================
+    function renderStudyMode(container, q) {
+      container.innerHTML = `
+        <div class="${state.redSheet ? 'red-sheet-active' : ''}" id="study-sheet-wrapper">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-5">
+            <div class="flex items-center gap-2">
+              <span class="bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded">Chapter ${q.chapter}</span>
+              <span class="font-bold text-slate-700">${q.section} ${q.num}</span>
+            </div>
+            <button onclick="toggleRedSheet()" class="px-4 py-1.5 rounded-lg text-xs font-bold transition shadow-xs ${
+              state.redSheet ? 'bg-rose-600 text-white' : 'bg-rose-100 text-rose-800 hover:bg-rose-200'
+            }">
+              ${state.redSheet ? '🟥 赤シート ON（タップで個別表示）' : '⬜ 赤シートで隠す'}
+            </button>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5">
+            <div class="text-xs font-bold text-slate-400 uppercase mb-1">問題文（日本語）</div>
+            <p class="text-base md:text-lg font-bold text-slate-800">${formatTextbookRaw(q.jp, true)}</p>
+          </div>
+
+          <div class="flex flex-wrap gap-4 text-xs text-slate-500 mb-4">
+            <span><span class="bracket-tag">[A / B]</span> ＝ 直前の語句と置き換え可能な表現</span>
+            <span><span class="paren-tag">(A)</span> ＝ 省略可能な語句・カンマ</span>
+          </div>
+
+          <div class="space-y-4 mb-6">
+            ${q.answers.map(ans => {
+              const paraphrases = extractParaphraseList(ans);
+              return `
+                <div class="p-4 rounded-xl border border-slate-200 bg-white shadow-2xs space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-0.5 rounded">${ans.label}</span>
+                      <span class="text-xs font-mono bg-indigo-50 text-indigo-800 px-2 py-0.5 rounded border border-indigo-100">【 ${ans.kw} 】</span>
+                    </div>
+                    <span class="text-xs text-slate-500">${ans.hint}</span>
+                  </div>
+                  <div class="font-mono text-sm md:text-base leading-relaxed text-slate-800 pt-1">
+                    ${formatTextbookRaw(ans.raw, true)}
+                  </div>
+                  ${paraphrases.length > 0 ? `
+                    <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-2">
+                      ${paraphrases.map(p => {
+                        if (p.type === 'optional') {
+                          return `<span class="text-xs bg-slate-50 border border-slate-200 px-2 py-0.5 rounded text-slate-600">省略可: <strong class="font-mono">(${p.items[0]})</strong></span>`;
+                        }
+                        return `<span class="text-xs bg-slate-50 border border-slate-200 px-2 py-0.5 rounded"><strong class="text-sky-700 font-mono">${p.items.join(' ⇄ ')}</strong>${p.optional ? ' <span class="text-slate-400">(省略可)</span>' : ''}</span>`;
+                      }).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        ${renderQuestionNavFooter(q)}
+      `;
+    }
+
+    function toggleRedSheet() {
+      state.redSheet = !state.redSheet;
+      renderWorkspace();
+    }
+
+    // =========================================================================
+    // Mode 6: 実戦模擬テスト (202612091604.pdf Part 2 本番演習)
+    // =========================================================================
+    function generateMockTest(scope = 'all', includeNoError = true) {
+      const corrPool = scope === 'all' || scope === 'unmastered'
+        ? [...CORRECTIONS_DATA]
+        : CORRECTIONS_DATA.filter(c => c.chapter === Number(scope));
+
+      const shuffledCorr = [...corrPool].sort(() => Math.random() - 0.5).slice(0, 4);
+      const q1Items = shuffledCorr.map((c, idx) => ({
+        corr: c,
+        isDummyNoError: includeNoError && idx === 2,
+        selectedLetter: '',
+        userFix: '',
+        result: null
+      }));
+
+      let qPool = scope === '7' || scope === '8'
+        ? QUESTIONS_DATA.filter(q => q.chapter === Number(scope))
+        : [...QUESTIONS_DATA];
+
+      if (scope === 'unmastered') {
+        const unm = qPool.filter(q => !isQuestionMastered(q));
+        if (unm.length >= 4) qPool = unm;
+      }
+
+      // パターンB (①②区切り穴埋め) 向き: parts.length >= 2 のルートを持つ問題
+      const multiPartQuestions = qPool.filter(q => q.answers.some(a => a.parts.length >= 2));
+      const pickedBQuestions = [...multiPartQuestions].sort(() => Math.random() - 0.5).slice(0, 2);
+      const pickedBIds = new Set(pickedBQuestions.map(q => q.id));
+
+      // パターンA (全文一本線) 向き: パターンBと被らない問題から2問
+      const remainingForA = qPool.filter(q => !pickedBIds.has(q.id));
+      const pickedAQuestions = [...remainingForA].sort(() => Math.random() - 0.5).slice(0, 2);
+
+      const q2Items = [];
+      pickedAQuestions.forEach(q => {
+        const targetAns = q.answers[Math.floor(Math.random() * q.answers.length)];
+        q2Items.push({
+          type: 'A',
+          q,
+          targetAns,
+          kw: targetAns.kw,
+          userInputs: [''],
+          result: null
+        });
+      });
+
+      pickedBQuestions.forEach(q => {
+        const candidates = q.answers.filter(a => a.parts.length >= 2);
+        const targetAns = candidates[Math.floor(Math.random() * candidates.length)];
+        q2Items.push({
+          type: 'B',
+          q,
+          targetAns,
+          kw: targetAns.kw,
+          userInputs: new Array(targetAns.parts.length).fill(''),
+          result: null
+        });
+      });
+
+      state.mockState = {
+        scope,
+        includeNoError,
+        graded: false,
+        q1Items,
+        q2Items
+      };
+    }
+
+    function gradeMockQ2Item(item, assembledInputs) {
+      const { type, q, targetAns, kw } = item;
+      let userSentence = '';
+      if (type === 'A') {
+        userSentence = assembledInputs[0] || '';
+      } else {
+        const segments = targetAns.parts.map((p, idx) => {
+          const cleaned = stripAccidentalOverlap(assembledInputs[idx] || '', p.pre, p.post);
+          return `${p.pre}${cleaned}${p.post}`;
+        });
+        userSentence = segments.join(' ');
+      }
+
+      const kwCheck = checkKeywordsUsed(userSentence, kw);
+
+      // パターンAは該当問題のすべての解答・別解ルートのどれかに合えばOK（かつ指定語句を使用）
+      // パターンBはまずターゲットルートと照合し、構造が合致する他ルートがあればそれも許容
+      const routesToCheck = type === 'A'
+        ? q.answers
+        : [targetAns, ...q.answers.filter(a => a !== targetAns)];
+
+      let matchedAns = null;
+      let bestRes = null;
+
+      for (const ans of routesToCheck) {
+        const res = checkEnglishAnswer(userSentence, ans);
+        if (res.isCorrect) {
+          matchedAns = ans;
+          bestRes = res;
+          break;
+        }
+        if (!bestRes || res.distance < bestRes.distance) {
+          bestRes = res;
+        }
+      }
+
+      if (matchedAns && kwCheck.ok) {
+        return {
+          ok: true,
+          userSentence,
+          matchedLabel: matchedAns.label,
+          closest: bestRes.closest,
+          kwMissing: []
+        };
+      }
+      if (matchedAns && !kwCheck.ok) {
+        return {
+          ok: false,
+          userSentence,
+          closest: getPrimarySentence(targetAns.raw, false),
+          kwMissing: kwCheck.missing,
+          reason: `英文自体は文法的に正しい別解ですが、指定語句【 ${kwCheck.missing.join(' / ')} 】が使われていません。`
+        };
+      }
+      return {
+        ok: false,
+        userSentence,
+        closest: bestRes ? bestRes.closest : getPrimarySentence(targetAns.raw, false),
+        kwMissing: kwCheck.missing,
+        reason: kwCheck.ok ? 'スペル・語順・時制・関係詞を確認してください。' : `指定語句【 ${kwCheck.missing.join(' / ')} 】が不足しています。`
+      };
+    }
+
+    function renderMockMode(container) {
+      if (!state.mockState) {
+        generateMockTest('all', true);
+      }
+      const ms = state.mockState;
+      const totalCount = ms.q1Items.length + ms.q2Items.length;
+      let correctCount = 0;
+      if (ms.graded) {
+        ms.q1Items.forEach(it => { if (it.result && it.result.ok) correctCount++; });
+        ms.q2Items.forEach(it => { if (it.result && it.result.ok) correctCount++; });
+      }
+
+      container.innerHTML = `
+        <div>
+          <!-- Mock Exam Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 mb-5">
+            <div>
+              <h2 class="text-base md:text-lg font-bold text-slate-900">Part 2 実戦模擬テスト（前回本番フォーマット完全再現）</h2>
+              <p class="text-xs text-slate-500">Q1（誤文訂正 4問）＋ Q2（パターンA 全文記述2問・パターンB ①②穴埋め2問）</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="mock-scope-sel" onchange="regenMockTest()" class="text-xs font-bold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+                <option value="all" ${ms.scope === 'all' ? 'selected' : ''}>出題範囲: 全範囲 (Ch.7 & 8)</option>
+                <option value="7" ${ms.scope === '7' ? 'selected' : ''}>出題範囲: Ch.7 のみ</option>
+                <option value="8" ${ms.scope === '8' ? 'selected' : ''}>出題範囲: Ch.8 のみ</option>
+                <option value="unmastered" ${ms.scope === 'unmastered' ? 'selected' : ''}>出題範囲: 未制覇優先</option>
+              </select>
+              <label class="flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-slate-100 px-2.5 py-1.5 rounded-lg cursor-pointer">
+                <input id="mock-noerr-chk" type="checkbox" onchange="regenMockTest()" ${ms.includeNoError ? 'checked' : ''} class="rounded text-indigo-600">
+                NO ERROR 混入
+              </label>
+              <button onclick="regenMockTest()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-lg transition">
+                🔄 テストを再生成
+              </button>
+            </div>
+          </div>
+
+          ${ms.graded ? `
+            <div class="mb-6 p-4 rounded-xl border-2 ${correctCount === totalCount ? 'border-emerald-400 bg-emerald-50' : 'border-indigo-300 bg-indigo-50'} flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider ${correctCount === totalCount ? 'text-emerald-700' : 'text-indigo-700'}">模擬テスト採点結果</div>
+                <div class="text-2xl font-bold text-slate-900">${correctCount} / ${totalCount} 問正解 <span class="text-base font-mono ml-2">(${Math.round((correctCount / totalCount) * 100)}%)</span></div>
+              </div>
+              <button onclick="regenMockTest()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm">
+                新しいセットで再挑戦 →
+              </button>
+            </div>
+          ` : ''}
+
+          <!-- Q1 Section -->
+          <div class="mb-8">
+            <div class="bg-slate-900 text-white px-4 py-2.5 rounded-t-xl flex items-center justify-between">
+              <span class="font-bold text-sm">Part 2 — Q1</span>
+              <span class="text-xs text-slate-300">誤りを含む記号を選び，正しく訂正せよ（誤りがない場合は NO ERROR の記号）</span>
+            </div>
+            <div class="border border-t-0 border-slate-200 rounded-b-xl p-4 space-y-5 bg-slate-50/40">
+              ${ms.q1Items.map((it, idx) => {
+                const c = it.corr;
+                const letters = c.examParts.filter(p => p.letter).map(p => p.letter).concat([c.noErrorLetter]);
+                return `
+                  <div class="bg-white p-4 rounded-xl border ${it.result ? (it.result.ok ? 'border-emerald-300' : 'border-rose-300') : 'border-slate-200'}">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="font-bold text-sm text-slate-800">(${idx + 1}) ${c.jp}</span>
+                      <span class="text-[11px] font-mono text-slate-400">Ch.${c.chapter} EX-A-1 ${c.num}</span>
+                    </div>
+                    <p class="font-mono text-sm md:text-base text-slate-900 mb-3 bg-slate-50 p-2.5 rounded border border-slate-100">
+                      ${renderExamSentenceHtml(c, it.isDummyNoError)}
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-xs font-bold text-slate-500">記号:</span>
+                      ${letters.map(l => `
+                        <button onclick="setMockQ1Letter(${idx}, '${l}')" class="px-2.5 py-1 rounded text-xs font-bold transition ${it.selectedLetter === l ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                          ${l}
+                        </button>
+                      `).join('')}
+                      <input id="mock-q1-fix-${idx}" type="text" value="${(it.userFix || '').replace(/"/g, '&quot;')}"
+                        oninput="state.mockState.q1Items[${idx}].userFix = this.value"
+                        placeholder="${it.selectedLetter === c.noErrorLetter ? 'NO ERROR のため不要' : (c.commaHint || '訂正後の語句...')}"
+                        ${it.selectedLetter === c.noErrorLetter ? 'disabled' : ''}
+                        class="ml-1 flex-1 min-w-[180px] px-3 py-1 border border-slate-300 rounded-lg font-mono text-sm disabled:bg-slate-100"
+                      >
+                      ${c.allowDeleteHelper ? `<button onclick="state.mockState.q1Items[${idx}].userFix='howを削除'; document.getElementById('mock-q1-fix-${idx}').value='howを削除'" class="text-xs bg-sky-100 text-sky-800 font-bold px-2 py-1 rounded">削除</button>` : ''}
+                    </div>
+                    ${it.result ? `
+                      <div class="mt-2.5 text-xs p-2.5 rounded ${it.result.ok ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-rose-50 text-rose-800 border border-rose-200'}">
+                        <div class="font-bold">${it.result.ok ? '○ ' : '× '}${it.result.msg}</div>
+                        <div class="mt-1 text-slate-600">${c.note}</div>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Q2 Section -->
+          <div class="mb-6">
+            <div class="bg-slate-900 text-white px-4 py-2.5 rounded-t-xl flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-sm">Part 2 — Q2</span>
+              <span class="text-xs text-slate-300">※【語句】が与えられている場合、それらを使用すること（活用可・他別解も条件を満たせば正解）</span>
+            </div>
+            <div class="border border-t-0 border-slate-200 rounded-b-xl p-4 space-y-5 bg-slate-50/40">
+              ${ms.q2Items.map((it, idx) => {
+                const { type, q, targetAns, kw, userInputs, result } = it;
+                return `
+                  <div class="bg-white p-4 rounded-xl border ${result ? (result.ok ? 'border-emerald-300' : 'border-rose-300') : 'border-slate-200'}">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span class="text-xs font-bold px-2 py-0.5 rounded ${type === 'A' ? 'bg-slate-200 text-slate-700' : 'bg-indigo-100 text-indigo-800'}">
+                        (${idx + 1}) ${type === 'A' ? 'パターンA：全文記述' : 'パターンB：①②枠組み穴埋め'}
+                      </span>
+                      <span class="text-[11px] font-mono text-slate-400">Ch.${q.chapter} ${q.section} ${q.num}</span>
+                    </div>
+                    <p class="text-sm md:text-base font-bold text-slate-800 mb-2">${q.jp}</p>
+                    <div class="mb-3">
+                      <span class="inline-block font-mono text-xs md:text-sm font-bold bg-indigo-50 text-indigo-900 border border-indigo-200 px-2.5 py-0.5 rounded">
+                        【 ${kw} 】
+                      </span>
+                    </div>
+
+                    ${type === 'A' ? `
+                      <input id="mock-q2-${idx}-0" type="text" value="${(userInputs[0] || '').replace(/"/g, '&quot;')}"
+                        oninput="state.mockState.q2Items[${idx}].userInputs[0] = this.value"
+                        placeholder="英文を1文まるごと入力..." autocomplete="off" spellcheck="false"
+                        class="w-full px-3 py-2 border-b-2 border-slate-400 bg-slate-50 focus:bg-white focus:border-indigo-600 focus:outline-none font-mono text-sm rounded-t"
+                      >
+                    ` : `
+                      <div class="space-y-2 p-3 bg-slate-50 rounded-lg border border-slate-200">
+                        ${targetAns.parts.map((p, pIdx) => `
+                          <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-mono font-bold text-indigo-600">${['①','②','③','④','⑤'][pIdx] || `(${pIdx+1})`}</span>
+                            ${p.pre.trim() ? `<span class="font-mono text-xs md:text-sm bg-white px-2 py-0.5 rounded border border-slate-200">${p.pre.trim()}</span>` : ''}
+                            <input id="mock-q2-${idx}-${pIdx}" type="text" value="${(userInputs[pIdx] || '').replace(/"/g, '&quot;')}"
+                              oninput="state.mockState.q2Items[${idx}].userInputs[${pIdx}] = this.value"
+                              placeholder="${p.target ? `空欄 ${pIdx + 1}` : '(入力不要)'}" autocomplete="off" spellcheck="false"
+                              class="flex-1 min-w-[180px] px-2.5 py-1 border-b-2 border-indigo-400 bg-white focus:outline-none focus:border-indigo-600 font-mono text-sm rounded"
+                            >
+                            ${p.post.trim() ? `<span class="font-mono text-xs md:text-sm bg-white px-2 py-0.5 rounded border border-slate-200">${p.post.trim()}</span>` : ''}
+                          </div>
+                        `).join('')}
+                      </div>
+                    `}
+
+                    ${result ? `
+                      <div class="mt-3 p-3 rounded-lg text-xs ${result.ok ? 'bg-emerald-50 border border-emerald-200 text-emerald-900' : 'bg-rose-50 border border-rose-200 text-rose-900'} space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <span class="font-bold">${result.ok ? `🎉 正解！（${result.matchedLabel}ルートで認定）` : `❌ 不正解：${result.reason}`}</span>
+                          <button onclick="switchMode('study', '${q.id}')" class="text-indigo-700 hover:underline font-bold">暗記シートで確認 ➔</button>
+                        </div>
+                        ${!result.ok ? `
+                          <div class="p-2 bg-white rounded border border-rose-100 font-mono text-sm">${renderWordDiff(result.userSentence, result.closest)}</div>
+                        ` : ''}
+                        <div class="text-slate-600 font-mono"><span class="font-sans font-bold">模範解答例:</span> ${formatTextbookRaw(targetAns.raw)}</div>
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="flex justify-center">
+            <button onclick="gradeMockTest()" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition text-sm md:text-base">
+              模擬テストを採点する
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function regenMockTest() {
+      const scope = document.getElementById('mock-scope-sel').value;
+      const includeNoError = document.getElementById('mock-noerr-chk').checked;
+      generateMockTest(scope, includeNoError);
+      renderWorkspace();
+    }
+
+    function setMockQ1Letter(idx, letter) {
+      if (!state.mockState) return;
+      state.mockState.q1Items[idx].selectedLetter = letter;
+      renderWorkspace();
+    }
+
+    function gradeMockTest() {
+      const ms = state.mockState;
+      if (!ms) return;
+
+      ms.q1Items.forEach((it, idx) => {
+        const inputEl = document.getElementById(`mock-q1-fix-${idx}`);
+        if (inputEl) it.userFix = inputEl.value;
+        it.result = checkCorrectionAnswer(it.corr, it.userFix, it.selectedLetter || '未選択', it.isDummyNoError);
+        if (it.result.ok && !it.isDummyNoError) {
+          state.progress.corr[it.corr.id] = true;
+        }
+      });
+
+      ms.q2Items.forEach((it, idx) => {
+        const vals = it.userInputs.map((_, pIdx) => {
+          const el = document.getElementById(`mock-q2-${idx}-${pIdx}`);
+          return el ? el.value : '';
+        });
+        it.userInputs = vals;
+        it.result = gradeMockQ2Item(it, vals);
+      });
+
+      ms.graded = true;
+      saveProgress();
+      renderWorkspace();
+    }
+
+    // =========================================================================
+    // Shared Question Navigation Footer
+    // =========================================================================
+    function renderQuestionNavFooter(q) {
+      const filtered = getFilteredQuestions();
+      const idx = filtered.findIndex(item => item.id === q.id);
+      const prevQ = idx > 0 ? filtered[idx - 1] : null;
+      const nextQ = idx < filtered.length - 1 ? filtered[idx + 1] : null;
+
+      return `
+        <div class="pt-4 border-t border-slate-200 flex items-center justify-between mt-4">
+          ${prevQ ? `
+            <button onclick="selectQuestion('${prevQ.id}')" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              ← 前の問題 (${prevQ.section} ${prevQ.num})
+            </button>
+          ` : '<div></div>'}
+          <span class="text-xs text-slate-400 font-mono">${idx + 1} / ${filtered.length}</span>
+          ${nextQ ? `
+            <button onclick="selectQuestion('${nextQ.id}')" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white transition">
+              次の問題 (${nextQ.section} ${nextQ.num}) →
+            </button>
+          ` : '<div></div>'}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. Initialization & Event Listeners
+    // =========================================================================
+    window.onload = function() {
+      loadProgress();
+      updateOverallProgressUI();
+      renderSidebarList();
+      renderWorkspace();
+
+      document.querySelectorAll('.mode-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          switchMode(tab.getAttribute('data-mode'));
+        });
+      });
+
+      const modal = document.getElementById('modal-overlay');
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      document.getElementById('modal-cancel').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('modal-ok').addEventListener('click', () => {
+        state.progress = { chunk: {}, full: {}, jp: {}, corr: {} };
+        saveProgress();
+        renderWorkspace();
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+    };
+  </script>
+</body>
+</html>

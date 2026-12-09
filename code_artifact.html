@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>英作文・完全制覇トレーニング (Chapter 5 & 6)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #f8fafc;
+    }
+    .red-sheet-active .secret-text {
+      color: transparent !important;
+      background-color: #fecdd3 !important;
+      border-radius: 4px;
+      user-select: none;
+      transition: all 0.2s;
+    }
+    .red-sheet-active .secret-text:hover,
+    .red-sheet-active .secret-text.revealed {
+      color: inherit !important;
+      background-color: #fef08a !important;
+    }
+    .bracket-tag {
+      color: #0284c7;
+      font-weight: 600;
+      background-color: #e0f2fe;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+    .paren-tag {
+      color: #64748b;
+      background-color: #f1f5f9;
+      padding: 0 3px;
+      border-radius: 4px;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="bg-indigo-600 text-white font-bold px-2.5 py-1 rounded-lg text-sm tracking-wider shadow-sm">完全制覇</span>
+        <h1 class="text-lg md:text-xl font-bold tracking-tight">時制(1)・(2) 全別解＆一言一句マスター</h1>
+      </div>
+
+      <!-- Overall Progress & Controls -->
+      <div class="flex items-center gap-4 text-sm">
+        <div class="flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+          <span class="text-slate-400 text-xs">総制覇率:</span>
+          <div class="w-24 sm:w-32 bg-slate-700 h-2.5 rounded-full overflow-hidden">
+            <div id="overall-progress-bar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="overall-progress-text" class="font-mono font-bold text-emerald-400">0%</span>
+        </div>
+        <button id="reset-progress-btn" class="text-xs text-slate-400 hover:text-rose-400 transition px-2 py-1 rounded border border-slate-700 hover:border-rose-400">
+          記録リセット
+        </button>
+      </div>
+    </div>
+
+    <!-- Mode Selector Tabs -->
+    <div class="bg-slate-800 border-t border-slate-700">
+      <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto no-scrollbar">
+        <button data-mode="chunk" class="mode-tab flex-shrink-0 px-4 py-2.5 text-sm font-medium border-b-2 border-indigo-400 text-indigo-300 bg-slate-900/50 transition">
+          ① 大型穴埋め＆指定語句
+        </button>
+        <button data-mode="full" class="mode-tab flex-shrink-0 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white transition">
+          ② 全別解コンプリート入力
+        </button>
+        <button data-mode="jp" class="mode-tab flex-shrink-0 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white transition">
+          ③ 英文和訳（一言一句一致）
+        </button>
+        <button data-mode="corr" class="mode-tab flex-shrink-0 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white transition">
+          ④ 誤文訂正 (EXERCISES A-1)
+        </button>
+        <button data-mode="study" class="mode-tab flex-shrink-0 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white transition">
+          ⑤ 全別解・言い換え暗記シート
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <div class="max-w-7xl mx-auto w-full flex-1 flex flex-col md:flex-row gap-6 p-4">
+    
+    <!-- Left Sidebar: Chapter & Question List -->
+    <aside class="w-full md:w-72 flex-shrink-0 flex flex-col gap-4">
+      <!-- Chapter Filter -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3">
+        <label class="block text-xs font-bold text-slate-500 uppercase mb-2">対象チャプター</label>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="chap-btn-all" onclick="setChapterFilter('all')" class="chap-btn col-span-2 py-1.5 px-3 rounded-lg text-xs font-bold bg-indigo-600 text-white">すべて表示 (Ch.5 & 6)</button>
+          <button id="chap-btn-5" onclick="setChapterFilter(5)" class="chap-btn py-1.5 px-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">5 時制(1)</button>
+          <button id="chap-btn-6" onclick="setChapterFilter(6)" class="chap-btn py-1.5 px-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">6 時制(2)</button>
+        </div>
+      </div>
+
+      <!-- Question Navigation List -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 flex-1 flex flex-col overflow-hidden max-h-[55vh] md:max-h-[calc(100vh-230px)]">
+        <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+          <span class="font-bold text-xs text-slate-600">問題リスト</span>
+          <span id="question-count-badge" class="text-xs bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full font-mono">20問</span>
+        </div>
+        <div id="question-list" class="divide-y divide-slate-100 overflow-y-auto flex-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="flex-1 flex flex-col gap-4 min-w-0">
+      <div id="workspace-container" class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 md:p-6 flex-1 flex flex-col justify-between">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Confirmation Modal (No alert/confirm) -->
+  <div id="modal-overlay" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">確認</h3>
+      <p id="modal-msg" class="text-sm text-slate-600 mb-6">学習記録をリセットしますか？</p>
+      <div class="flex justify-end gap-3">
+        <button id="modal-cancel" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">キャンセル</button>
+        <button id="modal-ok" class="px-4 py-2 rounded-lg text-sm font-medium bg-rose-600 text-white hover:bg-rose-700">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Complete Database from the 5 Textbook Pages (Chapters 5 & 6)
+    // =========================================================================
+    const CORRECTIONS_DATA = [
+      // Chapter 5 EXERCISES A-1
+      { id: "c5-a1-1", chapter: 5, num: "(1)", before: "have lived", after: "lived", accepted: ["lived"], sentence: "I [have lived] in Germany for three years when I was a child.", note: "過去の特定の時期（when I was a child）を表す語句があるため過去形にする。" },
+      { id: "c5-a1-2", chapter: 5, num: "(2)", before: "have visited", after: "visited", accepted: ["visited"], sentence: "I [have visited] Toji Temple two years ago.", note: "two years ago という過去の一時点を表す副詞句があるため現在完了形は使えない。" },
+      { id: "c5-a1-3", chapter: 5, num: "(3)", before: "do not put on", after: "have not put on", accepted: ["have not put on", "haven't put on"], sentence: "I [do not put on] my clothes yet.", note: "完了・未完了を表す yet とともに用いられているため現在完了形にする。" },
+      { id: "c5-a1-4", chapter: 5, num: "(4)", before: "finished", after: "have finished", accepted: ["have finished", "’ve finished", "'ve finished"], sentence: "I [finished] the homework, and I can go out.", note: "宿題を終えた結果「今出かけられる」と現在の状況に焦点があるため現在完了形にする。" },
+      { id: "c5-a1-5", chapter: 5, num: "(5)", before: "for", after: "over [in / during]", accepted: ["over", "in", "during"], sentence: "Things have changed dramatically [for] the last few years.", note: "the last few years の前では over, in, during などを用いる。" },
+      // Chapter 6 EXERCISES A-1
+      { id: "c6-a1-1", chapter: 6, num: "(1)", before: "are going to", after: "will / can", accepted: ["will", "can", "will / can"], sentence: "If you hurry, you [are going to] make it to the third performance.", note: "条件節を伴う主節での単純未来・可能の推量には will や can を用いる。" },
+      { id: "c6-a1-2", chapter: 6, num: "(2)", before: "I am going", after: "I will go", accepted: ["I will go", "I'll go"], sentence: "Someone is knocking on the door. [I am going] to see who it is.", note: "その場で思いついた意志（今すぐ見に行く）には will を用いる。" },
+      { id: "c6-a1-3", chapter: 6, num: "(3)", before: "stops", after: "is going to stop / will stop", accepted: ["is going to stop", "will stop", "is going to stop / will stop"], sentence: "The weather forecast says that it [stops] raining by this evening.", note: "未来の予測を表す名詞節内なので未来表現（is going to stop / will stop）にする。" },
+      { id: "c6-a1-4", chapter: 6, num: "(4)", before: "We all wait for you.", after: "We are all waiting for you.", accepted: ["We are all waiting for you.", "We're all waiting for you."], sentence: "Hurry up! [We all wait for you.]", note: "「今まさにみんなが待っている」という進行中の動作なので現在進行形にする。" },
+      { id: "c6-a1-5", chapter: 6, num: "(5)", before: "is walking", after: "walks", accepted: ["walks"], sentence: "My father [is walking] our dog every morning.", note: "every morning（毎朝の現在の習慣）を表すため現在形にする。" }
+    ];
+
+    const QUESTIONS_DATA = [
+      // ==================== CHAPTER 5: EXERCISES A - 2 ====================
+      {
+        id: "c5-a2-1",
+        chapter: 5,
+        section: "EXERCISES A - 2",
+        num: "(1)",
+        jp: "私は3年間フィンランドに住んでいますが，フィンランド語を上手に話すことはいまだに難しいです。",
+        answers: [
+          {
+            label: "解答",
+            raw: "I have lived in Finland for three years. However, I still find it difficult to speak Finnish well.",
+            hint: "現在完了形 + 2文構成 (However, ...形式目的語構文)",
+            kw: "live, find",
+            parts: [
+              { pre: "I ", target: "have lived in Finland for three years", post: ". However," },
+              { pre: "I ", target: "still find it difficult to speak Finnish well", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "I have been living in Finland for three years, but I still have difficulty speaking Finnish well.",
+            hint: "現在完了進行形 + 名詞 difficulty を用いた構文",
+            kw: "live, difficulty",
+            parts: [
+              { pre: "I ", target: "have been living in Finland for three years", post: "," },
+              { pre: "but I ", target: "still have difficulty speaking Finnish well", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "It has been three years since I came to Finland, but even now I am a poor speaker of Finnish.",
+            hint: "It has been ~ since S + 過去形 / 名詞 speaker を用いた構文",
+            kw: "since, speaker",
+            parts: [
+              { pre: "", target: "It has been three years since I came to Finland", post: "," },
+              { pre: "but ", target: "even now I am a poor speaker of Finnish", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c5-a2-2",
+        chapter: 5,
+        section: "EXERCISES A - 2",
+        num: "(2)",
+        jp: "ケンタは大学時代に交換留学生として1年間オーストラリアで学んだことがある。",
+        answers: [
+          {
+            label: "解答",
+            raw: "Kenta studied as an exchange student in Australia for a year when he was in university [in college].",
+            hint: "Kentaを主語にして始め、後半を when節にする",
+            kw: "study, when",
+            parts: [
+              { pre: "Kenta ", target: "studied as an exchange student in Australia", post: "" },
+              { pre: "", target: "for a year when he was in university", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "When he was a university student [a college student], Kenta studied in Australia for one year as an exchange student.",
+            hint: "When節を文頭に置き、期間に one を用いる",
+            kw: "when, study, one",
+            parts: [
+              { pre: "", target: "When he was a university student", post: "," },
+              { pre: "Kenta ", target: "studied in Australia for one year as an exchange student", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "When he was in university, Kenta went to Australia as an exchange student and studied for a year.",
+            hint: "When節から始め、主節で2つの過去形動詞を and でつなぐ",
+            kw: "when, go, study",
+            parts: [
+              { pre: "", target: "When he was in university", post: "," },
+              { pre: "Kenta ", target: "went to Australia as an exchange student and studied for a year", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "As a university student, Kenta spent one year in Australia on an exchange program.",
+            hint: "前置詞 As から始め、動詞 spend と on an exchange program を用いる",
+            kw: "As, spend, program",
+            parts: [
+              { pre: "", target: "As a university student", post: "," },
+              { pre: "Kenta ", target: "spent one year in Australia on an exchange program", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c5-a2-3",
+        chapter: 5,
+        section: "EXERCISES A - 2",
+        num: "(3)",
+        jp: "朝からずっとコンピュータに向かっていたので，目が疲れました。",
+        answers: [
+          {
+            label: "解答",
+            raw: "I have been staring at the computer screen since this morning, so my eyes are tired [hurt].",
+            hint: "I を主語にし、stare at the computer screen と接続詞 so を用いる",
+            kw: "stare, screen",
+            parts: [
+              { pre: "I ", target: "have been staring at the computer screen since this morning", post: "," },
+              { pre: "so ", target: "my eyes are tired", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "My eyes are tired [hurt](,) because I have been staring [looking] at the computer screen since this morning.",
+            hint: "My eyes を主語にして前に置き、because節で理由を述べる",
+            kw: "tired [hurt], stare [look]",
+            parts: [
+              { pre: "My eyes ", target: "are tired", post: " because" },
+              { pre: "I ", target: "have been staring at the computer screen since this morning", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "I have been working on [working at] a computer since this morning, which has tired my eyes.",
+            hint: "work on [at] a computer を用い、関係代名詞 which で結果をつなぐ",
+            kw: "work, which",
+            parts: [
+              { pre: "I ", target: "have been working on a computer since this morning", post: "," },
+              { pre: "", target: "which has tired my eyes", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "I have tired eyes(,) because I have been using the computer since this morning.",
+            hint: "have tired eyes で「目が疲れている」を表し、use the computer を用いる",
+            kw: "have, use",
+            parts: [
+              { pre: "I ", target: "have tired eyes", post: " because" },
+              { pre: "I ", target: "have been using the computer since this morning", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c5-a2-4",
+        chapter: 5,
+        section: "EXERCISES A - 2",
+        num: "(4)",
+        jp: "ここ数日間であまりにも多くの人と会ったので，その人たちの名前をすべて覚えているわけではありません。",
+        answers: [
+          {
+            label: "解答",
+            raw: "I have met so many people over [in / during] the last [past] few days that I cannot [do not] remember all of their names [everyone's name].",
+            hint: "so ~ that 構文を用いる",
+            kw: "so, remember",
+            parts: [
+              { pre: "I ", target: "have met so many people over the last few days", post: "" },
+              { pre: "", target: "that I cannot remember all of their names", post: "." }
+            ]
+          },
+          {
+            label: "別解",
+            raw: "I have met too many people over [in / during] the last few days, so I cannot recall everyone's name.",
+            hint: "too ~ , so ... 構文を用いる",
+            kw: "too, recall",
+            parts: [
+              { pre: "I ", target: "have met too many people over the last few days", post: "," },
+              { pre: "so I ", target: "cannot recall everyone's name", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c5-a2-5",
+        chapter: 5,
+        section: "EXERCISES A - 2",
+        num: "(5)",
+        jp: "ガーデンウェディングに出席するのは，私にはこれがはじめてのことです。",
+        answers: [
+          {
+            label: "解答",
+            raw: "This is the first time (that) I have (ever) attended [been to] a garden wedding [an outdoor wedding].",
+            hint: "This is the first time + 現在完了形",
+            kw: "This, attend [be to]",
+            parts: [
+              { pre: "", target: "This is the first time", post: "" },
+              { pre: "I ", target: "have attended a garden wedding", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "Today I am going to an outdoor wedding for the first time (in my life).",
+            hint: "Today から始め、現在進行形で未来の予定を表す",
+            kw: "Today, go, outdoor",
+            parts: [
+              { pre: "", target: "Today I am going to an outdoor wedding", post: "" },
+              { pre: "", target: "for the first time", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "I have never attended a garden wedding before.",
+            hint: "never を用いた現在完了の経験用法",
+            kw: "never, before",
+            parts: [
+              { pre: "I ", target: "have never attended", post: "" },
+              { pre: "", target: "a garden wedding before", post: "." }
+            ]
+          }
+        ]
+      },
+
+      // ==================== CHAPTER 5: EXERCISES B ====================
+      {
+        id: "c5-b-1",
+        chapter: 5,
+        section: "EXERCISES B",
+        num: "(1)",
+        jp: "先週，私は図書館から本を2冊借りたが，もうどちらも読んでしまった。",
+        answers: [
+          {
+            label: "解答",
+            raw: "Last week(,) I borrowed two books from the library, and [but] I have already read both of them.",
+            hint: "borrow ~ from the library + 等位接続詞 and [but] でつなぐ",
+            kw: "borrow, already",
+            parts: [
+              { pre: "", target: "Last week I borrowed two books from the library", post: "," },
+              { pre: "and I ", target: "have already read both of them", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "Last week(,) I borrowed two books from the library, both of which I have already read.",
+            hint: "borrow ~ from the library + 関係代名詞 both of which を用いる",
+            kw: "borrow, which, already",
+            parts: [
+              { pre: "", target: "Last week I borrowed two books from the library", post: "," },
+              { pre: "", target: "both of which I have already read", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "I have finished reading both of the books (that) I borrowed from the library last week.",
+            hint: "finish reading ~ を主節にして文頭に置く",
+            kw: "finish, borrow",
+            parts: [
+              { pre: "I ", target: "have finished reading both of the books", post: "" },
+              { pre: "I ", target: "borrowed from the library last week", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c5-b-2",
+        chapter: 5,
+        section: "EXERCISES B",
+        num: "(2)",
+        jp: "ジリアンとマーティンは6月に結婚することに決めた。ふたりとも結婚する日を楽しみにしている。",
+        answers: [
+          {
+            label: "解答",
+            raw: "Jillian and Martin have decided to get married in June. They are both looking forward to their wedding day.",
+            hint: "decide to get married + look forward to their wedding day",
+            kw: "decide, wedding",
+            parts: [
+              { pre: "Jillian and Martin ", target: "have decided to get married in June", post: "." },
+              { pre: "They ", target: "are both looking forward to their wedding day", post: "." }
+            ]
+          },
+          {
+            label: "別解",
+            raw: "Jillian and Martin are planning to get married in June. Both of them are looking forward to the day when their marriage is going to be held [is to be held].",
+            hint: "plan to get married + 関係副詞 when を用いる",
+            kw: "plan, hold",
+            parts: [
+              { pre: "Jillian and Martin ", target: "are planning to get married in June", post: "." },
+              { pre: "Both of them ", target: "are looking forward to the day when their marriage is going to be held", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c5-b-3",
+        chapter: 5,
+        section: "EXERCISES B",
+        num: "(3)",
+        jp: "社会のさまざまな要求に応じるべく，過去10年の間に大学の入学試験の形は変わりました。",
+        answers: [
+          {
+            label: "解答",
+            raw: "The style [format] of university entrance exams has changed over [in / during] the last [past] ten years [decade] (in order) to meet [satisfy / comply with] (the) various needs [demands / requests / requirements] of society.",
+            hint: "The style of university entrance exams + (in order) to meet various needs of society",
+            kw: "style [format], meet [satisfy]",
+            parts: [
+              { pre: "", target: "The style of university entrance exams has changed over the last ten years", post: "" },
+              { pre: "", target: "to meet various needs of society", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "The style [format] of entrance exams for universities has changed over [in / during] the past [last] ten years due to [because of] (the) various demands of society [various social demands / society's various demands].",
+            hint: "entrance exams for universities + due to [because of]",
+            kw: "for, due to [because of]",
+            parts: [
+              { pre: "", target: "The style of entrance exams for universities has changed over the past ten years", post: "" },
+              { pre: "", target: "due to various demands of society", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "The style of university entrance exams has changed over the last decade in response to various social requirements.",
+            hint: "decade + in response to various social requirements を用いる",
+            kw: "decade, response",
+            parts: [
+              { pre: "", target: "The style of university entrance exams has changed over the last decade", post: "" },
+              { pre: "", target: "in response to various social requirements", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "The style of university entrance exams has changed over the last decade in order to keep up with social changes [what is going on in society].",
+            hint: "decade + in order to keep up with social changes を用いる",
+            kw: "decade, keep",
+            parts: [
+              { pre: "", target: "The style of university entrance exams has changed over the last decade", post: "" },
+              { pre: "", target: "in order to keep up with social changes", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c5-b-4",
+        chapter: 5,
+        section: "EXERCISES B",
+        num: "(4)",
+        jp: "4月からはいよいよ大学生になるので，親元を離れて，アパートを借りることにしました。自立するよいチャンスになると思っています。",
+        answers: [
+          {
+            label: "解答",
+            raw: "I am going to be [become] a university student [a college student] this April, so I have decided [I am determined] to live away from home and rent an apartment. I think (that) this will be [give me] an opportunity [a (good) chance] to become independent [to live my own life / to live (all) by myself].",
+            hint: "live away from home and rent an apartment + an opportunity to become independent",
+            kw: "decide, away, rent, independent",
+            parts: [
+              { pre: "I ", target: "am going to be a university student this April", post: "," },
+              { pre: "so I ", target: "have decided to live away from home and rent an apartment", post: "." },
+              { pre: "I think ", target: "this will be an opportunity to become independent", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "I have decided [I am determined] to live away from home and live alone [live (all) by myself / live on my own] in an apartment when I become a university student [a college student] this [next] April. This will be an opportunity [a (good) chance] to become independent (of my parents).",
+            hint: "live away from home and live alone in an apartment + when節",
+            kw: "away, alone, when, independent",
+            parts: [
+              { pre: "I ", target: "have decided to live away from home and live alone in an apartment", post: "" },
+              { pre: "", target: "when I become a university student this April", post: "." },
+              { pre: "This ", target: "will be an opportunity to become independent", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "I have decided to live away from home and rent an apartment when I become a university student next April. This will give me an opportunity [a (good) chance] to become independent.",
+            hint: "live away from home and rent an apartment + when節 + next April + give me",
+            kw: "away, rent, next, give",
+            parts: [
+              { pre: "I ", target: "have decided to live away from home and rent an apartment", post: "" },
+              { pre: "", target: "when I become a university student next April", post: "." },
+              { pre: "This ", target: "will give me an opportunity to become independent", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c5-b-5",
+        chapter: 5,
+        section: "EXERCISES B",
+        num: "(5)",
+        jp: "ここ数年の急速な少子化と，平均寿命の伸びによる高齢化という現象は，多くの問題を引き起こしている。",
+        answers: [
+          {
+            label: "解答",
+            raw: "For the last [past] few [several] years, the rapid decline in the birthrate [birth rate] and the aging of (our) society [of the population] due to [because of / as a result of] an increased [longer] average life expectancy have been creating [causing / leading to / bringing about] many [a lot of] problems.",
+            hint: "For the last few years + the rapid decline in the birthrate + due to an increased average life expectancy",
+            kw: "For, decline, due to, create [cause]",
+            parts: [
+              { pre: "", target: "For the last few years", post: "," },
+              { pre: "", target: "the rapid decline in the birthrate and the aging of society", post: "" },
+              { pre: "", target: "due to an increased average life expectancy have been creating many problems", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "The rapid decline [decrease] in recent years in the number of children and the aging [ageing] of our society as a result of an increased average life expectancy are creating [causing / leading to / bringing about] many problems.",
+            hint: "in recent years in the number of children + as a result of an increased average life expectancy",
+            kw: "recent, number, result, create",
+            parts: [
+              { pre: "", target: "The rapid decline in recent years in the number of children and the aging of our society", post: "" },
+              { pre: "", target: "as a result of an increased average life expectancy are creating many problems", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "For the last [past] few [several] years(,) the number of children has been rapidly decreasing [declining], and our society has been quickly [rapidly] aging due to an increased average life expectancy. This (phenomenon) is [These (phenomena) are] creating [causing / leading to / bringing about] many problems.",
+            hint: "2文構成: has been rapidly decreasing + has been quickly aging due to ~ + This is creating ~",
+            kw: "For, decrease, quickly, This",
+            parts: [
+              { pre: "", target: "For the last few years", post: "," },
+              { pre: "", target: "the number of children has been rapidly decreasing", post: "," },
+              { pre: "and our society ", target: "has been quickly aging due to an increased average life expectancy", post: "." },
+              { pre: "This ", target: "is creating many problems", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "Nowadays [These days](,) the number of children is rapidly decreasing, and our society is rapidly aging due to a longer [an increased] life expectancy. This is causing many problems now.",
+            hint: "Nowadays + 現在進行形 + due to a longer life expectancy + causing many problems now",
+            kw: "Nowadays, longer, cause, now",
+            parts: [
+              { pre: "", target: "Nowadays", post: "," },
+              { pre: "", target: "the number of children is rapidly decreasing", post: "," },
+              { pre: "and our society ", target: "is rapidly aging due to a longer life expectancy", post: "." },
+              { pre: "This ", target: "is causing many problems now", post: "." }
+            ]
+          },
+          {
+            label: "別解4",
+            raw: "Nowadays [These days] many problems are arising because of the low birthrate and the aging of our society.",
+            hint: "many problems are arising + because of the low birthrate and the aging of our society",
+            kw: "Nowadays, arise, because of, low",
+            parts: [
+              { pre: "", target: "Nowadays many problems are arising", post: "" },
+              { pre: "", target: "because of the low birthrate and the aging of our society", post: "." }
+            ]
+          }
+        ]
+      },
+
+      // ==================== CHAPTER 6: EXERCISES A - 2 ====================
+      {
+        id: "c6-a2-1",
+        chapter: 6,
+        section: "EXERCISES A - 2",
+        num: "(1)",
+        jp: "私たちは，生活している中で知らずしらずたくさんの道具を使っています。",
+        answers: [
+          {
+            label: "解答",
+            raw: "We use many tools in our daily lives without being aware of it.",
+            hint: "in our daily lives + without being aware of it",
+            kw: "daily, aware",
+            parts: [
+              { pre: "We ", target: "use many tools in our daily lives", post: "" },
+              { pre: "", target: "without being aware of it", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "We use a lot of tools every day without realizing it.",
+            hint: "a lot of tools every day + without realizing it",
+            kw: "every day, realize",
+            parts: [
+              { pre: "We ", target: "use a lot of tools every day", post: "" },
+              { pre: "", target: "without realizing it", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "We use more tools in our daily lives than we might expect.",
+            hint: "比較級 more tools in our daily lives + than we might expect",
+            kw: "more, expect",
+            parts: [
+              { pre: "We ", target: "use more tools in our daily lives", post: "" },
+              { pre: "", target: "than we might expect", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c6-a2-2",
+        chapter: 6,
+        section: "EXERCISES A - 2",
+        num: "(2)",
+        jp: "今日，友人が日曜日に訪ねてくるというメールを受け取った。",
+        answers: [
+          {
+            label: "解答",
+            raw: "Today(,) I received [got] an email [e-mail] from a friend saying (that) he was going to come [he is going to come / was coming] to see me on Sunday.",
+            hint: "received an email from a friend saying + he was going to come to see me on Sunday",
+            kw: "receive [get], say",
+            parts: [
+              { pre: "", target: "Today I received an email from a friend saying", post: "" },
+              { pre: "he ", target: "was going to come to see me on Sunday", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "I received an email [e-mail] from a friend today that [which] said (that) she will [she would] come to see me this Sunday [next Sunday].",
+            hint: "関係代名詞 that [which] said + come to see me this Sunday",
+            kw: "that [which], this [next]",
+            parts: [
+              { pre: "I ", target: "received an email from a friend today", post: "" },
+              { pre: "", target: "that said she will come to see me this Sunday", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "Today, a friend sent me an email [e-mail] saying (that) she [he] would come and see me on Sunday.",
+            hint: "a friend sent me an email saying + come and see me on Sunday",
+            kw: "send, and",
+            parts: [
+              { pre: "", target: "Today", post: "," },
+              { pre: "", target: "a friend sent me an email saying", post: "" },
+              { pre: "she ", target: "would come and see me on Sunday", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c6-a2-3",
+        chapter: 6,
+        section: "EXERCISES A - 2",
+        num: "(3)",
+        jp: "まだ決めていませんが，映画を見に行こうかと考えています。",
+        answers: [
+          {
+            label: "解答",
+            raw: "I have not decided yet [not yet decided], but I am thinking of [about] going to (see) a movie.",
+            hint: "have not decided yet + am thinking of going to a movie",
+            kw: "yet, think",
+            parts: [
+              { pre: "I ", target: "have not decided yet", post: "," },
+              { pre: "but I ", target: "am thinking of going to a movie", post: "." }
+            ]
+          },
+          {
+            label: "別解",
+            raw: "I have still not decided, but I might go to the movies.",
+            hint: "have still not decided + might go to the movies",
+            kw: "still, might",
+            parts: [
+              { pre: "I ", target: "have still not decided", post: "," },
+              { pre: "but I ", target: "might go to the movies", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c6-a2-4",
+        chapter: 6,
+        section: "EXERCISES A - 2",
+        num: "(4)",
+        jp: "私は，以前自転車で通勤していましたが，今ではバスを使っています。",
+        answers: [
+          {
+            label: "解答",
+            raw: "I used to commute (to work) by bicycle [by bike], but now [nowadays / these days](,) I take [use] the bus [I go [travel] by bus].",
+            hint: "used to commute by bicycle + now I take the bus",
+            kw: "commute, take [use]",
+            parts: [
+              { pre: "I ", target: "used to commute by bicycle", post: "," },
+              { pre: "but ", target: "now I take the bus", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "I used to go to work by bike before, but now I go by bus.",
+            hint: "used to go to work by bike before + now I go by bus",
+            kw: "before, go",
+            parts: [
+              { pre: "I ", target: "used to go to work by bike before", post: "," },
+              { pre: "but ", target: "now I go by bus", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "I used to go to work by bicycle, but now I travel by bus.",
+            hint: "used to go to work by bicycle + now I travel by bus",
+            kw: "work, travel",
+            parts: [
+              { pre: "I ", target: "used to go to work by bicycle", post: "," },
+              { pre: "but ", target: "now I travel by bus", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "I used to cycle [bike] to work, but now I go by bus.",
+            hint: "used to cycle [bike] to work + now I go by bus",
+            kw: "cycle [bike]",
+            parts: [
+              { pre: "I ", target: "used to cycle to work", post: "," },
+              { pre: "but ", target: "now I go by bus", post: "." }
+            ]
+          },
+          {
+            label: "別解4",
+            raw: "I used to ride a bicycle [a bike] to work, but now I go by bus.",
+            hint: "used to ride a bicycle to work + now I go by bus",
+            kw: "ride",
+            parts: [
+              { pre: "I ", target: "used to ride a bicycle to work", post: "," },
+              { pre: "but ", target: "now I go by bus", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c6-a2-5",
+        chapter: 6,
+        section: "EXERCISES A - 2",
+        num: "(5)",
+        jp: "忙しすぎて家族と過ごす時間が十分にないと多くの父親がこぼしている。",
+        answers: [
+          {
+            label: "解答",
+            raw: "Many [A lot of] fathers complain [are complaining] that they are too busy to spend enough time [much time] with their families [with their family].",
+            hint: "complain that they are too busy + to spend enough time with their families",
+            kw: "complain, too",
+            parts: [
+              { pre: "Many fathers ", target: "complain that they are too busy", post: "" },
+              { pre: "", target: "to spend enough time with their families", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "Many fathers are unhappy [grumble] that they are very busy working [very busy with work] and that they cannot find enough time to be [to do something] with their families.",
+            hint: "are unhappy [grumble] that they are very busy working + cannot find enough time to be with their families",
+            kw: "unhappy [grumble], find",
+            parts: [
+              { pre: "Many fathers ", target: "are unhappy that they are very busy working", post: "" },
+              { pre: "and that they ", target: "cannot find enough time to be with their families", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "A lot of fathers are complaining about being too busy to spend enough time with their families.",
+            hint: "complain about being too busy + to spend enough time with their families",
+            kw: "about, spend",
+            parts: [
+              { pre: "A lot of fathers ", target: "are complaining about being too busy", post: "" },
+              { pre: "", target: "to spend enough time with their families", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "A lot of fathers complain that they do not have enough time to spend with their families because they are so [too] busy.",
+            hint: "do not have enough time to spend with their families + because they are so busy",
+            kw: "have, because",
+            parts: [
+              { pre: "A lot of fathers ", target: "complain that they do not have enough time to spend with their families", post: "" },
+              { pre: "", target: "because they are so busy", post: "." }
+            ]
+          }
+        ]
+      },
+
+      // ==================== CHAPTER 6: EXERCISES B ====================
+      {
+        id: "c6-b-1",
+        chapter: 6,
+        section: "EXERCISES B",
+        num: "(1)",
+        jp: "私たちのバンドが明後日コンサートをするんだけど，ホールに楽器を運んでくれる人を探しているんだ。",
+        answers: [
+          {
+            label: "解答",
+            raw: "Our band is going to give [have] a concert the day after tomorrow. We are looking for people to take our instruments to the concert hall.",
+            hint: "give a concert the day after tomorrow + looking for people to take our instruments to the concert hall",
+            kw: "tomorrow, people, hall",
+            parts: [
+              { pre: "Our band ", target: "is going to give a concert the day after tomorrow", post: "." },
+              { pre: "We ", target: "are looking for people to take our instruments to the concert hall", post: "." }
+            ]
+          },
+          {
+            label: "別解",
+            raw: "Our band is going to have a concert two days from now. We are looking for someone who can help us take our instruments to the concert venue.",
+            hint: "two days from now + someone who can help us take our instruments to the concert venue",
+            kw: "now, someone, help, venue",
+            parts: [
+              { pre: "Our band ", target: "is going to have a concert two days from now", post: "." },
+              { pre: "We ", target: "are looking for someone who can help us take our instruments to the concert venue", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c6-b-2",
+        chapter: 6,
+        section: "EXERCISES B",
+        num: "(2)",
+        jp: "昨日，マイケルは3時には着くと言ってたのに，まだ来てない。何かあったのだろうか。",
+        answers: [
+          {
+            label: "解答",
+            raw: "Yesterday(,) Michael told me (that) he would arrive [was going to arrive / was arriving] (here) by three (o'clock), but he has not showed up yet [not yet showed up]. I wonder what has happened to him.",
+            hint: "arrive by three + has not showed up yet + I wonder what has happened to him",
+            kw: "arrive, show, wonder",
+            parts: [
+              { pre: "", target: "Yesterday Michael told me he would arrive by three", post: "," },
+              { pre: "but he ", target: "has not showed up yet", post: "." },
+              { pre: "I ", target: "wonder what has happened to him", post: "." }
+            ]
+          },
+          {
+            label: "別解",
+            raw: "Yesterday(,) Michael told us (that) he would get [was going to get / was getting] here by three (o'clock), but he has still not shown up. What has happened to him?",
+            hint: "get here by three + has still not shown up + What has happened to him?",
+            kw: "us, get, still",
+            parts: [
+              { pre: "", target: "Yesterday Michael told us he would get here by three", post: "," },
+              { pre: "but he ", target: "has still not shown up", post: "." },
+              { pre: "", target: "What has happened to him", post: "?" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c6-b-3",
+        chapter: 6,
+        section: "EXERCISES B",
+        num: "(3)",
+        jp: "暖かい部屋から寒い戸外へ出ると，体がブルブル震えますが，これは体を震わせることで体温の低下を防いでいるのです。",
+        answers: [
+          {
+            label: "解答",
+            raw: "When [If] you go out of [leave] a warm room into the cold outside, your body shivers [trembles / shakes / shudders]. This [Doing so / This action] prevents [keeps] your body temperature from decreasing [declining / falling] [you [it] from getting cold].",
+            hint: "go out of a warm room into the cold outside + prevents your body temperature from decreasing",
+            kw: "outside, prevent [keep]",
+            parts: [
+              { pre: "", target: "When you go out of a warm room into the cold outside", post: "," },
+              { pre: "", target: "your body shivers", post: "." },
+              { pre: "This ", target: "prevents your body temperature from decreasing", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "When we go out of a warm room on a cold day, our body shivers. This is how it prevents [keeps] its temperature [our body temperature] from decreasing [declining / falling].",
+            hint: "go out of a warm room on a cold day + This is how it prevents its temperature from decreasing",
+            kw: "day, how",
+            parts: [
+              { pre: "", target: "When we go out of a warm room on a cold day", post: "," },
+              { pre: "", target: "our body shivers", post: "." },
+              { pre: "This ", target: "is how it prevents its temperature from decreasing", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "When you leave a warm room and go out in [go into] the cold, you shiver. By doing so, you avoid getting cold [losing body heat].",
+            hint: "leave a warm room and go out in the cold + By doing so, you avoid getting cold",
+            kw: "leave, avoid",
+            parts: [
+              { pre: "", target: "When you leave a warm room and go out in the cold", post: "," },
+              { pre: "", target: "you shiver", post: "." },
+              { pre: "", target: "By doing so", post: "," },
+              { pre: "you ", target: "avoid getting cold", post: "." }
+            ]
+          },
+          {
+            label: "別解3",
+            raw: "When you move from a warm room into the cold outside, your body shivers. This enables your body to maintain its temperature [to prevent a decrease in its temperature].",
+            hint: "move from a warm room into the cold outside + enables your body to maintain its temperature",
+            kw: "move, enable",
+            parts: [
+              { pre: "", target: "When you move from a warm room into the cold outside", post: "," },
+              { pre: "", target: "your body shivers", post: "." },
+              { pre: "This ", target: "enables your body to maintain its temperature", post: "." }
+            ]
+          },
+          {
+            label: "別解4",
+            raw: "When it is cold [chilly / freezing] outside, if you go out of a warm room, your body trembles, which helps it keep warm [which keeps its temperature constant / which keeps it at a constant temperature].",
+            hint: "When節 + if節 + which helps it keep warm",
+            kw: "if, which",
+            parts: [
+              { pre: "", target: "When it is cold outside", post: "," },
+              { pre: "", target: "if you go out of a warm room", post: "," },
+              { pre: "", target: "your body trembles", post: "," },
+              { pre: "", target: "which helps it keep warm", post: "." }
+            ]
+          },
+          {
+            label: "別解5",
+            raw: "We sometimes go out of a warm room (even) when it is cold outside. At such times [On these occasions / When this happens], our body shivers (in order) to prevent itself from getting cold.",
+            hint: "go out of a warm room when it is cold outside + At such times, our body shivers to prevent itself from getting cold",
+            kw: "sometimes, itself",
+            parts: [
+              { pre: "We ", target: "sometimes go out of a warm room when it is cold outside", post: "." },
+              { pre: "", target: "At such times", post: "," },
+              { pre: "our body ", target: "shivers to prevent itself from getting cold", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c6-b-4",
+        chapter: 6,
+        section: "EXERCISES B",
+        num: "(4)",
+        jp: "以前は，海外旅行は楽しいものであったが，今ではストレスが多くて，危険になることさえある。",
+        answers: [
+          {
+            label: "解答",
+            raw: "Traveling abroad [overseas / in foreign countries / to foreign countries] used to be enjoyable [fun / pleasant / pleasurable / interesting], but now [nowadays / these days](,) it is very stressful and might [could / may] even be dangerous.",
+            hint: "Traveling abroad used to be enjoyable + now it is very stressful and might even be dangerous",
+            kw: "Traveling, stressful",
+            parts: [
+              { pre: "", target: "Traveling abroad used to be enjoyable", post: "," },
+              { pre: "but ", target: "now it is very stressful and might even be dangerous", post: "." }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "In the past(,) you could enjoy traveling abroad, but now it makes you feel very stressed and sometimes puts you even in danger.",
+            hint: "In the past you could enjoy traveling abroad + makes you feel very stressed and sometimes puts you even in danger",
+            kw: "past, make, put",
+            parts: [
+              { pre: "", target: "In the past you could enjoy traveling abroad", post: "," },
+              { pre: "but ", target: "now it makes you feel very stressed and sometimes puts you even in danger", post: "." }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "Overseas travel used to be a wonderful [a good / an excellent] experience, but nowadays(,) [these days(,)] it gives you a lot of stress and might [could / may] even involve danger [expose you to danger].",
+            hint: "Overseas travel used to be a wonderful experience + gives you a lot of stress and might even involve danger",
+            kw: "experience, give, involve [expose]",
+            parts: [
+              { pre: "", target: "Overseas travel used to be a wonderful experience", post: "," },
+              { pre: "but ", target: "nowadays it gives you a lot of stress and might even involve danger", post: "." }
+            ]
+          }
+        ]
+      },
+      {
+        id: "c6-b-5",
+        chapter: 6,
+        section: "EXERCISES B",
+        num: "(5)",
+        jp: "「宿題終わった？　明日が提出日でしょう」「まだ始めてもいないわよ。私，今夜はたぶん徹夜になるわよ」",
+        answers: [
+          {
+            label: "解答",
+            raw: "\"Have you finished your homework (yet)? You have to [need to] submit it [hand it in / turn it in / give it in] tomorrow, don't you?\" \"I haven't even started [begun] it (yet). I'll probably stay [be] up all night (and do it [to do it]).\"",
+            hint: "submit it [hand it in] tomorrow, don't you? + haven't even started it + stay up all night",
+            kw: "submit [hand in], start, probably",
+            parts: [
+              { pre: "\"", target: "Have you finished your homework", post: "?" },
+              { pre: "You ", target: "have to submit it tomorrow", post: "," },
+              { pre: "", target: "don't you", post: "?\"" },
+              { pre: "\"I ", target: "haven't even started it", post: "." },
+              { pre: "I'll ", target: "probably stay up all night", post: ".\"" }
+            ]
+          },
+          {
+            label: "別解1",
+            raw: "\"Have you finished your homework? It's due tomorrow, isn't it?\" \"I haven't even made a start (yet). Maybe I'll stay up all night tonight (doing it).\"",
+            hint: "It's due tomorrow, isn't it? + haven't even made a start + stay up all night tonight",
+            kw: "due, make, Maybe",
+            parts: [
+              { pre: "\"", target: "Have you finished your homework", post: "?" },
+              { pre: "It's ", target: "due tomorrow", post: "," },
+              { pre: "", target: "isn't it", post: "?\"" },
+              { pre: "\"I ", target: "haven't even made a start", post: "." },
+              { pre: "", target: "Maybe I'll stay up all night tonight", post: ".\"" }
+            ]
+          },
+          {
+            label: "別解2",
+            raw: "\"You have done with your assignment, haven't you? The deadline for submitting it is tomorrow.\" \"I've still left it undone. I won't probably sleep at all tonight.\"",
+            hint: "have done with your assignment + The deadline for submitting it + left it undone + sleep at all tonight",
+            kw: "assignment, deadline, leave, sleep",
+            parts: [
+              { pre: "\"You ", target: "have done with your assignment", post: "," },
+              { pre: "", target: "haven't you", post: "?" },
+              { pre: "The ", target: "deadline for submitting it is tomorrow", post: ".\"" },
+              { pre: "\"I've ", target: "still left it undone", post: "." },
+              { pre: "I ", target: "won't probably sleep at all tonight", post: ".\"" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. Pattern Matching Engine for Textbook `[ ]` (alternatives) and `( )` (optional)
+    // =========================================================================
+    
+    // Normalize quotes and spacing for English checking
+    function normalizeEnglish(str) {
+      return str
+        .replace(/[“”]/g, '"')
+        .replace(/[’‘]/g, "'")
+        .replace(/\s+/g, ' ')
+        .replace(/\s+([.,?!])/g, '$1')
+        .trim();
+    }
+
+    // Extract primary clean sentence (choosing default textbook text before `[` and omitting optional `(,)`)
+    function getPrimarySentence(raw, includeParens = false) {
+      let s = raw;
+      // Remove [ ... ] alternatives
+      // Handle nested brackets like [you [it] from getting cold]
+      while (/\[[^\[\]]*\]/.test(s)) {
+        s = s.replace(/\[[^\[\]]*\]/g, '');
+      }
+      // Handle (,)
+      s = s.replace(/\(\s*,\s*\)/g, '');
+      if (includeParens) {
+        s = s.replace(/\(([^()]*)\)/g, '$1');
+      } else {
+        s = s.replace(/\([^()]*\)/g, '');
+      }
+      return normalizeEnglish(s);
+    }
+
+    // Extract all bracketed synonyms / paraphrases for sub-training & display
+    function extractParaphraseList(raw) {
+      const list = [];
+      // Match word/phrase before [ ... ] and the bracket contents
+      const regex = /([A-Za-z0-9',.\s]+?)\s*\[([^\[\]]+)\]/g;
+      let m;
+      while ((m = regex.exec(raw)) !== null) {
+        const beforeWords = m[1].trim().split(/\s+/);
+        const context = beforeWords.slice(-3).join(' ');
+        const alts = m[2].split(/\s*\/\s*/);
+        list.push({ context, alts });
+      }
+      return list;
+    }
+
+    // Expand textbook raw notation into a list of valid normalized English strings
+    // Handles `(optional)` and `base [alt1 / alt2]`
+    function checkEnglishAnswer(userInput, rawTemplate) {
+      const normUser = normalizeEnglish(userInput);
+      if (!normUser) return { isCorrect: false, closest: getPrimarySentence(rawTemplate, false) };
+
+      const lowerUser = normUser.toLowerCase();
+
+      // Check against generated primary variations first (case-insensitive)
+      const candidates = generateAllCandidates(rawTemplate);
+      for (const cand of candidates) {
+        if (lowerUser === cand.toLowerCase()) {
+          return { isCorrect: true, matched: cand };
+        }
+      }
+
+      // Find closest candidate by word-level distance (case-insensitive)
+      let bestMatch = candidates[0];
+      let bestScore = Infinity;
+      const userWords = lowerUser.split(/\s+/);
+      for (const cand of candidates) {
+        const candWords = cand.toLowerCase().split(/\s+/);
+        const dist = levenshteinArray(userWords, candWords);
+        if (dist < bestScore) {
+          bestScore = dist;
+          bestMatch = cand;
+        }
+      }
+      return { isCorrect: false, closest: bestMatch };
+    }
+
+    // Generate candidate strings from raw textbook notation
+    function generateAllCandidates(raw) {
+      // Step 1: Resolve nested brackets like [you [it] from getting cold] -> [you from getting cold / it from getting cold]
+      let processed = raw.replace(/\[you \[it\] from getting cold\]/g, '[you from getting cold / it from getting cold]');
+      processed = processed.replace(/\[a \(good\) chance\]/g, '[a chance / a good chance]');
+      processed = processed.replace(/\[live \(all\) by myself \/ live on my own\]/g, '[live by myself / live all by myself / live on my own]');
+      processed = processed.replace(/\[to live my own life \/ to live \(all\) by myself\]/g, '[to live my own life / to live by myself / to live all by myself]');
+      processed = processed.replace(/\[These \(phenomena\) are\]/g, '[These are / These phenomena are]');
+      processed = processed.replace(/\[these days\(,\)\]/g, '[these days / these days,]');
+
+      // Tokenize into segments: normal text, `(optional)`, or `target [alt1 / alt2]`
+      // For exact and reliable expansion, we replace known `[...]` attachments
+      const replacementRules = [
+        { pat: "are tired [hurt]", opts: ["are tired", "hurt"] },
+        { pat: "staring [looking]", opts: ["staring", "looking"] },
+        { pat: "working on [working at]", opts: ["working on", "working at"] },
+        { pat: "in university [in college]", opts: ["in university", "in college"] },
+        { pat: "a university student [a college student]", opts: ["a university student", "a college student"] },
+        { pat: "over [in / during]", opts: ["over", "in", "during"] },
+        { pat: "last [past]", opts: ["last", "past"] },
+        { pat: "past [last]", opts: ["past", "last"] },
+        { pat: "cannot [do not]", opts: ["cannot", "can't", "do not", "don't"] },
+        { pat: "all of their names [everyone's name]", opts: ["all of their names", "everyone's name"] },
+        { pat: "attended [been to]", opts: ["attended", "been to"] },
+        { pat: "a garden wedding [an outdoor wedding]", opts: ["a garden wedding", "an outdoor wedding"] },
+        { pat: "and [but]", opts: ["and", "but"] },
+        { pat: "is going to be held [is to be held]", opts: ["is going to be held", "is to be held"] },
+        { pat: "style [format]", opts: ["style", "format"] },
+        { pat: "ten years [decade]", opts: ["ten years", "10 years", "decade"] },
+        { pat: "meet [satisfy / comply with]", opts: ["meet", "satisfy", "comply with"] },
+        { pat: "needs [demands / requests / requirements]", opts: ["needs", "demands", "requests", "requirements"] },
+        { pat: "due to [because of]", opts: ["due to", "because of"] },
+        { pat: "various demands of society [various social demands / society's various demands]", opts: ["various demands of society", "various social demands", "society's various demands"] },
+        { pat: "social changes [what is going on in society]", opts: ["social changes", "what is going on in society"] },
+        { pat: "be [become]", opts: ["be", "become"] },
+        { pat: "I have decided [I am determined]", opts: ["I have decided", "I've decided", "I am determined", "I'm determined"] },
+        { pat: "be [give me]", opts: ["be", "give me"] },
+        { pat: "an opportunity [a chance / a good chance]", opts: ["an opportunity", "a chance", "a good chance"] },
+        { pat: "to become independent [to live my own life / to live by myself / to live all by myself]", opts: ["to become independent", "to live my own life", "to live by myself", "to live all by myself"] },
+        { pat: "live alone [live by myself / live all by myself / live on my own]", opts: ["live alone", "live by myself", "live all by myself", "live on my own"] },
+        { pat: "this [next]", opts: ["this", "next"] },
+        { pat: "few [several]", opts: ["few", "several"] },
+        { pat: "birthrate [birth rate]", opts: ["birthrate", "birth rate"] },
+        { pat: "of (our) society [of the population]", opts: ["of society", "of our society", "of the population"] },
+        { pat: "due to [because of / as a result of]", opts: ["due to", "because of", "as a result of"] },
+        { pat: "an increased [longer]", opts: ["an increased", "a longer", "longer"] },
+        { pat: "creating [causing / leading to / bringing about]", opts: ["creating", "causing", "leading to", "bringing about"] },
+        { pat: "many [a lot of]", opts: ["many", "a lot of"] },
+        { pat: "decline [decrease]", opts: ["decline", "decrease"] },
+        { pat: "aging [ageing]", opts: ["aging", "ageing"] },
+        { pat: "decreasing [declining]", opts: ["decreasing", "declining"] },
+        { pat: "quickly [rapidly]", opts: ["quickly", "rapidly"] },
+        { pat: "This (phenomenon) is [These are / These phenomena are]", opts: ["This is", "This phenomenon is", "These are", "These phenomena are"] },
+        { pat: "Nowadays [These days]", opts: ["Nowadays", "These days"] },
+        { pat: "a longer [an increased]", opts: ["a longer", "an increased"] },
+        { pat: "received [got]", opts: ["received", "got"] },
+        { pat: "email [e-mail]", opts: ["email", "e-mail"] },
+        { pat: "he was going to come [he is going to come / was coming]", opts: ["he was going to come", "he is going to come", "he's going to come", "he was coming"] },
+        { pat: "that [which]", opts: ["that", "which"] },
+        { pat: "she will [she would]", opts: ["she will", "she'll", "she would", "she'd"] },
+        { pat: "this Sunday [next Sunday]", opts: ["this Sunday", "next Sunday"] },
+        { pat: "she [he]", opts: ["she", "he"] },
+        { pat: "not decided yet [not yet decided]", opts: ["not decided yet", "not yet decided"] },
+        { pat: "of [about]", opts: ["of", "about"] },
+        { pat: "by bicycle [by bike]", opts: ["by bicycle", "by bike"] },
+        { pat: "now [nowadays / these days]", opts: ["now", "nowadays", "these days"] },
+        { pat: "I take [use] the bus [I go [travel] by bus]", opts: ["I take the bus", "I use the bus", "I go by bus", "I travel by bus"] },
+        { pat: "cycle [bike]", opts: ["cycle", "bike"] },
+        { pat: "a bicycle [a bike]", opts: ["a bicycle", "a bike"] },
+        { pat: "Many [A lot of]", opts: ["Many", "A lot of"] },
+        { pat: "complain [are complaining]", opts: ["complain", "are complaining"] },
+        { pat: "enough time [much time]", opts: ["enough time", "much time"] },
+        { pat: "with their families [with their family]", opts: ["with their families", "with their family"] },
+        { pat: "are unhappy [grumble]", opts: ["are unhappy", "grumble"] },
+        { pat: "very busy working [very busy with work]", opts: ["very busy working", "very busy with work"] },
+        { pat: "to be [to do something]", opts: ["to be", "to do something"] },
+        { pat: "so [too]", opts: ["so", "too"] },
+        { pat: "give [have]", opts: ["give", "have"] },
+        { pat: "would arrive [was going to arrive / was arriving]", opts: ["would arrive", "was going to arrive", "was arriving"] },
+        { pat: "not showed up yet [not yet showed up]", opts: ["not showed up yet", "not yet showed up"] },
+        { pat: "would get [was going to get / was getting]", opts: ["would get", "was going to get", "was getting"] },
+        { pat: "When [If]", opts: ["When", "If"] },
+        { pat: "go out of [leave]", opts: ["go out of", "leave"] },
+        { pat: "shivers [trembles / shakes / shudders]", opts: ["shivers", "trembles", "shakes", "shudders"] },
+        { pat: "This [Doing so / This action]", opts: ["This", "Doing so", "This action"] },
+        { pat: "prevents [keeps]", opts: ["prevents", "keeps"] },
+        { pat: "your body temperature from decreasing [declining / falling] [you from getting cold / it from getting cold]", opts: ["your body temperature from decreasing", "your body temperature from declining", "your body temperature from falling", "you from getting cold", "it from getting cold"] },
+        { pat: "its temperature [our body temperature]", opts: ["its temperature", "our body temperature"] },
+        { pat: "decreasing [declining / falling]", opts: ["decreasing", "declining", "falling"] },
+        { pat: "go out in [go into]", opts: ["go out in", "go into"] },
+        { pat: "getting cold [losing body heat]", opts: ["getting cold", "losing body heat"] },
+        { pat: "to maintain its temperature [to prevent a decrease in its temperature]", opts: ["to maintain its temperature", "to prevent a decrease in its temperature"] },
+        { pat: "cold [chilly / freezing]", opts: ["cold", "chilly", "freezing"] },
+        { pat: "which helps it keep warm [which keeps its temperature constant / which keeps it at a constant temperature]", opts: ["which helps it keep warm", "which keeps its temperature constant", "which keeps it at a constant temperature"] },
+        { pat: "At such times [On these occasions / When this happens]", opts: ["At such times", "On these occasions", "When this happens"] },
+        { pat: "abroad [overseas / in foreign countries / to foreign countries]", opts: ["abroad", "overseas", "in foreign countries", "to foreign countries"] },
+        { pat: "enjoyable [fun / pleasant / pleasurable / interesting]", opts: ["enjoyable", "fun", "pleasant", "pleasurable", "interesting"] },
+        { pat: "might [could / may]", opts: ["might", "could", "may"] },
+        { pat: "a wonderful [a good / an excellent]", opts: ["a wonderful", "a good", "an excellent"] },
+        { pat: "nowadays(,) [these days / these days,]", opts: ["nowadays", "nowadays,", "these days", "these days,"] },
+        { pat: "involve danger [expose you to danger]", opts: ["involve danger", "expose you to danger"] },
+        { pat: "have to [need to]", opts: ["have to", "need to"] },
+        { pat: "submit it [hand it in / turn it in / give it in]", opts: ["submit it", "hand it in", "turn it in", "give it in"] },
+        { pat: "started [begun]", opts: ["started", "begun"] },
+        { pat: "stay [be]", opts: ["stay", "be"] },
+        { pat: "(and do it [to do it])", opts: ["", "and do it", "to do it"] }
+      ];
+
+      let list = [processed];
+
+      for (const rule of replacementRules) {
+        const nextList = [];
+        for (const item of list) {
+          if (item.includes(rule.pat)) {
+            for (const opt of rule.opts) {
+              nextList.push(item.replace(rule.pat, opt));
+            }
+          } else {
+            nextList.push(item);
+          }
+        }
+        list = nextList;
+        // Cap combinatorial explosion if a sentence has 8+ brackets
+        if (list.length > 500) {
+          list = list.slice(0, 500);
+        }
+      }
+
+      // Expand remaining parenthetical optionals like `(that)`, `(ever)`, `(,)`
+      const parenRegex = /\(([^()]+)\)/;
+      let hasParen = true;
+      while (hasParen && list.length < 1200) {
+        hasParen = false;
+        const nextList = [];
+        for (const item of list) {
+          const m = parenRegex.exec(item);
+          if (m) {
+            hasParen = true;
+            nextList.push(item.replace(parenRegex, ''));
+            nextList.push(item.replace(parenRegex, m[1]));
+          } else {
+            nextList.push(item);
+          }
+        }
+        list = nextList;
+      }
+
+      // Clean any remaining parens/brackets and normalize
+      const finalSet = new Set();
+      for (const item of list) {
+        const cleaned = normalizeEnglish(item.replace(/\([^()]*\)/g, '').replace(/\[[^\[\]]*\]/g, ''));
+        finalSet.add(cleaned);
+      }
+      return Array.from(finalSet);
+    }
+
+    // Generic Levenshtein distance for arrays (words or characters)
+    function levenshteinArray(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    // Word-by-word Diff HTML generator for English (Case-insensitive, clean word grouping)
+    function renderWordDiff(userStr, targetStr) {
+      const userWords = normalizeEnglish(userStr).split(/\s+/).filter(Boolean);
+      const targetWords = normalizeEnglish(targetStr).split(/\s+/).filter(Boolean);
+      const m = userWords.length;
+      const n = targetWords.length;
+
+      const eq = (w1, w2) => w1.toLowerCase() === w2.toLowerCase();
+
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          if (eq(userWords[i - 1], targetWords[j - 1])) {
+            dp[i][j] = dp[i - 1][j - 1];
+          } else {
+            dp[i][j] = 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+          }
+        }
+      }
+
+      let i = m, j = n;
+      const ops = [];
+      while (i > 0 || j > 0) {
+        if (i > 0 && j > 0 && eq(userWords[i - 1], targetWords[j - 1])) {
+          ops.push({ type: 'match', word: targetWords[j - 1] });
+          i--; j--;
+        } else if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + 1) {
+          // Substitution: show extra (wrong word) then missing (correct word) cleanly
+          ops.push({ type: 'missing', word: targetWords[j - 1] });
+          ops.push({ type: 'extra', word: userWords[i - 1] });
+          i--; j--;
+        } else if (j > 0 && (i === 0 || dp[i][j - 1] <= dp[i - 1][j])) {
+          ops.push({ type: 'missing', word: targetWords[j - 1] });
+          j--;
+        } else {
+          ops.push({ type: 'extra', word: userWords[i - 1] });
+          i--;
+        }
+      }
+      ops.reverse();
+
+      return ops.map(op => {
+        const escaped = op.word.replace(/</g, '&lt;');
+        if (op.type === 'match') {
+          return `<span class="text-slate-800">${escaped}</span>`;
+        }
+        if (op.type === 'missing') {
+          return `<span class="inline-block bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded border-b-2 border-emerald-500 mx-0.5" title="正解の語句">${escaped}</span>`;
+        }
+        return `<span class="inline-block bg-rose-100 text-rose-700 line-through px-1.5 py-0.5 rounded mx-0.5" title="不要・誤りの語句">${escaped}</span>`;
+      }).join(' ');
+    }
+
+    // Character-by-character Diff HTML generator (Used strictly for Japanese Mode 3)
+    function renderCharDiff(userStr, targetStr) {
+      const m = userStr.length;
+      const n = targetStr.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          if (userStr[i - 1] === targetStr[j - 1]) {
+            dp[i][j] = dp[i - 1][j - 1];
+          } else {
+            dp[i][j] = 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+          }
+        }
+      }
+
+      let i = m, j = n;
+      const ops = [];
+      while (i > 0 || j > 0) {
+        if (i > 0 && j > 0 && userStr[i - 1] === targetStr[j - 1]) {
+          ops.push({ type: 'match', char: userStr[i - 1] });
+          i--; j--;
+        } else if (j > 0 && (i === 0 || dp[i][j - 1] <= dp[i - 1][j])) {
+          ops.push({ type: 'missing', char: targetStr[j - 1] });
+          j--;
+        } else {
+          ops.push({ type: 'extra', char: userStr[i - 1] });
+          i--;
+        }
+      }
+      ops.reverse();
+
+      return ops.map(op => {
+        const escaped = op.char === ' ' ? '&nbsp;' : op.char.replace(/</g, '&lt;');
+        if (op.type === 'match') return `<span class="text-slate-700">${escaped}</span>`;
+        if (op.type === 'missing') return `<span class="bg-emerald-100 text-emerald-800 font-bold px-0.5 rounded border-b-2 border-emerald-500" title="不足している文字">${escaped}</span>`;
+        return `<span class="bg-rose-100 text-rose-700 line-through px-0.5 rounded" title="余分・誤り">${escaped}</span>`;
+      }).join('');
+    }
+
+    // Format raw textbook string with colorful `[ ]` and `( )` tags
+    function formatTextbookRaw(raw, useSecretSpan = false) {
+      let html = raw
+        .replace(/\[([^\[\]]+)\]/g, '<span class="bracket-tag">[$1]</span>')
+        .replace(/\(([^()]+)\)/g, '<span class="paren-tag">($1)</span>');
+      if (useSecretSpan) {
+        return `<span class="secret-text cursor-pointer px-1" onclick="this.classList.toggle('revealed')">${html}</span>`;
+      }
+      return html;
+    }
+
+    // =========================================================================
+    // 3. State & Progress Persistence
+    // =========================================================================
+    const STORAGE_KEY = "tense_mastery_progress_v1";
+    let state = {
+      mode: "chunk",         // 'chunk' | 'full' | 'jp' | 'corr' | 'study'
+      chapterFilter: "all",  // 'all' | 5 | 6
+      currentQuestionId: "c5-a2-1",
+      currentAnsIdx: 0,      // For mode 1 ('chunk')
+      redSheet: false,       // For mode 5 ('study')
+      progress: {
+        chunk: {}, // key: `${qId}_${ansIdx}` -> boolean
+        full: {},  // key: `${qId}_${ansIdx}` -> boolean
+        jp: {},    // key: `${qId}` -> boolean
+        corr: {}   // key: `${corrId}` -> boolean
+      }
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.progress = { ...state.progress, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Failed to load progress", e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+      } catch (e) {
+        console.warn("Failed to save progress", e);
+      }
+      updateOverallProgressUI();
+      renderSidebarList();
+    }
+
+    function calculateOverallProgress() {
+      let totalItems = 0;
+      let doneItems = 0;
+
+      QUESTIONS_DATA.forEach(q => {
+        // JP translation
+        totalItems += 1;
+        if (state.progress.jp[q.id]) doneItems += 1;
+
+        // Each alternative answer in Chunk & Full
+        q.answers.forEach((_, idx) => {
+          totalItems += 2;
+          if (state.progress.chunk[`${q.id}_${idx}`]) doneItems += 1;
+          if (state.progress.full[`${q.id}_${idx}`]) doneItems += 1;
+        });
+      });
+
+      CORRECTIONS_DATA.forEach(c => {
+        totalItems += 1;
+        if (state.progress.corr[c.id]) doneItems += 1;
+      });
+
+      const pct = totalItems === 0 ? 0 : Math.round((doneItems / totalItems) * 100);
+      return { totalItems, doneItems, pct };
+    }
+
+    function updateOverallProgressUI() {
+      const { pct } = calculateOverallProgress();
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+      document.getElementById('overall-progress-text').textContent = `${pct}%`;
+    }
+
+    function getFilteredQuestions() {
+      if (state.chapterFilter === 'all') return QUESTIONS_DATA;
+      return QUESTIONS_DATA.filter(q => q.chapter === state.chapterFilter);
+    }
+
+    function getCurrentQuestion() {
+      const list = getFilteredQuestions();
+      return list.find(q => q.id === state.currentQuestionId) || list[0];
+    }
+
+    // =========================================================================
+    // 4. UI Rendering Functions
+    // =========================================================================
+    function setChapterFilter(filter) {
+      state.chapterFilter = filter;
+      document.querySelectorAll('.chap-btn').forEach(btn => {
+        btn.className = "chap-btn py-1.5 px-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+      const activeBtn = document.getElementById(`chap-btn-${filter}`);
+      if (activeBtn) {
+        activeBtn.className = (filter === 'all' ? "col-span-2 " : "") + "chap-btn py-1.5 px-3 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm";
+      }
+
+      const filtered = getFilteredQuestions();
+      if (!filtered.some(q => q.id === state.currentQuestionId)) {
+        state.currentQuestionId = filtered[0].id;
+        state.currentAnsIdx = 0;
+      }
+      renderSidebarList();
+      renderWorkspace();
+    }
+
+    function selectQuestion(qId) {
+      state.currentQuestionId = qId;
+      state.currentAnsIdx = 0;
+      renderSidebarList();
+      renderWorkspace();
+    }
+
+    function renderSidebarList() {
+      const listEl = document.getElementById('question-list');
+      const filtered = getFilteredQuestions();
+      document.getElementById('question-count-badge').textContent = `${filtered.length}問`;
+
+      listEl.innerHTML = filtered.map(q => {
+        const isCurrent = q.id === state.currentQuestionId;
+        const totalAns = q.answers.length;
+        let clearedChunk = 0;
+        let clearedFull = 0;
+        q.answers.forEach((_, idx) => {
+          if (state.progress.chunk[`${q.id}_${idx}`]) clearedChunk++;
+          if (state.progress.full[`${q.id}_${idx}`]) clearedFull++;
+        });
+        const clearedJp = !!state.progress.jp[q.id];
+        const allDone = (clearedChunk === totalAns) && (clearedFull === totalAns) && clearedJp;
+
+        return `
+          <button onclick="selectQuestion('${q.id}')" class="w-full text-left px-4 py-3 transition flex flex-col gap-1 ${isCurrent ? 'bg-indigo-50/90 border-l-4 border-indigo-600' : 'hover:bg-slate-50'}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold ${isCurrent ? 'text-indigo-700' : 'text-slate-600'}">
+                Ch.${q.chapter} ${q.section} ${q.num}
+              </span>
+              <div class="flex items-center gap-1">
+                ${allDone ? '<span class="bg-emerald-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">完全制覇</span>' : ''}
+                <span class="text-[11px] font-mono bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded border border-slate-200" title="穴埋め / 全文 / 和訳">
+                  穴${clearedChunk}/${totalAns}・全${clearedFull}/${totalAns}・和${clearedJp ? '○' : '×'}
+                </span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-700 truncate">${q.jp}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderWorkspace() {
+      const container = document.getElementById('workspace-container');
+      const q = getCurrentQuestion();
+
+      if (state.mode === 'chunk') {
+        renderChunkMode(container, q);
+      } else if (state.mode === 'full') {
+        renderFullMode(container, q);
+      } else if (state.mode === 'jp') {
+        renderJpMode(container, q);
+      } else if (state.mode === 'corr') {
+        renderCorrMode(container);
+      } else if (state.mode === 'study') {
+        renderStudyMode(container, q);
+      }
+    }
+
+    // =========================================================================
+    // Mode 1: 大型穴埋め＆指定語句モード
+    // =========================================================================
+    function renderChunkMode(container, q) {
+      if (state.currentAnsIdx >= q.answers.length) state.currentAnsIdx = 0;
+      const ans = q.answers[state.currentAnsIdx];
+      const parts = ans.parts;
+      const isCleared = !!state.progress.chunk[`${q.id}_${state.currentAnsIdx}`];
+      const paraphrases = extractParaphraseList(ans.raw);
+
+      const wordCountSummary = parts.map((p, idx) => `空欄${idx + 1}＝約${p.target.trim().split(/\s+/).length}語`).join('、');
+      const initialsSummary = parts.map((p, idx) => {
+        const initStr = p.target.trim().split(/\s+/).map(w => w[0] + '_'.repeat(Math.max(1, w.length - 1))).join(' ');
+        return `<div><span class="font-sans font-bold">空欄${idx + 1}の頭文字:</span> ${initStr}</div>`;
+      }).join('');
+
+      container.innerHTML = `
+        <div>
+          <!-- Question Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-5">
+            <div class="flex items-center gap-2">
+              <span class="bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded">Chapter ${q.chapter}</span>
+              <span class="font-bold text-slate-700">${q.section} ${q.num}</span>
+            </div>
+            <!-- Route Selector Pills -->
+            <div class="flex flex-wrap gap-1.5">
+              ${q.answers.map((a, idx) => {
+                const done = !!state.progress.chunk[`${q.id}_${idx}`];
+                const active = idx === state.currentAnsIdx;
+                return `
+                  <button onclick="switchChunkRoute(${idx})" class="px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1 ${
+                    active ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  }">
+                    ${a.label}
+                    ${done ? '<span class="text-emerald-300">✓</span>' : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Japanese Prompt -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-4">
+            <div class="text-xs font-bold text-slate-400 uppercase mb-1">課題文（日本語）</div>
+            <p class="text-base md:text-lg font-bold text-slate-800 leading-relaxed">${q.jp}</p>
+          </div>
+
+          <!-- Minimal Constraint Box + On-Demand Hint Buttons -->
+          <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-3.5 mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-indigo-600 text-white text-xs font-bold px-2 py-0.5 rounded">${ans.label}ルート</span>
+                <span class="text-xs font-bold text-indigo-900">指定条件（原形・核語句）:</span>
+                ${ans.kw.split(',').map(k => `<span class="bg-white border border-indigo-200 text-indigo-800 text-xs font-mono font-bold px-2 py-0.5 rounded">${k.trim()}</span>`).join('')}
+                ${isCleared ? '<span class="text-xs bg-emerald-100 text-emerald-700 font-bold px-2 py-0.5 rounded">クリア済 ✓</span>' : ''}
+              </div>
+
+              <!-- Progressive Hint Buttons -->
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="toggleChunkHint('syntax')" class="text-xs bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold px-2.5 py-1 rounded-lg transition">
+                  💡 ヒント1(構文・語数)
+                </button>
+                <button onclick="toggleChunkHint('initial')" class="text-xs bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold px-2.5 py-1 rounded-lg transition">
+                  🔤 ヒント2(頭文字)
+                </button>
+                ${paraphrases.length > 0 ? `
+                  <button onclick="toggleChunkHint('para')" class="text-xs bg-white hover:bg-sky-100 text-sky-700 border border-sky-200 font-semibold px-2.5 py-1 rounded-lg transition">
+                    🔄 [ ] 言い換え一覧
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Hidden Progressive Hint Panels -->
+            <div id="chunk-hint-syntax" class="hidden mt-3 pt-2.5 border-t border-indigo-100 text-xs text-indigo-950">
+              <span class="font-bold">構文のポイント:</span> ${ans.hint} ／ <span class="font-mono">${wordCountSummary}</span>
+            </div>
+            <div id="chunk-hint-initial" class="hidden mt-2 pt-2 border-t border-indigo-100 text-xs font-mono text-indigo-950 space-y-1">
+              ${initialsSummary}
+            </div>
+            <div id="chunk-hint-para" class="hidden mt-2 pt-2 border-t border-indigo-100">
+              <div class="flex flex-wrap gap-1.5">
+                ${paraphrases.map(p => `
+                  <span class="text-xs bg-white border border-sky-200 text-sky-900 px-2 py-0.5 rounded">
+                    <span class="text-slate-500">${p.context}</span> ➔ <span class="font-bold">[ ${p.alts.join(' / ')} ]</span>
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Multi-Part Cloze Input Form Split at Every Comma & Period -->
+          <div class="space-y-3 mb-6">
+            <div class="text-xs font-bold text-slate-500">
+              カンマ(,)やピリオド(.)ごとの区切りで空欄を埋めてください（※前後の印字語句を含めて入力しても自動で重複を補正して採点します）:
+            </div>
+            <div class="p-4 bg-white border-2 border-slate-200 rounded-xl leading-loose text-base md:text-lg font-medium text-slate-800 space-y-2.5">
+              ${parts.map((p, idx) => `
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-mono font-bold text-slate-400 w-5 select-none">(${idx + 1})</span>
+                  ${p.pre.trim() ? `<span class="bg-slate-100 text-slate-700 font-mono px-2 py-1 rounded border border-slate-200 text-sm md:text-base">${p.pre.trim()}</span>` : ''}
+                  <input id="chunk-input-${idx}" type="text" placeholder="空欄 ${idx + 1} を入力..." autocomplete="off" spellcheck="false"
+                    class="chunk-field flex-1 min-w-[220px] px-3 py-1.5 text-base font-mono border-b-2 border-indigo-500 bg-indigo-50/30 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-400 rounded-md text-indigo-950"
+                  >
+                  ${p.post.trim() ? `<span class="bg-slate-100 text-slate-700 font-mono px-2 py-1 rounded border border-slate-200 text-sm md:text-base">${p.post.trim()}</span>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <button onclick="gradeChunkMode()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm transition text-sm">
+              採点する (Enter)
+            </button>
+            <button onclick="fillChunkAnswer()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition text-sm">
+              模範解答を表示して確認
+            </button>
+          </div>
+
+          <!-- Feedback Area -->
+          <div id="chunk-feedback" class="hidden mt-4"></div>
+        </div>
+
+        <!-- Footer Navigation -->
+        ${renderQuestionNavFooter(q)}
+      `;
+
+      const inputs = container.querySelectorAll('.chunk-field');
+      if (inputs.length > 0) {
+        inputs[0].focus();
+        inputs.forEach((inp, idx) => {
+          inp.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              if (idx + 1 < inputs.length) {
+                inputs[idx + 1].focus();
+              } else {
+                gradeChunkMode();
+              }
+            }
+          });
+        });
+      }
+    }
+
+    function toggleChunkHint(type) {
+      const el = document.getElementById(`chunk-hint-${type}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function switchChunkRoute(idx) {
+      state.currentAnsIdx = idx;
+      renderWorkspace();
+    }
+
+    function stripAccidentalOverlap(val, prefix, suffix) {
+      let cleaned = val.trim();
+      const cleanPre = prefix.trim().replace(/^["']+\s*/, '');
+      const cleanSuf = suffix.trim().replace(/^[.,?!"]+\s*/, '');
+
+      // Strip leading quote if printed in prefix
+      if (prefix.trim().startsWith('"') && cleaned.startsWith('"')) {
+        cleaned = cleaned.slice(1).trim();
+      }
+      // If user accidentally typed the printed prefix (e.g., "I " or "but I ") at the beginning of their input
+      if (cleanPre && cleaned.toLowerCase().startsWith(cleanPre.toLowerCase() + ' ')) {
+        cleaned = cleaned.slice(cleanPre.length).trim();
+      }
+      // Strip trailing punctuation if already printed in suffix
+      if (suffix.trim() && /[.,?!"]$/.test(cleaned)) {
+        cleaned = cleaned.replace(/[.,?!"]+$/, '').trim();
+      }
+      // If user accidentally typed the printed suffix at the end of their input
+      if (cleanSuf && cleaned.toLowerCase().endsWith(' ' + cleanSuf.toLowerCase())) {
+        cleaned = cleaned.slice(0, cleaned.length - cleanSuf.length).trim();
+      }
+      return cleaned;
+    }
+
+    function gradeChunkMode() {
+      const q = getCurrentQuestion();
+      const ans = q.answers[state.currentAnsIdx];
+      const parts = ans.parts;
+
+      // Reconstruct user's full sentence from all comma/period-delimited chunks
+      const segments = parts.map((p, idx) => {
+        const el = document.getElementById(`chunk-input-${idx}`);
+        const rawVal = el ? el.value : '';
+        const cleanedVal = stripAccidentalOverlap(rawVal, p.pre, p.post);
+        return `${p.pre}${cleanedVal}${p.post}`;
+      });
+      const assembled = segments.join(' ');
+      const res = checkEnglishAnswer(assembled, ans.raw);
+
+      const fb = document.getElementById('chunk-feedback');
+      fb.classList.remove('hidden');
+
+      if (res.isCorrect) {
+        state.progress.chunk[`${q.id}_${state.currentAnsIdx}`] = true;
+        saveProgress();
+
+        const hasNextRoute = state.currentAnsIdx + 1 < q.answers.length;
+        fb.innerHTML = `
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-base text-emerald-700">🎉 正解です！（${ans.label}クリア）</span>
+              ${hasNextRoute ? `
+                <button onclick="switchChunkRoute(${state.currentAnsIdx + 1})" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow-2xs">
+                  次の別解ルート (${q.answers[state.currentAnsIdx + 1].label}) へ ➔
+                </button>
+              ` : ''}
+            </div>
+            <div class="text-sm font-mono bg-white p-3 rounded-lg border border-emerald-100 text-slate-800">
+              ${formatTextbookRaw(ans.raw)}
+            </div>
+          </div>
+        `;
+      } else {
+        const diffHtml = renderWordDiff(assembled, res.closest);
+        fb.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 space-y-2">
+            <div class="font-bold text-sm text-rose-700">❌ もう一歩！スペル・時制・語順を確認しましょう</div>
+            <div class="text-xs text-slate-600">あなたの入力と最も近い正解パターンの比較（<span class="bg-emerald-100 text-emerald-800 font-bold px-1 rounded">緑＝正解の語句</span> / <span class="bg-rose-100 text-rose-700 line-through px-1 rounded">赤＝不要・誤りの語句</span>）:</div>
+            <div class="p-3 bg-white rounded-lg border border-rose-100 font-mono text-sm leading-relaxed break-words">
+              ${diffHtml}
+            </div>
+            <div class="text-xs text-slate-600 pt-1">
+              <span class="font-bold">テキスト表記:</span> <span class="font-mono">${formatTextbookRaw(ans.raw)}</span>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function fillChunkAnswer() {
+      const q = getCurrentQuestion();
+      const ans = q.answers[state.currentAnsIdx];
+      ans.parts.forEach((p, idx) => {
+        const el = document.getElementById(`chunk-input-${idx}`);
+        if (el) el.value = p.target;
+      });
+    }
+
+    // =========================================================================
+    // Mode 2: 全別解コンプリート（全文入力）モード
+    // =========================================================================
+    function renderFullMode(container, q) {
+      container.innerHTML = `
+        <div>
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-5">
+            <div class="flex items-center gap-2">
+              <span class="bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded">Chapter ${q.chapter}</span>
+              <span class="font-bold text-slate-700">${q.section} ${q.num}</span>
+              <span class="text-xs bg-indigo-100 text-indigo-800 font-bold px-2.5 py-0.5 rounded-full">全 ${q.answers.length} パターン</span>
+            </div>
+            <button onclick="gradeAllFullAnswers()" class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg shadow-sm">
+              すべて一括採点する
+            </button>
+          </div>
+
+          <!-- Japanese Prompt -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6">
+            <div class="text-xs font-bold text-slate-400 uppercase mb-1">課題文（日本語）</div>
+            <p class="text-base md:text-lg font-bold text-slate-800">${q.jp}</p>
+          </div>
+
+          <!-- All Answer Slots -->
+          <div class="space-y-5 mb-6">
+            ${q.answers.map((ans, idx) => {
+              const isDone = !!state.progress.full[`${q.id}_${idx}`];
+              const firstTwoWords = getPrimarySentence(ans.raw).split(' ').slice(0, 2).join(' ');
+              return `
+                <div class="p-4 rounded-xl border ${isDone ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200 bg-white'} shadow-2xs">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded text-xs font-bold ${isDone ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-white'}">
+                        ${ans.label} ${isDone ? '✓' : ''}
+                      </span>
+                      <span class="text-xs text-slate-600 font-medium">${ans.hint}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="text-[11px] font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded">出だし: "${firstTwoWords}..."</span>
+                      <button onclick="showSingleFullAnswer(${idx})" class="text-xs text-indigo-600 hover:underline font-medium">解答を見る</button>
+                    </div>
+                  </div>
+                  <div class="flex gap-2">
+                    <input id="full-input-${idx}" type="text" placeholder="${ans.label}の英文を全文入力..." autocomplete="off" spellcheck="false"
+                      onkeydown="if(event.key==='Enter'){event.preventDefault(); gradeSingleFullAnswer(${idx});}"
+                      class="flex-1 px-3.5 py-2 border border-slate-300 rounded-lg font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    >
+                    <button onclick="gradeSingleFullAnswer(${idx})" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-lg flex-shrink-0">
+                      判定
+                    </button>
+                  </div>
+                  <div id="full-feedback-${idx}" class="hidden mt-2"></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        ${renderQuestionNavFooter(q)}
+      `;
+    }
+
+    function gradeSingleFullAnswer(idx) {
+      const q = getCurrentQuestion();
+      const ans = q.answers[idx];
+      const inputEl = document.getElementById(`full-input-${idx}`);
+      const fbEl = document.getElementById(`full-feedback-${idx}`);
+      const val = inputEl.value.trim();
+
+      const res = checkEnglishAnswer(val, ans.raw);
+      fbEl.classList.remove('hidden');
+
+      if (res.isCorrect) {
+        state.progress.full[`${q.id}_${idx}`] = true;
+        saveProgress();
+        fbEl.innerHTML = `
+          <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-900 space-y-1">
+            <div class="font-bold text-emerald-700">🎉 完全一致！ (${ans.label} クリア)</div>
+            <div class="font-mono text-slate-700">${formatTextbookRaw(ans.raw)}</div>
+          </div>
+        `;
+      } else {
+        const diffHtml = renderWordDiff(val, res.closest);
+        fbEl.innerHTML = `
+          <div class="p-3 bg-rose-50 border border-rose-200 rounded-lg text-xs text-rose-900 space-y-1.5">
+            <div class="font-bold text-rose-700">❌ 差分があります（緑＝正解の語句、赤＝不要・誤りの語句）</div>
+            <div class="p-2.5 bg-white rounded border border-rose-100 font-mono text-sm leading-relaxed break-words">${diffHtml}</div>
+            <div class="text-slate-600"><span class="font-bold">テキスト表記:</span> <span class="font-mono">${formatTextbookRaw(ans.raw)}</span></div>
+          </div>
+        `;
+      }
+    }
+
+    function gradeAllFullAnswers() {
+      const q = getCurrentQuestion();
+      q.answers.forEach((_, idx) => gradeSingleFullAnswer(idx));
+    }
+
+    function showSingleFullAnswer(idx) {
+      const q = getCurrentQuestion();
+      const ans = q.answers[idx];
+      const inputEl = document.getElementById(`full-input-${idx}`);
+      inputEl.value = getPrimarySentence(ans.raw, false);
+      const fbEl = document.getElementById(`full-feedback-${idx}`);
+      fbEl.classList.remove('hidden');
+      fbEl.innerHTML = `
+        <div class="p-2.5 bg-slate-100 border border-slate-200 rounded-lg text-xs text-slate-700 font-mono">
+          ${formatTextbookRaw(ans.raw)}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // Mode 3: 英文和訳（一言一句・完全一致）モード
+    // =========================================================================
+    function renderJpMode(container, q) {
+      const isCleared = !!state.progress.jp[q.id];
+
+      container.innerHTML = `
+        <div>
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-5">
+            <div class="flex items-center gap-2">
+              <span class="bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded">Chapter ${q.chapter}</span>
+              <span class="font-bold text-slate-700">${q.section} ${q.num}</span>
+              <span class="text-xs bg-amber-100 text-amber-800 font-bold px-2.5 py-0.5 rounded-full">一言一句・完全一致判定</span>
+            </div>
+            ${isCleared ? '<span class="text-xs bg-emerald-100 text-emerald-700 font-bold px-2.5 py-1 rounded-lg">和訳クリア済 ✓</span>' : ''}
+          </div>
+
+          <!-- English Sentences Prompt -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5 space-y-2">
+            <div class="text-xs font-bold text-slate-400 uppercase">以下の英文に対応する「問題冊子の日本語文」を一言一句違わず入力してください</div>
+            ${q.answers.map(a => `
+              <div class="flex items-baseline gap-2">
+                <span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded flex-shrink-0">${a.label}</span>
+                <p class="font-mono text-sm md:text-base text-slate-800">${getPrimarySentence(a.raw, false)}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Strict Rule Notice & Hint Bar -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5 mb-4 text-xs text-amber-900 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-bold">⚠️ 厳密判定ルール:</span> 漢字・ひらがな・算用数字・句読点の位置までテキストと1文字の狂いもなく一致する必要があります。（※読点の「，」と「、」はどちらで打っても自動変換されます）
+            </div>
+            <div class="font-mono bg-white px-2.5 py-1 rounded border border-amber-200 text-amber-950">
+              文字数: <span class="font-bold">${q.jp.length}文字</span> / 先頭3文字: 「<span class="font-bold">${q.jp.slice(0, 3)}...</span>」
+            </div>
+          </div>
+
+          <!-- Textarea Input -->
+          <div class="mb-4">
+            <textarea id="jp-input" rows="3" placeholder="ここに問題文の日本語を一言一句そのまま入力..."
+              onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); gradeJpMode();}"
+              class="w-full p-4 border-2 border-slate-300 rounded-xl text-base md:text-lg font-medium focus:outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-200"
+            ></textarea>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <button onclick="gradeJpMode()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm transition text-sm">
+              一言一句チェック (Enter)
+            </button>
+            <button onclick="fillJpAnswer()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition text-sm">
+              正解の日本文をセットして確認
+            </button>
+          </div>
+
+          <!-- Diff Feedback Area -->
+          <div id="jp-feedback" class="hidden mt-4"></div>
+        </div>
+
+        ${renderQuestionNavFooter(q)}
+      `;
+
+      const jpIn = document.getElementById('jp-input');
+      if (jpIn) jpIn.focus();
+    }
+
+    function normalizeJapanesePunctuation(str) {
+      // Unify standard Japanese comma '、' to textbook's '，' so standard IME input works seamlessly while still requiring exact comma placement
+      return str
+        .replace(/、/g, '，')
+        .replace(/０/g, '0').replace(/１/g, '1').replace(/２/g, '2').replace(/３/g, '3').replace(/４/g, '4')
+        .replace(/５/g, '5').replace(/６/g, '6').replace(/７/g, '7').replace(/８/g, '8').replace(/９/g, '9')
+        .trim();
+    }
+
+    function gradeJpMode() {
+      const q = getCurrentQuestion();
+      const rawUser = document.getElementById('jp-input').value;
+      const normUser = normalizeJapanesePunctuation(rawUser);
+      const normTarget = normalizeJapanesePunctuation(q.jp);
+
+      const fb = document.getElementById('jp-feedback');
+      fb.classList.remove('hidden');
+
+      if (normUser === normTarget) {
+        state.progress.jp[q.id] = true;
+        saveProgress();
+        fb.innerHTML = `
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+            <div class="font-bold text-base text-emerald-700 mb-1">🎉 一言一句・完全一致です！</div>
+            <p class="text-base font-bold bg-white p-3 rounded-lg border border-emerald-100">${q.jp}</p>
+          </div>
+        `;
+      } else {
+        const diffHtml = renderCharDiff(normUser, normTarget);
+        fb.innerHTML = `
+          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 space-y-2">
+            <div class="font-bold text-sm text-rose-700">❌ 一言一句一致していません！（1文字単位の差分ハイライト）</div>
+            <div class="text-xs text-slate-600"><span class="bg-emerald-100 text-emerald-800 font-bold px-1 rounded">緑色</span>＝足りない文字、<span class="bg-rose-100 text-rose-700 line-through px-1 rounded">赤色打ち消し線</span>＝余分または表記が違う文字</div>
+            <div class="p-3.5 bg-white rounded-lg border border-rose-100 text-base md:text-lg leading-relaxed tracking-wide">
+              ${diffHtml}
+            </div>
+            <div class="text-xs text-slate-600 pt-1">
+              <span class="font-bold">問題冊子の原文:</span> ${q.jp}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function fillJpAnswer() {
+      const q = getCurrentQuestion();
+      document.getElementById('jp-input').value = q.jp;
+    }
+
+    // =========================================================================
+    // Mode 4: 誤文訂正 (EXERCISES A-1) モード
+    // =========================================================================
+    function renderCorrMode(container) {
+      const list = state.chapterFilter === 'all'
+        ? CORRECTIONS_DATA
+        : CORRECTIONS_DATA.filter(c => c.chapter === state.chapterFilter);
+
+      container.innerHTML = `
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-5">
+            <div>
+              <h2 class="text-base md:text-lg font-bold text-slate-800">EXERCISES A - 大問1 誤文訂正トレーニング</h2>
+              <p class="text-xs text-slate-500">下線部（赤枠部分）を正しい形に直して入力してください。</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            ${list.map((c, idx) => {
+              const isDone = !!state.progress.corr[c.id];
+              const formattedSentence = c.sentence.replace(
+                `[${c.before}]`,
+                `<span class="bg-rose-100 text-rose-800 font-bold underline decoration-rose-500 px-1.5 py-0.5 rounded">${c.before}</span>`
+              );
+              return `
+                <div class="p-4 rounded-xl border ${isDone ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200 bg-white'}">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold bg-slate-800 text-white px-2 py-0.5 rounded">Ch.${c.chapter} EX-A 1 ${c.num}</span>
+                    ${isDone ? '<span class="text-xs font-bold text-emerald-700">クリア済 ✓</span>' : ''}
+                  </div>
+                  <p class="font-mono text-sm md:text-base text-slate-800 mb-3">${formattedSentence}</p>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-slate-500">訂正後:</span>
+                    <input id="corr-in-${c.id}" type="text" placeholder="正しい語句を入力..." autocomplete="off" spellcheck="false"
+                      onkeydown="if(event.key==='Enter'){event.preventDefault(); gradeCorrItem('${c.id}');}"
+                      class="px-3 py-1.5 border border-slate-300 rounded-lg font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 w-60"
+                    >
+                    <button onclick="gradeCorrItem('${c.id}')" class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg">
+                      判定
+                    </button>
+                    <button onclick="showCorrAnswer('${c.id}')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold rounded-lg">
+                      解答を見る
+                    </button>
+                  </div>
+                  <div id="corr-fb-${c.id}" class="hidden mt-2"></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function gradeCorrItem(corrId) {
+      const item = CORRECTIONS_DATA.find(c => c.id === corrId);
+      const val = normalizeEnglish(document.getElementById(`corr-in-${corrId}`).value).toLowerCase();
+      const fb = document.getElementById(`corr-fb-${corrId}`);
+      fb.classList.remove('hidden');
+
+      const matched = item.accepted.some(acc => normalizeEnglish(acc).toLowerCase() === val);
+      if (matched) {
+        state.progress.corr[corrId] = true;
+        saveProgress();
+        fb.innerHTML = `<div class="text-xs font-bold text-emerald-700 bg-emerald-50 p-2 rounded border border-emerald-200">🎉 正解！ ➔ <span class="font-mono">${item.after}</span> （${item.note}）</div>`;
+      } else {
+        fb.innerHTML = `<div class="text-xs font-bold text-rose-700 bg-rose-50 p-2 rounded border border-rose-200">❌ 不正解。正解は <span class="font-mono underline">${item.after}</span> です。（${item.note}）</div>`;
+      }
+    }
+
+    function showCorrAnswer(corrId) {
+      const item = CORRECTIONS_DATA.find(c => c.id === corrId);
+      document.getElementById(`corr-in-${corrId}`).value = item.accepted[0];
+      const fb = document.getElementById(`corr-fb-${corrId}`);
+      fb.classList.remove('hidden');
+      fb.innerHTML = `<div class="text-xs text-slate-700 bg-slate-100 p-2 rounded">正解表記: <span class="font-mono font-bold">${item.after}</span> — ${item.note}</div>`;
+    }
+
+    // =========================================================================
+    // Mode 5: 全別解・言い換え暗記シート（赤シート機能付き）
+    // =========================================================================
+    function renderStudyMode(container, q) {
+      container.innerHTML = `
+        <div class="${state.redSheet ? 'red-sheet-active' : ''}" id="study-sheet-wrapper">
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 mb-5">
+            <div class="flex items-center gap-2">
+              <span class="bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded">Chapter ${q.chapter}</span>
+              <span class="font-bold text-slate-700">${q.section} ${q.num}</span>
+            </div>
+            <button onclick="toggleRedSheet()" class="px-4 py-1.5 rounded-lg text-xs font-bold transition shadow-xs ${
+              state.redSheet ? 'bg-rose-600 text-white' : 'bg-rose-100 text-rose-800 hover:bg-rose-200'
+            }">
+              ${state.redSheet ? '🟥 赤シート ON（タップで個別表示）' : '⬜ 赤シートで隠す'}
+            </button>
+          </div>
+
+          <!-- Japanese Text -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5">
+            <div class="text-xs font-bold text-slate-400 uppercase mb-1">問題文（日本語）</div>
+            <p class="text-base md:text-lg font-bold text-slate-800">${ formatTextbookRaw(q.jp, true) }</p>
+          </div>
+
+          <!-- Legend -->
+          <div class="flex flex-wrap gap-4 text-xs text-slate-500 mb-4">
+            <span><span class="bracket-tag">[A / B]</span> ＝ 直前の語句と置き換え可能な表現</span>
+            <span><span class="paren-tag">(A)</span> ＝ 省略可能な語句・カンマ</span>
+          </div>
+
+          <!-- All Answers & Paraphrase Breakdown -->
+          <div class="space-y-4 mb-6">
+            ${q.answers.map(ans => {
+              const paraphrases = extractParaphraseList(ans.raw);
+              return `
+                <div class="p-4 rounded-xl border border-slate-200 bg-white shadow-2xs space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-0.5 rounded">${ans.label}</span>
+                    <span class="text-xs text-slate-500">${ans.hint}</span>
+                  </div>
+                  <div class="font-mono text-sm md:text-base leading-relaxed text-slate-800 pt-1">
+                    ${formatTextbookRaw(ans.raw, true)}
+                  </div>
+                  ${paraphrases.length > 0 ? `
+                    <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-2">
+                      ${paraphrases.map(p => `
+                        <span class="text-xs bg-slate-50 border border-slate-200 px-2 py-0.5 rounded">
+                          <span class="text-slate-500">${p.context}</span> ⇄ <strong class="text-sky-700">${p.alts.join(' / ')}</strong>
+                        </span>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        ${renderQuestionNavFooter(q)}
+      `;
+    }
+
+    function toggleRedSheet() {
+      state.redSheet = !state.redSheet;
+      renderWorkspace();
+    }
+
+    // Shared Footer for Prev / Next Question Navigation
+    function renderQuestionNavFooter(q) {
+      const filtered = getFilteredQuestions();
+      const idx = filtered.findIndex(item => item.id === q.id);
+      const prevQ = idx > 0 ? filtered[idx - 1] : null;
+      const nextQ = idx < filtered.length - 1 ? filtered[idx + 1] : null;
+
+      return `
+        <div class="pt-4 border-t border-slate-200 flex items-center justify-between mt-4">
+          ${prevQ ? `
+            <button onclick="selectQuestion('${prevQ.id}')" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              ← 前の問題 (${prevQ.section} ${prevQ.num})
+            </button>
+          ` : '<div></div>'}
+          <span class="text-xs text-slate-400 font-mono">${idx + 1} / ${filtered.length}</span>
+          ${nextQ ? `
+            <button onclick="selectQuestion('${nextQ.id}')" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-900 text-white transition">
+              次の問題 (${nextQ.section} ${nextQ.num}) →
+            </button>
+          ` : '<div></div>'}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. Initialization & Event Listeners
+    // =========================================================================
+    window.onload = function() {
+      loadProgress();
+      updateOverallProgressUI();
+      renderSidebarList();
+      renderWorkspace();
+
+      // Mode tab switching
+      document.querySelectorAll('.mode-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          state.mode = tab.getAttribute('data-mode');
+          document.querySelectorAll('.mode-tab').forEach(t => {
+            t.className = "mode-tab flex-shrink-0 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white transition";
+          });
+          tab.className = "mode-tab flex-shrink-0 px-4 py-2.5 text-sm font-medium border-b-2 border-indigo-400 text-indigo-300 bg-slate-900/50 transition";
+          renderWorkspace();
+        });
+      });
+
+      // Reset Modal Logic
+      const modal = document.getElementById('modal-overlay');
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+      document.getElementById('modal-cancel').addEventListener('click', () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+      document.getElementById('modal-ok').addEventListener('click', () => {
+        state.progress = { chunk: {}, full: {}, jp: {}, corr: {} };
+        saveProgress();
+        renderWorkspace();
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+    };
+  </script>
+</body>
+</html>

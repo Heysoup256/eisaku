@@ -700,8 +700,9 @@
             label: "解答",
             raw: "Nowadays [These days] (,) you rarely [hardly ever / seldom] see children playing [play] on [in] the street(s) or in (the) parks.",
             tpl: "{{Nowadays|These days}}{{|,}} you {{rarely|hardly ever|seldom}} see children {{playing|play}} {{on|in}} the {{street|streets}} or in {{|the}} parks.",
-            hint: "Nowadays + rarely see O doing [do] 構文",
-            kw: "rarely / children / park",
+            routeNote: "一般の you を主語にした能動態（否定の頻度副詞＋知覚動詞）で、「通りまたは公園で（or）」とつなぐ",
+            hint: "文頭副詞(,) + you + 否定頻度副詞 + 知覚動詞 + O + 分詞[原形]",
+            kw: "you / children / or",
             parts: [
               { pre: "", target: "Nowadays", post: "," },
               { pre: "you ", target: "rarely see children playing on the streets or in parks", post: "." }
@@ -711,8 +712,9 @@
             label: "別解1",
             raw: "Nowadays(,) children are rarely seen playing [to play] in the streets or parks.",
             tpl: "Nowadays{{|,}} children are rarely seen {{playing|to play}} in the streets or parks.",
-            hint: "受動態 children are rarely seen playing [to play] 構文",
-            kw: "Nowadays / seen / park",
+            routeNote: "children を主語にした受動態を用い、1つの前置詞 in で「通りや公園で（or）」をまとめる",
+            hint: "Nowadays(,) + children + be動詞 + 否定頻度副詞 + 過去分詞 + 分詞[to不定詞]",
+            kw: "Nowadays / children / or",
             parts: [
               { pre: "", target: "Nowadays", post: "," },
               { pre: "children ", target: "are rarely seen playing in the streets or parks", post: "." }
@@ -722,8 +724,9 @@
             label: "別解2",
             raw: "Nowadays(,) it is unusual [uncommon / not usual / not common] to see children playing on the streets and in (the) parks.",
             tpl: "Nowadays{{|,}} it is {{unusual|uncommon|not usual|not common}} to see children playing on the streets and in {{|the}} parks.",
-            hint: "形式主語 It is unusual to see O doing 構文",
-            kw: "unusual / see / playing",
+            routeNote: "形式主語 it を用い、「〜を見かけるのは珍しいことだ」という構文で「通りや公園で（and）」と結ぶ",
+            hint: "Nowadays(,) + it is 形容詞 + to不定詞（知覚動詞 + O + 現在分詞）",
+            kw: "Nowadays / it / and",
             parts: [
               { pre: "", target: "Nowadays", post: "," },
               { pre: "it ", target: "is unusual to see children playing on the streets and in parks", post: "." }
@@ -742,8 +745,9 @@
             label: "解答",
             raw: "Having a lot of money does not always [necessarily] make you happy.",
             tpl: "Having a lot of money does not {{always|necessarily}} make you happy.",
-            hint: "動名詞主語 + 部分否定 not always + make O C",
-            kw: "Having / always / make",
+            routeNote: "「たくさんのお金を持つこと」を動名詞主語にし、第5文型（SVOC）の部分否定で「あなたを幸せにするとは限らない」と表す",
+            hint: "動名詞句主語 + does not + 部分否定副詞 + 第5文型(SVOC)",
+            kw: "have / money / you",
             parts: [
               { pre: "", target: "Having a lot of money does not always make you happy", post: "." }
             ]
@@ -752,8 +756,9 @@
             label: "別解1",
             raw: "Even if you are rich [wealthy / well-off], you are not always [necessarily] happy.",
             tpl: "Even if you are {{rich|wealthy|well-off}}, you are not {{always|necessarily}} happy.",
-            hint: "Even if ~ + 部分否定",
-            kw: "Even if / rich / always",
+            routeNote: "文頭に「たとえ裕福でも」を表す譲歩の条件節（2語の接続詞）を置き、主節を you 主語の部分否定にする",
+            hint: "譲歩の接続詞(2語) + you are 形容詞, you are not + 部分否定副詞 + happy",
+            kw: "if / you / happy",
             parts: [
               { pre: "", target: "Even if you are rich", post: "," },
               { pre: "you ", target: "are not always happy", post: "." }
@@ -763,8 +768,9 @@
             label: "別解2",
             raw: "However [No matter how] much money you have, you are not always [necessarily] happy.",
             tpl: "{{However|No matter how}} much money you have, you are not {{always|necessarily}} happy.",
-            hint: "譲歩 However [No matter how] much money you have",
-            kw: "However / money / always",
+            routeNote: "文頭に「どれほど多くのお金を持っていても」を表す譲歩節を置き、主節を you 主語の部分否定にする",
+            hint: "複合関係副詞(またはNo matter ~) + much money you have, you are not + 部分否定副詞 + happy",
+            kw: "much / money / happy",
             parts: [
               { pre: "", target: "However much money you have", post: "," },
               { pre: "you ", target: "are not always happy", post: "." }
@@ -774,8 +780,9 @@
             label: "別解3",
             raw: "Those who have a lot of money are not always [necessarily] happy.",
             tpl: "Those who have a lot of money are not {{always|necessarily}} happy.",
-            hint: "Those who ~ を主語にした部分否定",
-            kw: "Those / money / always",
+            routeNote: "「たくさんのお金を持っている人々は」と関係詞節を伴う代名詞主語から始めて部分否定で表す",
+            hint: "「〜する人々」(2語) + have a lot of money + are not + 部分否定副詞 + happy",
+            kw: "have / money / happy",
             parts: [
               { pre: "Those who ", target: "have a lot of money are not always happy", post: "." }
             ]
@@ -784,8 +791,9 @@
             label: "別解4",
             raw: "Being rich [wealthy / well-off] does not always [necessarily] bring you happiness.",
             tpl: "Being {{rich|wealthy|well-off}} does not {{always|necessarily}} bring you happiness.",
-            hint: "動名詞主語 Being rich + bring you happiness",
-            kw: "Being / bring / happiness",
+            routeNote: "「裕福であること」を動名詞主語にし、第4文型（SVOO）で「あなたに幸福をもたらす」の部分否定にする",
+            hint: "Being + 形容詞 + does not + 部分否定副詞 + 動詞(SVOO) + you + happiness",
+            kw: "be / you / happiness",
             parts: [
               { pre: "", target: "Being rich does not always bring you happiness", post: "." }
             ]
@@ -794,8 +802,9 @@
             label: "別解5",
             raw: "Being rich [wealthy / well-off] does not always [necessarily] lead to [guarantee] happiness.",
             tpl: "Being {{rich|wealthy|well-off}} does not {{always|necessarily}} {{lead to|guarantee}} happiness.",
-            hint: "動名詞主語 Being rich + lead to [guarantee] happiness",
-            kw: "Being / lead / happiness",
+            routeNote: "「裕福であること」を動名詞主語にし、「幸福につながる［を保証する］」（you を使わず目的語は happiness）で表す",
+            hint: "Being + 形容詞 + does not + 部分否定副詞 + 動詞(句) + happiness",
+            kw: "be / happiness",
             parts: [
               { pre: "", target: "Being rich does not always lead to happiness", post: "." }
             ]
@@ -804,8 +813,9 @@
             label: "別解6",
             raw: "Not everyone is [feels] happy even if they have a lot of money.",
             tpl: "Not everyone {{is|feels}} happy even if they have a lot of money.",
-            hint: "部分否定 Not everyone + even if they have ~",
-            kw: "everyone / even if / money",
+            routeNote: "文頭を「誰もが〜というわけではない」の主節にし、後半に「たとえ（彼らが）多くのお金を持っていても」を続ける",
+            hint: "部分否定主語(2語) + 単数動詞 + happy + 譲歩の接続詞(2語) + they have ~",
+            kw: "everyone / they / money",
             parts: [
               { pre: "Not everyone ", target: "is happy even if they have a lot of money", post: "." }
             ]
@@ -823,8 +833,9 @@
             label: "解答",
             raw: "Talking about your ideas [thoughts / opinions] (to others [to other people]) greatly helps you (to) clarify [refine] and organize them.",
             tpl: "Talking about your {{ideas|thoughts|opinions}} {{|to others|to other people}} greatly helps you {{|to}} {{clarify|refine}} and organize them.",
-            hint: "Talking about ~ + help O (to) do 構文",
-            kw: "Talking / clarify / organize",
+            routeNote: "「自分の考えについて話すこと（talk）」を動名詞主語にし、「大いに（greatly）＋動詞 help＋you＋(to) 動詞2つ」の語順で表す",
+            hint: "動名詞主語(Talk about ~) + greatly + helps you (to) + 動詞1 and 動詞2 + them",
+            kw: "talk / greatly / them",
             parts: [
               { pre: "Talking about ", target: "your ideas greatly helps you clarify and organize them", post: "." }
             ]
@@ -833,8 +844,9 @@
             label: "別解1",
             raw: "Telling others [other people] about your ideas [thoughts / opinions] helps you greatly [a great deal / immensely] to clarify [refine] and organize them.",
             tpl: "Telling {{others|other people}} about your {{ideas|thoughts|opinions}} helps you {{greatly|a great deal|immensely}} to {{clarify|refine}} and organize them.",
-            hint: "Telling others about ~ + helps you greatly to do",
-            kw: "Telling / greatly / clarify",
+            routeNote: "「他人に自分の考えについて伝えること（tell 人 about ~）」を動名詞主語にし、「helps you ＋程度副詞(句)＋ to 動詞2つ」で表す",
+            hint: "動名詞主語(Tell + 人 + about ~) + helps you + 副詞(句) + to + 動詞1 and 動詞2 + them",
+            kw: "tell / about / them",
             parts: [
               { pre: "Telling others ", target: "about your ideas helps you greatly to clarify and organize them", post: "." }
             ]
@@ -843,8 +855,9 @@
             label: "別解2",
             raw: "Telling other people what you think is a very useful [effective] way to think clearly and logically [coherently].",
             tpl: "Telling other people what you think is a very {{useful|effective}} way to think clearly and {{logically|coherently}}.",
-            hint: "what you think + useful way to think clearly and logically",
-            kw: "what / way / logically",
+            routeNote: "「自分が考えていること（関係詞節）を他人に伝えることは、明確かつ論理的に考えるためのとても有効な方法だ」と言い換える",
+            hint: "Telling other people + 関係詞節 + is a very 形容詞 way to think + 副詞1 and 副詞2",
+            kw: "tell / way / clearly",
             parts: [
               { pre: "", target: "Telling other people what you think is a very useful way to think clearly and logically", post: "." }
             ]
@@ -853,8 +866,9 @@
             label: "別解3",
             raw: "Talking about your thoughts to others is very helpful in clarifying and organizing them.",
             tpl: "Talking about your thoughts to others is very helpful in clarifying and organizing them.",
-            hint: "be helpful in ~ing 構文",
-            kw: "thoughts / helpful / organize",
+            routeNote: "動名詞主語（thoughts / to others を使用）に対し、動詞 help ではなく形容詞 helpful を用いた構文で表す",
+            hint: "動名詞主語 + is very helpful + 前置詞 + 動名詞1 and 動名詞2 + them",
+            kw: "talk / thoughts / others",
             parts: [
               { pre: "", target: "Talking about your thoughts to others is very helpful in clarifying and organizing them", post: "." }
             ]
@@ -863,8 +877,9 @@
             label: "別解4",
             raw: "If you talk about your thoughts to other people, you can clarify and organize them.",
             tpl: "If you talk about your thoughts to other people, you can clarify and organize them.",
-            hint: "If節を使った複文構成",
-            kw: "If / thoughts / clarify",
+            routeNote: "条件節「もし自分の考え（thoughts）を他の人（other people）に話せば」＋主節「それらを明確にし整理できる（can）」の複文にする",
+            hint: "If you talk about ~ to other people, you can + 動詞1 and 動詞2 + them",
+            kw: "If / thoughts / can",
             parts: [
               { pre: "If ", target: "you talk about your thoughts to other people", post: "," },
               { pre: "you ", target: "can clarify and organize them", post: "." }
@@ -883,8 +898,9 @@
             label: "解答",
             raw: "At [In] overseas tourist destinations, you [we] often see Japanese tourists taking pictures [photos / photographs] of each other all the time [everywhere].",
             tpl: "{{At|In}} overseas tourist destinations, {{you|we}} often see Japanese tourists taking {{pictures|photos|photographs}} of each other {{all the time|everywhere}}.",
-            hint: "overseas tourist destinations + see O doing",
-            kw: "overseas / destination / each other",
+            routeNote: "文頭を「海外の観光地（destination 複数形）では」とし、目的語を「日本人観光客（Japanese tourists）」、文末に「始終」を置く",
+            hint: "前置詞句 + you[we] often + 知覚動詞 + Japanese tourists + 現在分詞 ~ + 副詞句",
+            kw: "overseas / destinations / tourists",
             parts: [
               { pre: "", target: "At overseas tourist destinations", post: "," },
               { pre: "you ", target: "often see Japanese tourists taking pictures of each other all the time", post: "." }
@@ -894,8 +910,9 @@
             label: "別解",
             raw: "In tourist areas [resorts] abroad [overseas], you often see Japanese (people) doing nothing but take pictures of each other.",
             tpl: "In tourist {{areas|resorts}} {{abroad|overseas}}, you often see {{Japanese|Japanese people}} doing nothing but take pictures of each other.",
-            hint: "see O doing nothing but do（〜ばかりしているのを見る）",
-            kw: "abroad / nothing / take",
+            routeNote: "文頭を「海外の観光地域では（In tourist ~ ＋副詞）」とし、知覚動詞の補語に「〜してばかりいる」の慣用表現を用いる",
+            hint: "In tourist ~, you often + 知覚動詞 + Japanese (people) + 「〜してばかりいる」 + of each other",
+            kw: "In / you / pictures",
             parts: [
               { pre: "", target: "In tourist areas abroad", post: "," },
               { pre: "you ", target: "often see Japanese doing nothing but take pictures of each other", post: "." }
@@ -914,8 +931,9 @@
             label: "解答",
             raw: "When I was a child, my parents helped me (to) get through difficult times.",
             tpl: "When I was a child, my parents helped me {{|to}} get through difficult times.",
-            hint: "When節 + help me (to) get through difficult times",
-            kw: "When / help / through",
+            routeNote: "When節から始め、1文でシンプルに「困難な時期（difficult times）を切り抜けるのを助けてくれた」と表す",
+            hint: "When節, my parents + 動詞 + me (to) + 熟語(2語) + difficult times",
+            kw: "When / child / times",
             parts: [
               { pre: "When ", target: "I was a child", post: "," },
               { pre: "my parents ", target: "helped me get through difficult times", post: "." }
@@ -925,8 +943,9 @@
             label: "別解1",
             raw: "As a child, my parents helped me (to) get over the difficulties (that / which) I faced (at that time).",
             tpl: "As a child, my parents helped me {{|to}} get over the difficulties {{|that|which}} I faced {{|at that time}}.",
-            hint: "As a child + get over the difficulties I faced",
-            kw: "As / over / face",
+            routeNote: "文頭を3語の前置詞句「子どもの頃」にし、「私が直面した困難（difficulties）を乗り越えるのを助けてくれた」と表す",
+            hint: "前置詞句(3語), my parents + 動詞 + me (to) + 熟語(2語) + the difficulties + 関係詞節",
+            kw: "child / difficulties / face",
             parts: [
               { pre: "", target: "As a child", post: "," },
               { pre: "my parents ", target: "helped me get over the difficulties I faced", post: "." }
@@ -936,8 +955,9 @@
             label: "別解2",
             raw: "In my childhood, my parents helped me (to) deal with the problems (that / which) I faced (at that time).",
             tpl: "In my childhood, my parents helped me {{|to}} deal with the problems {{|that|which}} I faced {{|at that time}}.",
-            hint: "In my childhood + deal with the problems I faced",
-            kw: "childhood / deal / face",
+            routeNote: "文頭を「私の幼少期に（childhood）」にし、「私が直面した問題（problems）に対処するのを助けてくれた」と表す",
+            hint: "前置詞句(3語), my parents + 動詞 + me (to) + 熟語(2語) + the problems + 関係詞節",
+            kw: "childhood / problems / face",
             parts: [
               { pre: "", target: "In my childhood", post: "," },
               { pre: "my parents ", target: "helped me deal with the problems I faced", post: "." }
@@ -947,8 +967,9 @@
             label: "別解3",
             raw: "When I was a child, my parents gave me a (helping) hand [lent me a (helping) hand / gave help / gave assistance / gave support] when I was having difficult times.",
             tpl: "When I was a child, my parents {{gave me a hand|gave me a helping hand|lent me a hand|lent me a helping hand|gave help|gave assistance|gave support}} when I was having difficult times.",
-            hint: "gave me a (helping) hand + when I was having difficult times",
-            kw: "hand / when / having",
+            routeNote: "文頭と後半の2箇所に when 節（後半は過去進行形）を置き、主節では help を使わず「手を差し伸べてくれた［援助してくれた］」と表す",
+            hint: "When節1, my parents + 援助を表す熟語 + when節2(過去進行形)",
+            kw: "When / child / have",
             parts: [
               { pre: "When ", target: "I was a child", post: "," },
               { pre: "my parents ", target: "gave me a hand when I was having difficult times", post: "." }
@@ -969,8 +990,9 @@
             label: "解答",
             raw: "I believe [think] (that) exchanging [sharing your] feelings and opinions about interesting books or movies with friends makes them (even) more impressive.",
             tpl: "I {{believe|think}} {{|that}} {{exchanging|sharing your}} feelings and opinions about interesting books or movies with friends makes them {{|even}} more impressive.",
-            hint: "動名詞主語 exchanging ~ + makes them (even) more impressive",
-            kw: "exchange / make / impressive",
+            routeNote: "that節内の主語を動名詞句「〜についての感想（feelings）や意見を友達と交換すること」にし、SVOCで「それらをより印象的にする」と結ぶ",
+            hint: "I believe[think] (that) + 動名詞句主語 + 第5文型(SVOC)",
+            kw: "feelings / movies / friends",
             parts: [
               { pre: "I believe ", target: "exchanging feelings and opinions about interesting books or movies with friends makes them more impressive", post: "." }
             ]
@@ -979,8 +1001,9 @@
             label: "別解1",
             raw: "I believe (that) interesting books or films become more impressive when you share your feelings and opinions about them with friends.",
             tpl: "I believe {{|that}} interesting books or films become more impressive when you share your feelings and opinions about them with friends.",
-            hint: "interesting books or films become more impressive + when節",
-            kw: "film / share / when",
+            routeNote: "that節内の主語を「おもしろい本や映画（films）」にし、「友達と感想や意見を共有するとき（when節）、より印象的になる（become）」と表す",
+            hint: "I believe (that) + S + become 比較級 + when節",
+            kw: "believe / films / when",
             parts: [
               { pre: "I believe ", target: "interesting books or films become more impressive when you share your feelings and opinions about them with friends", post: "." }
             ]
@@ -989,8 +1012,9 @@
             label: "別解2",
             raw: "I believe that if you talk about [discuss] how you feel or what you think about interesting books or movies with friends, you get an even stronger impression of them [from them] [feel even more impressed by [with] them].",
             tpl: "I believe that if you {{talk about|discuss}} how you feel or what you think about interesting books or movies with friends, you {{get an even stronger impression of them|get an even stronger impression from them|feel even more impressed by them|feel even more impressed with them}}.",
-            hint: "if you talk about how you feel or what you think + stronger impression",
-            kw: "how / what / impression",
+            routeNote: "I believe that の中に if節を置き、「どう感じるか、または何を思うか」と間接疑問を2つ並べて、主節を you 主語で結ぶ",
+            hint: "I believe that if you + 動詞 + 間接疑問1 or 間接疑問2 ~, you + 主節",
+            kw: "believe / if / movies",
             parts: [
               { pre: "I believe that if ", target: "you talk about how you feel or what you think about interesting books or movies with friends", post: "," },
               { pre: "you ", target: "get an even stronger impression of them", post: "." }
@@ -1000,8 +1024,9 @@
             label: "別解3",
             raw: "In my opinion, interesting books or movies impress you more (strongly / greatly) [become more impressive / leave a stronger impression on you] if you exchange your thoughts and opinions about them with (your) friends.",
             tpl: "In my opinion, interesting books or movies {{impress you more|impress you more strongly|impress you more greatly|become more impressive|leave a stronger impression on you}} if you exchange your thoughts and opinions about them with {{|your}} friends.",
-            hint: "In my opinion + impress you more + if you exchange ~",
-            kw: "opinion / impress / exchange",
+            routeNote: "文頭を「私の意見では」で始め、主節のあとに if節（感想と意見には thoughts and opinions を使用）を続ける",
+            hint: "前置詞句(3語), interesting books or movies + 述語 + if節",
+            kw: "opinion / movies / thoughts",
             parts: [
               { pre: "", target: "In my opinion", post: "," },
               { pre: "", target: "interesting books or movies impress you more if you exchange your thoughts and opinions about them with friends", post: "." }
@@ -1011,8 +1036,9 @@
             label: "別解4",
             raw: "I think (that) you will have an even stronger impression of interesting books or films by sharing your thoughts and opinions about them with friends.",
             tpl: "I think {{|that}} you will have an even stronger impression of interesting books or films by sharing your thoughts and opinions about them with friends.",
-            hint: "have an even stronger impression of ~ + by sharing ~",
-            kw: "impression / by / share",
+            routeNote: "I think に続け、you を主語・未来形（will）にし、手段の「〜を共有することによって（by ~ing、映画は films）」を後半に置く",
+            hint: "I think (that) you will have + 名詞句 + by 動名詞句(thoughts and opinions)",
+            kw: "think / will / films",
             parts: [
               { pre: "I think ", target: "you will have an even stronger impression of interesting books or films by sharing your thoughts and opinions about them with friends", post: "." }
             ]
@@ -1030,8 +1056,9 @@
             label: "解答",
             raw: "Nowadays [These days / Today] (,) you [we] often see people looking at the screen of their (smart)phone while walking along the streets or going up and down (the) stairs.",
             tpl: "{{Nowadays|These days|Today}}{{|,}} {{you|we}} often see people looking at the screen of their {{phone|smartphone}} while walking along the streets or going up and down {{|the}} stairs.",
-            hint: "see O doing + while ~ing or ~ing",
-            kw: "screen / while / stairs",
+            routeNote: "能動態で「人々が画面を見ているのをよく見かける」を先に述べ、後半に接続詞 while を伴う分詞構文（通りに沿って歩いたり〜）を続ける",
+            hint: "時を表す副詞(,) + S + often + 知覚動詞 + people + 分詞 ~ + while + 分詞1 or 分詞2",
+            kw: "screen / while / along",
             parts: [
               { pre: "", target: "Nowadays", post: "," },
               { pre: "you ", target: "often see people looking at the screen of their phone while walking along the streets or going up and down stairs", post: "." }
@@ -1041,8 +1068,9 @@
             label: "別解1",
             raw: "Nowadays [These days / Today](,) people are often seen walking down the streets or going up and down stairs, using their (smart)phones.",
             tpl: "{{Nowadays|These days|Today}}{{|,}} people are often seen walking down the streets or going up and down stairs, using their {{phones|smartphones}}.",
-            hint: "受動態 people are often seen walking ~ + 分詞構文 using ~",
-            kw: "seen / stairs / using",
+            routeNote: "people を主語にした受動態で「通りを歩いていたり（down）階段を上り下りしていたりするのがよく見られる」とし、文末に分詞構文「スマホを使いながら」を添える",
+            hint: "時を表す副詞(,) + people + 受動態 + 分詞1 or 分詞2, 分詞構文",
+            kw: "people / down / use",
             parts: [
               { pre: "", target: "Nowadays", post: "," },
               { pre: "people ", target: "are often seen walking down the streets or going up and down stairs", post: "," },
@@ -1053,8 +1081,9 @@
             label: "別解2",
             raw: "Nowadays [These days / Today](,) you often see people walking along the streets or going up and down (the) stairs with their eyes (fixed) on their (smart)phone screen.",
             tpl: "{{Nowadays|These days|Today}}{{|,}} you often see people walking along the streets or going up and down {{|the}} stairs with their eyes {{|fixed}} on their {{phone|smartphone}} screen.",
-            hint: "see O doing + 付帯状況 with their eyes (fixed) on ~",
-            kw: "stairs / eyes / screen",
+            routeNote: "能動態で「人々が通りを歩いたり階段を上り下りしたりしているのを見る」を先に述べ、文末に付帯状況の with（目を画面に向けて）を置く",
+            hint: "時を表す副詞(,) + you often + 知覚動詞 + people + 分詞1 or 分詞2 + 付帯状況(with their eyes ~)",
+            kw: "you / along / eyes",
             parts: [
               { pre: "", target: "Nowadays", post: "," },
               { pre: "you ", target: "often see people walking along the streets or going up and down stairs with their eyes on their phone screen", post: "." }
@@ -1073,8 +1102,9 @@
             label: "解答",
             raw: "It is true (that) the internet enables you [allows you / makes it possible for you] to have instant [quick] access to all kinds of [any kind of] information (that / which) you want [need] (to get). However, you have to [need to / must / should] remember [be aware] (that) not all of its information [all information on the internet] is reliable [accurate / true].",
             tpl: "It is true {{|that}} the internet {{enables you|allows you|makes it possible for you}} to have {{instant|quick}} access to {{all kinds of|any kind of}} information {{|that|which}} you {{want|need}} {{|to get}}. However, you {{have to|need to|must|should}} {{remember|be aware}} {{|that}} not {{all of its information|all information on the internet}} is {{reliable|accurate|true}}.",
-            hint: "It is true + enable O to do + 2文目 However, not all ~ is reliable",
-            kw: "enable / access / reliable",
+            routeNote: "2文構成。1文目は形式主語構文「〜は確かだ（true）」＋ the internet 主語の SVOC（名詞 access を使用）、2文目は However に続け部分否定で表す",
+            hint: "It is true (that) the internet + SVOC(have + 形容詞 + access to ~). However, you + 助動詞表現 + 動詞 + (that) 部分否定",
+            kw: "true / access / However",
             parts: [
               { pre: "It is true ", target: "the internet enables you to have instant access to all kinds of information you want", post: ". However," },
               { pre: "you ", target: "have to remember not all of its information is reliable", post: "." }
@@ -1084,8 +1114,9 @@
             label: "別解1",
             raw: "Certainly, thanks to the internet, you can instantly [immediately / quickly] access [get / obtain / acquire] all kinds [any kind] of information (that / which) you want [need]. However, you have to [need to / must] think carefully about whether it is reliable [accurate / true] or not.",
             tpl: "Certainly, thanks to the internet, you can {{instantly|immediately|quickly}} {{access|get|obtain|acquire}} {{all kinds|any kind}} of information {{|that|which}} you {{want|need}}. However, you {{have to|need to|must}} think carefully about whether it is {{reliable|accurate|true}} or not.",
-            hint: "Certainly, thanks to ~ + whether it is reliable or not",
-            kw: "Certainly / whether / reliable",
+            routeNote: "2文構成。1文目は副詞「確かに」＋「〜のおかげで」＋ you can で述べ、2文目は However に続け「それが信頼できるかどうか注意深く考える必要がある」とする",
+            hint: "Certainly, 前置詞句, you can + 副詞 + 動詞 ~. However, you + 助動詞表現 + think carefully about whether ~ or not.",
+            kw: "Certainly / carefully / whether",
             parts: [
               { pre: "", target: "Certainly", post: "," },
               { pre: "", target: "thanks to the internet", post: "," },
@@ -1097,8 +1128,9 @@
             label: "別解2",
             raw: "There is no doubt that we can quickly get all kinds of information (that) we need on the internet, but we must make sure that it is from a reliable source.",
             tpl: "There is no doubt that we can quickly get all kinds of information {{|that}} we need on the internet, but we must make sure that it is from a reliable source.",
-            hint: "There is no doubt that ~, but make sure that ~",
-            kw: "doubt / make sure / source",
+            routeNote: "but でつなぐ1文構成（主語は we）。前半は「〜ということに疑いはない」、後半は「信頼できる情報源（source）からのものか確かめねばならない」と結ぶ",
+            hint: "There is no ~ that we can quickly get ~, but we must + 熟語(確かめる) + that it is from a ~ source.",
+            kw: "we / but / source",
             parts: [
               { pre: "There is no doubt that ", target: "we can quickly get all kinds of information we need on the internet", post: "," },
               { pre: "but we ", target: "must make sure that it is from a reliable source", post: "." }
@@ -1117,8 +1149,9 @@
             label: "解答",
             raw: "Talking online [on the internet] with native English speakers enables us [allows us / makes it possible for us] to practice speaking English [to improve our English] at home, without having to go to their countries [having to go to English-speaking countries].",
             tpl: "Talking {{online|on the internet}} with native English speakers {{enables us|allows us|makes it possible for us}} {{to practice speaking English|to improve our English}} at home, without {{having to go to their countries|having to go to English-speaking countries}}.",
-            hint: "Talking online ~ enables us to do ~, without having to ~",
-            kw: "native / enable / without",
+            routeNote: "動名詞句「オンラインで〜と話すことは」を主語にし、SVOCで「私たちが自宅で練習するのを可能にする」＋コンマ後に「〜へ行く必要なしに」を続ける",
+            hint: "動名詞主語 + 可能にする(SVOC: 目的語 us) ~ at home, without + 動名詞句",
+            kw: "native / us / home",
             parts: [
               { pre: "", target: "Talking online with native English speakers enables us to practice speaking English at home", post: "," },
               { pre: "without ", target: "having to go to their countries", post: "." }
@@ -1128,8 +1161,9 @@
             label: "別解1",
             raw: "You can practice speaking English [improve your English] at home without having to go abroad [overseas / to foreign countries] by talking [chatting] with native English speakers [native speakers of English / people whose mother tongue is English] online [on the internet].",
             tpl: "You can {{practice speaking English|improve your English}} at home without having to go {{abroad|overseas|to foreign countries}} by {{talking|chatting}} with {{native English speakers|native speakers of English|people whose mother tongue is English}} {{online|on the internet}}.",
-            hint: "You can practice ~ at home without ~ by talking with ~",
-            kw: "practice / abroad / native",
+            routeNote: "You can を主語にして「自宅で練習できる」→「海外へ行く必要なしに」→「母語話者とオンラインで話すことによって（by ~ing）」の順で1文にする",
+            hint: "You can ~ at home + without 動名詞句 + by 動名詞句",
+            kw: "You / can / by",
             parts: [
               { pre: "You ", target: "can practice speaking English at home without having to go abroad by talking with native English speakers online", post: "." }
             ]
@@ -1138,8 +1172,9 @@
             label: "別解2",
             raw: "The internet enables us [allows us / makes it possible for us] to practice speaking English at home with native speakers without studying in countries where English is spoken.",
             tpl: "The internet {{enables us|allows us|makes it possible for us}} to practice speaking English at home with native speakers without studying in countries where English is spoken.",
-            hint: "The internet enables us to ~ without studying in countries where ~",
-            kw: "internet / enable / where",
+            routeNote: "The internet を主語にした SVOC で表し、後半を「英語が話されている国々で学ぶ（study）ことなしに」（native speakers 表記）で結ぶ",
+            hint: "The internet + 可能にする(SVOC) ~ at home with native speakers without studying in countries + 関係副詞節",
+            kw: "internet / study / countries",
             parts: [
               { pre: "The internet ", target: "enables us to practice speaking English at home with native speakers without studying in countries where English is spoken", post: "." }
             ]
@@ -1148,8 +1183,9 @@
             label: "別解3",
             raw: "By talking [chatting] with native English speakers online, you [we] can practice speaking English at home, without having to go to countries where English is spoken [having to go to English-speaking countries].",
             tpl: "By {{talking|chatting}} with native English speakers online, {{you|we}} can practice speaking English at home, without {{having to go to countries where English is spoken|having to go to English-speaking countries}}.",
-            hint: "By talking ~ online, you can practice ~, without ~",
-            kw: "By / online / where",
+            routeNote: "文頭に手段の「By ~ing,」を置き、主節のあとにコンマを打って「英語が話されている国々［英語圏］へ行く必要なしに」を続ける",
+            hint: "By 動名詞句, you[we] can ~ at home, without + 動名詞句",
+            kw: "By / can / home",
             parts: [
               { pre: "By ", target: "talking with native English speakers online", post: "," },
               { pre: "you ", target: "can practice speaking English at home", post: "," },
@@ -1160,8 +1196,9 @@
             label: "別解4",
             raw: "If you talk with native English speakers online at home, you do not have to go to their countries (in order) to practice speaking English.",
             tpl: "If you talk with native English speakers online at home, you do not have to go to their countries {{|in order}} to practice speaking English.",
-            hint: "If節 + do not have to go ~ to practice ~",
-            kw: "If / native / have to",
+            routeNote: "If節「もし自宅でオンラインで母語話者と話せば」＋主節「英会話を練習するために彼らの国々へ行く必要はない」で構成する",
+            hint: "If you talk ~ online at home, you do not ~ to their countries (in order) to不定詞",
+            kw: "If / their / countries",
             parts: [
               { pre: "If ", target: "you talk with native English speakers online at home", post: "," },
               { pre: "you ", target: "do not have to go to their countries to practice speaking English", post: "." }
@@ -1171,8 +1208,9 @@
             label: "別解5",
             raw: "Talking with native English speakers online at home saves us the trouble of going to their countries to learn English.",
             tpl: "Talking with native English speakers online at home saves us the trouble of going to their countries to learn English.",
-            hint: "save O the trouble of ~ing（〜する手間を省く）",
-            kw: "save / trouble / learn",
+            routeNote: "動名詞句「自宅でオンラインで母語話者と話すことは」を主語にし、SVOOで「英語を学ぶ（learn）ために彼らの国へ行く手間を省いてくれる」と言い換える",
+            hint: "動名詞主語 + 「Oに〜する手間を省く」(SVOO) + to their countries to learn English",
+            kw: "us / their / learn",
             parts: [
               { pre: "", target: "Talking with native English speakers online at home saves us the trouble of going to their countries to learn English", post: "." }
             ]
@@ -1181,8 +1219,9 @@
             label: "別解6",
             raw: "If you want to practice speaking English, you do not have to go abroad because you can talk with native English speakers at home online.",
             tpl: "If you want to practice speaking English, you do not have to go abroad because you can talk with native English speakers at home online.",
-            hint: "If you want to ~ + because節",
-            kw: "want / abroad / because",
+            routeNote: "If節「もし英会話を練習したいなら」＋主節「海外へ行く必要はない」＋理由の because節「自宅でオンラインで話せるから」の3節構成にする",
+            hint: "If you want to ~, you do not ~ abroad + because you can talk ~ at home online",
+            kw: "If / want / because",
             parts: [
               { pre: "If ", target: "you want to practice speaking English", post: "," },
               { pre: "you ", target: "do not have to go abroad because you can talk with native English speakers at home online", post: "." }
@@ -1201,8 +1240,9 @@
             label: "解答",
             raw: "The experience of recovering from many [repeated] failures [every time you fail / whenever you fail] will no doubt [certainly / surely] greatly help you (to) overcome [deal with] (any) enormous [tremendous / immense / huge / grave] difficulties [hardships] (that / which) you may [might] face.",
             tpl: "The experience of recovering {{from many failures|from repeated failures|every time you fail|whenever you fail}} will {{no doubt|certainly|surely}} greatly help you {{|to}} {{overcome|deal with}} {{|any}} {{enormous|tremendous|immense|huge|grave}} {{difficulties|hardships}} {{|that|which}} you {{may|might}} face.",
-            hint: "The experience of recovering ~ + will no doubt greatly help you overcome ~",
-            kw: "recover / doubt / overcome",
+            routeNote: "「立ち直った経験（recover）」を主語にし、「間違いなく、直面するかもしれない巨大な困難を乗り越えるのに大いに（greatly）役立つだろう（help）」と表す",
+            hint: "The experience of ~ + will + 確信の副詞(句) + greatly help you (to) + 動詞 + 形容詞 + difficulties[hardships] + 関係詞節",
+            kw: "experience / recover / greatly",
             parts: [
               { pre: "The experience of ", target: "recovering from many failures will no doubt greatly help you overcome enormous difficulties you may face", post: "." }
             ]
@@ -1211,8 +1251,9 @@
             label: "別解1",
             raw: "The experience of getting back up [bouncing back / getting up on your feet] after [in spite of] many [repeated] failures will no doubt [certainly / surely] give you the great strength [power] to solve [resolve / overcome / deal with] (any) serious [difficult / grave] problems facing you.",
             tpl: "The experience of {{getting back up|bouncing back|getting up on your feet}} {{after|in spite of}} {{many|repeated}} failures will {{no doubt|certainly|surely}} give you the great {{strength|power}} to {{solve|resolve|overcome|deal with}} {{|any}} {{serious|difficult|grave}} problems facing you.",
-            hint: "getting back up ~ + give you the great strength to solve ~ facing you",
-            kw: "back / strength / facing",
+            routeNote: "「立ち上がった経験（句動詞）」を主語にし、SVOOで「あなたに目の前の深刻な問題（problems）を解決する大きな力を与えてくれるだろう」と表す",
+            hint: "The experience of 句動詞 ~ + will + 確信の副詞(句) + give you the great 名詞 + to不定詞 + 形容詞 + problems + 現在分詞句",
+            kw: "experience / give / problems",
             parts: [
               { pre: "The experience of ", target: "getting back up after many failures will no doubt give you the great strength to solve serious problems facing you", post: "." }
             ]
@@ -1221,8 +1262,9 @@
             label: "別解2",
             raw: "There is no doubt [I am sure / It goes without saying] (that) the experience of recovering from many failures will be a great help [be very helpful / stand you in good stead] when you face [are faced with] (any) great difficulties.",
             tpl: "{{There is no doubt|I am sure|It goes without saying}} {{|that}} the experience of recovering from many failures will {{be a great help|be very helpful|stand you in good stead}} when you {{face|are faced with}} {{|any}} great difficulties.",
-            hint: "There is no doubt ~ + will be a great help when you face ~",
-            kw: "doubt / recover / face",
+            routeNote: "文頭を「〜は疑いない［確信している］」の主節で始め、that節内で「その経験は大きな困難に直面するとき（when節）大きな助けになるだろう」と結ぶ",
+            hint: "確信を表す主節 + (that) the experience of ~ will + 「大きな助けになる」 + when節",
+            kw: "recover / when / great",
             parts: [
               { pre: "", target: "There is no doubt the experience of recovering from many failures will be a great help when you face great difficulties", post: "." }
             ]
@@ -1231,8 +1273,9 @@
             label: "別解3",
             raw: "If you have recovered from many failures, the experience will no doubt help you a great deal [greatly / immensely] to overcome (any) great difficulties that you may face.",
             tpl: "If you have recovered from many failures, the experience will no doubt help you {{a great deal|greatly|immensely}} to overcome {{|any}} great difficulties that you may face.",
-            hint: "If you have recovered ~ + help you a great deal to overcome ~",
-            kw: "If / recovered / deal",
+            routeNote: "文頭を条件節「もし数多くの失敗から立ち直ったことがあるなら（現在完了形）」で始め、主節の主語を the experience とする",
+            hint: "If + 現在完了, the experience will no doubt help you + 程度副詞(句) + to overcome ~ that you may face",
+            kw: "If / failures / may",
             parts: [
               { pre: "If ", target: "you have recovered from many failures", post: "," },
               { pre: "the experience ", target: "will no doubt help you a great deal to overcome great difficulties that you may face", post: "." }
@@ -1253,8 +1296,9 @@
             label: "解答",
             raw: "When we discover something unfamiliar or new, we become curious and eager to learn more about it.",
             tpl: "When we discover something unfamiliar or new, we become curious and eager to learn more about it.",
-            hint: "something unfamiliar or new + curious and eager to learn more",
-            kw: "discover / curious / eager",
+            routeNote: "When節に動詞 discover と目的語 something（単数）を用い、主節も we を主語に「好奇心を持ち、かつもっと学びたくなる（形容詞2つ）」と表す",
+            hint: "When we discover something 形容詞1 or 形容詞2, we become 形容詞3 and 形容詞4 to learn more about it",
+            kw: "When / discover / something",
             parts: [
               { pre: "When ", target: "we discover something unfamiliar or new", post: "," },
               { pre: "we ", target: "become curious and eager to learn more about it", post: "." }
@@ -1264,8 +1308,9 @@
             label: "別解1",
             raw: "When we come across unknown or new things, it will stimulate our curiosity and make us eager to learn more about them.",
             tpl: "When we come across unknown or new things, it will stimulate our curiosity and make us eager to learn more about them.",
-            hint: "come across ~ + stimulate our curiosity and make us eager to ~",
-            kw: "across / stimulate / curiosity",
+            routeNote: "When節は2語の句動詞で「未知または新しい物事（things）に出合うと」とし、主節は it will を主語に「好奇心を刺激し、私たちを〜したくさせる（SVOC）」と表す",
+            hint: "When we + 句動詞(2語) + unknown or new things, it will + 動詞1 + our curiosity and + SVOC ~ about them",
+            kw: "When / things / it",
             parts: [
               { pre: "When ", target: "we come across unknown or new things", post: "," },
               { pre: "it ", target: "will stimulate our curiosity and make us eager to learn more about them", post: "." }
@@ -1275,8 +1320,9 @@
             label: "別解2",
             raw: "When we encounter unknown or new things, we want to learn more because our curiosity is stimulated.",
             tpl: "When we encounter unknown or new things, we want to learn more because our curiosity is stimulated.",
-            hint: "encounter ~ + because our curiosity is stimulated",
-            kw: "encounter / because / stimulate",
+            routeNote: "When節の動詞に encounter を用い、主節「もっと学びたくなる（want to）」の後ろに理由節（受動態で「好奇心が刺激されるので」）を置く",
+            hint: "When we encounter unknown or new things, we want to learn more + 理由の接続詞節(受動態)",
+            kw: "When / encounter / want",
             parts: [
               { pre: "When ", target: "we encounter unknown or new things", post: "," },
               { pre: "we ", target: "want to learn more because our curiosity is stimulated", post: "." }
@@ -1286,8 +1332,9 @@
             label: "別解3",
             raw: "Encountering something (that / which) we do not know or new to us excites our curiosity to learn more about it.",
             tpl: "Encountering something {{|that|which}} we do not know or new to us excites our curiosity to learn more about it.",
-            hint: "動名詞主語 Encountering ~ + excites our curiosity",
-            kw: "Encountering / excite / curiosity",
+            routeNote: "動名詞句「私たちが知らないこと（関係詞節）や目新しいことに出合うことは」全体を主語にし、動詞 excite で「好奇心をかき立てる」と1文で表す",
+            hint: "動名詞主語(Encounter~ + something + 関係詞節 or new to us) + excites our curiosity to ~",
+            kw: "encounter / know / excite",
             parts: [
               { pre: "", target: "Encountering something we do not know or new to us excites our curiosity to learn more about it", post: "." }
             ]
@@ -1305,8 +1352,9 @@
             label: "解答",
             raw: "According to recent research, those [people] who jog [go jogging] for about thirty minutes [for half an hour] several [a few / a couple of] times a week are very likely to [will probably] live longer (than those who do not) [have a long life / live (for) a long time / live a long life].",
             tpl: "According to recent research, {{those|people}} who {{jog|go jogging}} {{for about thirty minutes|for about 30 minutes|for half an hour}} {{several|a few|a couple of}} times a week {{are very likely to|will probably}} {{live longer|live longer than those who do not|have a long life|live a long time|live for a long time|live a long life}}.",
-            hint: "According to recent research, those who jog ~ are very likely to live longer",
-            kw: "According / jog / likely",
+            routeNote: "「最近の研究（research）によると」という前置詞句から始め、「〜ジョギングする人々（関係詞節）」を主節の主語にする",
+            hint: "前置詞句(2語) + recent research, 人々 + 主格関係代名詞 + jog ~ + 可能性が高い表現 + live ~",
+            kw: "research / times / week",
             parts: [
               { pre: "", target: "According to recent research", post: "," },
               { pre: "", target: "those who jog for about thirty minutes several times a week are very likely to live longer", post: "." }
@@ -1316,8 +1364,9 @@
             label: "別解1",
             raw: "A recent study shows that if you spend about thirty minutes jogging several days a week, you are more likely to live a long life.",
             tpl: "A recent study shows that if you spend about {{thirty|30}} minutes jogging several days a week, you are more likely to live a long life.",
-            hint: "A recent study shows that if you spend ~ jogging, you are more likely to ~",
-            kw: "study / spend / likely",
+            routeNote: "「最近の研究（study）は〜を示している」の that節内に if節（spend 構文、週の頻度は days を使用）を置き、比較級で「より長生きしやすい」と結ぶ",
+            hint: "A recent study shows that if you + spend構文 ~ several days a week, you are more ~ to live a long life",
+            kw: "study / if / days",
             parts: [
               { pre: "A recent study shows that if ", target: "you spend about thirty minutes jogging several days a week", post: "," },
               { pre: "you ", target: "are more likely to live a long life", post: "." }
@@ -1327,8 +1376,9 @@
             label: "別解2",
             raw: "A recent study shows that jogging for about thirty minutes several times a week will probably enable you [allow you / make it possible (for you)] to live longer than those who do not.",
             tpl: "A recent study shows that jogging for about {{thirty|30}} minutes several times a week will probably {{enable you|allow you|make it possible|make it possible for you}} to live longer than those who do not.",
-            hint: "jogging ~ will probably enable you to live longer than those who do not",
-            kw: "study / enable / those",
+            routeNote: "A recent study shows that に続け、動名詞句「〜ジョギングすることは」を主語にし、SVOC「そうしない人々よりも長生きするのを可能にするだろう」で結ぶ",
+            hint: "A recent study shows that + 動名詞句主語 + will probably + 可能にする(SVOC) + to live longer than + 比較対象",
+            kw: "study / probably / than",
             parts: [
               { pre: "A recent study shows that ", target: "jogging for about thirty minutes several times a week will probably enable you to live longer than those who do not", post: "." }
             ]
@@ -1337,8 +1387,9 @@
             label: "別解3",
             raw: "A recent study shows that jogging for about thirty minutes several times a week will probably prolong [extend] your life.",
             tpl: "A recent study shows that jogging for about {{thirty|30}} minutes several times a week will probably {{prolong|extend}} your life.",
-            hint: "will probably prolong [extend] your life",
-            kw: "study / probably / prolong",
+            routeNote: "A recent study shows that に続け、動名詞句「〜ジョギングすることは」を主語にし、他動詞1語でシンプルに「あなたの寿命を延ばすだろう」と結ぶ",
+            hint: "A recent study shows that + 動名詞句主語 + will probably + 他動詞(延ばす) + your life",
+            kw: "study / probably / your",
             parts: [
               { pre: "A recent study shows that ", target: "jogging for about thirty minutes several times a week will probably prolong your life", post: "." }
             ]
@@ -1356,8 +1407,9 @@
             label: "解答",
             raw: "The time [The day(s) / The age / The era] will soon come when AI [artificial intelligence] will do [does] a lot of work [a lot of jobs / many jobs / a lot] instead of humans [instead of human beings / for humans / for human beings].",
             tpl: "{{The time|The day|The days|The age|The era}} will soon come when {{AI|artificial intelligence}} {{will do|does}} {{a lot of work|a lot of jobs|many jobs|a lot}} {{instead of humans|instead of human beings|for humans|for human beings}}.",
-            hint: "関係副詞 when（先行詞 The time と離れた位置）",
-            kw: "come / when / instead",
+            routeNote: "「時代（The time 等）がまもなくやって来るだろう」を主節とし、後ろに関係副詞節（人間に代わってAIが多くの仕事をする）を離して置く",
+            hint: "時を表す主語 + will soon come + 関係副詞 + AI will do[does] ~ + 「人間の代わりに」",
+            kw: "soon / come / humans",
             parts: [
               { pre: "The time ", target: "will soon come when AI will do a lot of work instead of humans", post: "." }
             ]
@@ -1366,8 +1418,9 @@
             label: "別解1",
             raw: "The time is coming [is almost here / is nearly here / is not so far off] when AI will do a lot of work (that / which) humans do [human beings do / people do / we do].",
             tpl: "The time {{is coming|is almost here|is nearly here|is not so far off}} when AI will do a lot of work {{|that|which}} {{humans do|human beings do|people do|we do}}.",
-            hint: "The time is coming when AI will do a lot of work humans do",
-            kw: "coming / when / work",
+            routeNote: "「時代が近づいている（進行形など）」を主節とし、関係副詞節の中でさらに「人間が行っている多くの仕事（関係代名詞節）」と修飾する",
+            hint: "The time + 進行形(または近いことを表す述語) + 関係副詞 + AI will do a lot of work + (関係代名詞) + S + do",
+            kw: "time / AI / work",
             parts: [
               { pre: "The time ", target: "is coming when AI will do a lot of work humans do", post: "." }
             ]
@@ -1376,8 +1429,9 @@
             label: "別解2",
             raw: "It will not be long before AI works a lot for people.",
             tpl: "It will not be long before AI works a lot for people.",
-            hint: "It will not be long before ~（まもなく〜するだろう）",
-            kw: "long / before / work",
+            routeNote: "形式主語 It と接続詞を用い、「まもなく〜するだろう（〜するまでに長くはかからないだろう）」の構文（AI は自動詞 work、人間は people）で表す",
+            hint: "It will not be long + 接続詞 + AI works a lot for people",
+            kw: "It / long / people",
             parts: [
               { pre: "It ", target: "will not be long before AI works a lot for people", post: "." }
             ]
@@ -1386,8 +1440,9 @@
             label: "別解3",
             raw: "The day will soon come when AI will take over many people's jobs [will take the place of humans in many jobs].",
             tpl: "The day will soon come when AI {{will take over many people's jobs|will take the place of humans in many jobs}}.",
-            hint: "The day will soon come when + take over ~",
-            kw: "day / when / take over",
+            routeNote: "The day を主語に「まもなくその日が来るだろう」とし、関係副詞節内で「多くの人々の仕事を引き継ぐ［取って代わる］」という熟語を用いる",
+            hint: "The day will soon come + 関係副詞 + AI will + 熟語(引き継ぐ／取って代わる)",
+            kw: "day / soon / jobs",
             parts: [
               { pre: "The day ", target: "will soon come when AI will take over many people's jobs", post: "." }
             ]
@@ -1396,8 +1451,9 @@
             label: "別解4",
             raw: "AI will soon do much of the work many people do [many human jobs].",
             tpl: "AI will soon do {{much of the work many people do|many human jobs}}.",
-            hint: "関係代名詞の省略（the work many people do）",
-            kw: "soon / much / work",
+            routeNote: "AI を主語にし、関係副詞を使わず「多くの人々が行っている仕事の多く［人間の多くの仕事］をまもなく行うだろう」と簡潔に表す",
+            hint: "AI will soon do + 「多くの人々が行う仕事の多く」(または3語の名詞句)",
+            kw: "AI / soon / many",
             parts: [
               { pre: "AI ", target: "will soon do much of the work many people do", post: "." }
             ]
@@ -1406,8 +1462,9 @@
             label: "別解5",
             raw: "AI will soon do many jobs instead of humans.",
             tpl: "AI will soon do many jobs instead of humans.",
-            hint: "単文構成: AI will soon do many jobs instead of humans.",
-            kw: "soon / jobs / instead",
+            routeNote: "AI を主語にし、関係詞を一切使わない単文で「人間の代わりに多くの仕事（jobs）をまもなくするだろう」と表す",
+            hint: "AI will soon do many jobs + 「〜の代わりに」(2語) + humans",
+            kw: "AI / jobs / humans",
             parts: [
               { pre: "AI ", target: "will soon do many jobs instead of humans", post: "." }
             ]
@@ -1425,8 +1482,9 @@
             label: "解答",
             raw: "Neither chimpanzees nor bonobos, which are highly intelligent, can use [speak / have] language.",
             tpl: "Neither chimpanzees nor bonobos, which are highly intelligent, can {{use|speak|have}} language.",
-            hint: "Neither A nor B + 非制限用法 which",
-            kw: "Neither / intelligent / language",
+            routeNote: "「AもBも〜ない」の相関表現を主語にし、コンマで非制限用法の関係詞節（高い知性を持っている）を挿入して助動詞 can で結ぶ",
+            hint: "相関否定主語, 非制限用法関係詞節(highly intelligent), can + 動詞 + language",
+            kw: "highly / can / language",
             parts: [
               { pre: "", target: "Neither chimpanzees nor bonobos", post: "," },
               { pre: "", target: "which are highly intelligent", post: "," },
@@ -1437,8 +1495,9 @@
             label: "別解1",
             raw: "Even chimpanzees and bonobos, which are highly intelligent, are unable to use language.",
             tpl: "Even chimpanzees and bonobos, which are highly intelligent, are unable to use language.",
-            hint: "Even A and B, which ~, are unable to ~",
-            kw: "Even / which / unable",
+            routeNote: "文頭を「チンパンジーやボノボでさえ（Even A and B）」にし、非制限用法の関係詞節を挿入したあと、can ではなく形容詞を用いて「使うことができない」と結ぶ",
+            hint: "Even A and B, 非制限用法関係詞節, are + 「〜できない」(形容詞) + to use language",
+            kw: "Even / and / use",
             parts: [
               { pre: "", target: "Even chimpanzees and bonobos", post: "," },
               { pre: "", target: "which are highly intelligent", post: "," },
@@ -1449,8 +1508,9 @@
             label: "別解2",
             raw: "Neither chimpanzees nor bonobos, though they are highly intelligent, can use complex language as humans [such complex language as humans' / use language as well as humans].",
             tpl: "Neither chimpanzees nor bonobos, though they are highly intelligent, can {{use complex language as humans|use such complex language as humans'|use language as well as humans}}.",
-            hint: "挿入節 though they are highly intelligent + complex language",
-            kw: "Neither / though / complex",
+            routeNote: "相関否定主語の直後にコンマで譲歩節「高い知性を持っているけれども（though）」を挿入し、後半に人間（humans）との比較を入れる",
+            hint: "相関否定主語, though節, can + 人間と同等の(複雑な)言語を使う表現",
+            kw: "though / can / humans",
             parts: [
               { pre: "", target: "Neither chimpanzees nor bonobos", post: "," },
               { pre: "", target: "though they are highly intelligent", post: "," },
@@ -1461,8 +1521,9 @@
             label: "別解3",
             raw: "Neither chimpanzees nor bonobos, which have (such) high intelligence, can match humans in their language ability [are comparable to humans in terms of language].",
             tpl: "Neither chimpanzees nor bonobos, which have {{|such}} high intelligence, {{can match humans in their language ability|are comparable to humans in terms of language}}.",
-            hint: "which have high intelligence + match humans in ~",
-            kw: "Neither / intelligence / match",
+            routeNote: "相関否定主語＋非制限用法の関係詞節で名詞 intelligence（高い知能を持つ）を用い、主節で「言語の面では人間にかなわない［匹敵しない］」と表す",
+            hint: "相関否定主語, 非制限用法関係詞節(have high intelligence), 「言語能力において人間に匹敵する」表現",
+            kw: "high / intelligence / humans",
             parts: [
               { pre: "", target: "Neither chimpanzees nor bonobos", post: "," },
               { pre: "", target: "which have high intelligence", post: "," },
@@ -1473,8 +1534,9 @@
             label: "別解4",
             raw: "Even highly intelligent animals such as chimpanzees or bonobos cannot use language.",
             tpl: "Even highly intelligent animals such as chimpanzees or bonobos cannot use language.",
-            hint: "such as ~ を使った単文構成",
-            kw: "Even / such as / language",
+            routeNote: "関係詞やコンマ挿入を使わず、「チンパンジーやボノボのような高い知性を持つ動物（animals）でさえ」を1つの主語句にした単文で表す",
+            hint: "Even highly intelligent animals + 例示表現 + chimpanzees or bonobos + cannot use language",
+            kw: "Even / animals / cannot",
             parts: [
               { pre: "", target: "Even highly intelligent animals such as chimpanzees or bonobos cannot use language", post: "." }
             ]
@@ -1483,8 +1545,9 @@
             label: "別解5",
             raw: "Chimpanzees and bonobos are highly intelligent, but neither of them can use language.",
             tpl: "Chimpanzees and bonobos are highly intelligent, but neither of them can use language.",
-            hint: "等位接続詞 but neither of them can ~",
-            kw: "intelligent / neither / language",
+            routeNote: "関係詞を使わず、前半で「チンパンジーとボノボは高い知性を持っている」と述べ、逆接の but の後に「どちらも言語を使えない」を続ける重文にする",
+            hint: "A and B are highly intelligent, but + 「それらのどちらも〜ない」 + can use language",
+            kw: "and / but / them",
             parts: [
               { pre: "", target: "Chimpanzees and bonobos are highly intelligent", post: "," },
               { pre: "but ", target: "neither of them can use language", post: "." }
@@ -1503,8 +1566,9 @@
             label: "解答",
             raw: "I have been thinking for a long time about [of] taking you out for [taking you out to eat] a typical [traditional] Japanese meal [(some) typical [traditional] Japanese food] (that / which) you probably have [have probably] never [not] eaten before.",
             tpl: "I have been thinking for a long time {{about|of}} {{taking you out for|taking you out to eat}} {{a typical Japanese meal|a traditional Japanese meal|typical Japanese food|some typical Japanese food|traditional Japanese food|some traditional Japanese food}} {{|that|which}} you {{probably have|have probably}} {{never|not}} eaten before.",
-            hint: "現在完了進行形 + take O out for ~ + 目的格関係代名詞",
-            kw: "thinking / typical / before",
+            routeNote: "現在完了進行形（長い間ずっと考えていた：for a long time）を用い、「君を外食に連れて行くこと（take O out ~）」＋「おそらく以前に食べたことがない（before）」で表す",
+            hint: "I have been thinking for a long time + 前置詞 + 動名詞句 + 日本的な食事 + 関係詞節(probably ~ eaten before)",
+            kw: "long / out / before",
             parts: [
               { pre: "I ", target: "have been thinking for a long time about taking you out for a typical Japanese meal you probably have never eaten before", post: "." }
             ]
@@ -1513,8 +1577,9 @@
             label: "別解1",
             raw: "I have always wanted to take you to a Japanese-style restaurant and buy you food [cuisine / a meal] (that / which) you probably have not tried yet.",
             tpl: "I have always wanted to take you to a Japanese-style restaurant and buy you {{food|cuisine|a meal}} {{|that|which}} you probably have not tried yet.",
-            hint: "Japanese-style restaurant + buy you food (that) you ~ yet",
-            kw: "always / restaurant / tried",
+            routeNote: "「ずっと〜したいと思っていた（always）」を用い、「和風レストランに連れて行って、おそらくまだ試したことがない料理をごちそうする（buy）」と2動詞を and でつなぐ",
+            hint: "I have always wanted to take you to a Japanese-style restaurant and buy you + 名詞 + 関係詞節(~ tried yet)",
+            kw: "always / buy / yet",
             parts: [
               { pre: "I ", target: "have always wanted to take you to a Japanese-style restaurant and buy you food you probably have not tried yet", post: "." }
             ]
@@ -1523,8 +1588,9 @@
             label: "別解2",
             raw: "I have always wanted to take you to a restaurant where you can eat traditional Japanese food (that / which) you might [may] not have eaten [tried] before [yet].",
             tpl: "I have always wanted to take you to a restaurant where you can eat traditional Japanese food {{|that|which}} you {{might|may}} not have {{eaten|tried}} {{before|yet}}.",
-            hint: "関係副詞 where + 助動詞完了形 might not have p.p.",
-            kw: "where / traditional / might",
+            routeNote: "「ずっとあなたをレストランに連れて行きたいと思っていた」とし、レストランを関係副詞節（そこで伝統的な日本食を食べられる）で修飾し、文末は助動詞＋完了形にする",
+            hint: "I have always wanted to take you to a restaurant + 関係副詞 + you can eat traditional Japanese food + 関係詞節(助動詞 + not have p.p.)",
+            kw: "always / restaurant / eat",
             parts: [
               { pre: "I ", target: "have always wanted to take you to a restaurant where you can eat traditional Japanese food you might not have eaten before", post: "." }
             ]
@@ -1533,8 +1599,9 @@
             label: "別解3",
             raw: "I have always wanted to take you to a restaurant that [which] serves [offers] typical Japanese meals (that / which) you might [may] not have eaten [tried] before [yet].",
             tpl: "I have always wanted to take you to a restaurant {{that|which}} {{serves|offers}} typical Japanese meals {{|that|which}} you {{might|may}} not have {{eaten|tried}} {{before|yet}}.",
-            hint: "関係代名詞 that serves + might not have eaten before",
-            kw: "serve / typical / might",
+            routeNote: "「ずっとあなたをレストランに連れて行きたいと思っていた」とし、レストランを主格の関係代名詞節（典型的な日本の食事＝meals を提供している）で修飾し、文末は助動詞＋完了形にする",
+            hint: "I have always wanted to take you to a restaurant + 主格関係代名詞 + 動詞(提供する) + typical Japanese meals + 関係詞節(助動詞 + not have p.p.)",
+            kw: "always / restaurant / meals",
             parts: [
               { pre: "I ", target: "have always wanted to take you to a restaurant that serves typical Japanese meals you might not have eaten before", post: "." }
             ]
@@ -1543,8 +1610,9 @@
             label: "別解4",
             raw: "I have long wanted to eat something traditionally Japanese with you that I think you have never eaten before.",
             tpl: "I have long wanted to eat something traditionally Japanese with you that I think you have never eaten before.",
-            hint: "連鎖関係代名詞 that I think you have never eaten before",
-            kw: "traditionally / think / before",
+            routeNote: "副詞 long（have long wanted to）と「何か伝統的に日本的なもの（something ＋副詞＋形容詞）」を用い、後半に連鎖関係代名詞（I think を挿入）を置く",
+            hint: "I have long wanted to eat something + 副詞 + Japanese with you + 関係代名詞 + I think + 現在完了",
+            kw: "long / something / think",
             parts: [
               { pre: "I ", target: "have long wanted to eat something traditionally Japanese with you that I think you have never eaten before", post: "." }
             ]
@@ -1564,8 +1632,9 @@
             label: "解答",
             raw: "In ancient times, a large part of Japan, which has [gets] a lot of rain, must have been covered with [by] forests [forest].",
             tpl: "In ancient times, a large part of Japan, which {{has|gets}} a lot of rain, must have been covered {{with|by}} {{forests|forest}}.",
-            hint: "非制限用法 which + must have been p.p.",
-            kw: "ancient / which / must",
+            routeNote: "「大昔（ancient）」から始め、「日本の大部分（a large part of Japan）」に非制限用法の関係詞節（雨が多い）を挿入し、助動詞完了形で「覆われていたに違いない」と結ぶ",
+            hint: "In ancient times, a large part of Japan, 非制限用法関係詞節, 助動詞完了受動態",
+            kw: "ancient / part / rain",
             parts: [
               { pre: "", target: "In ancient times", post: "," },
               { pre: "", target: "a large part of Japan", post: "," },
@@ -1577,8 +1646,9 @@
             label: "別解1",
             raw: "A long time ago, most of Japan's land was surely covered with forests, because it rains a lot in Japan.",
             tpl: "A long time ago, most of Japan's land was surely covered with forests, because it rains a lot in Japan.",
-            hint: "surely covered with forests, because節",
-            kw: "ago / surely / because",
+            routeNote: "「ずっと昔（ago）」から始め、確信の副詞（surely）＋過去受動態を主節にし、後半に理由節（日本ではたくさん雨が降るので）を置く",
+            hint: "A long time ago, most of Japan's land was surely + 受動態, 理由の接続詞節(it rains ~)",
+            kw: "ago / land / surely",
             parts: [
               { pre: "", target: "A long time ago", post: "," },
               { pre: "", target: "most of Japan's land was surely covered with forests", post: "," },
@@ -1589,8 +1659,9 @@
             label: "別解2",
             raw: "Japan has a lot of rain, so it must have been mostly covered with forest in ancient times.",
             tpl: "Japan has a lot of rain, so it must have been mostly covered with forest in ancient times.",
-            hint: "等位接続詞 so + must have been mostly covered",
-            kw: "rain / mostly / ancient",
+            routeNote: "前半で「日本は雨が多い」と述べ、順接の so で「だから大昔はほとんど（mostly）森林に覆われていたに違いない」とつなぐ重文にする",
+            hint: "Japan has a lot of rain, so it + 助動詞完了受動態(mostly) + in ancient times",
+            kw: "so / mostly / ancient",
             parts: [
               { pre: "", target: "Japan has a lot of rain", post: "," },
               { pre: "so ", target: "it must have been mostly covered with forest in ancient times", post: "." }
@@ -1609,8 +1680,9 @@
             label: "解答",
             raw: "Yokohama, which used to be known as a gateway to the world, (is the city that [which]) has the second largest population in Japan now.",
             tpl: "Yokohama, which used to be known as a gateway to the world, {{|is the city that|is the city which}} has the second largest population in Japan now.",
-            hint: "非制限用法 which used to be known as ~ + second largest population",
-            kw: "gateway / second / population",
+            routeNote: "Yokohama を主語にし、非制限用法の関係詞節内で過去の習慣・状態の助動詞表現（2語）を用い、主節は動詞 have と文末の now で結ぶ",
+            hint: "Yokohama, 非制限用法関係詞節(かつて〜として知られていた), has the second largest population in Japan now",
+            kw: "Yokohama / have / now",
             parts: [
               { pre: "", target: "Yokohama", post: "," },
               { pre: "", target: "which used to be known as a gateway to the world", post: "," },
@@ -1621,8 +1693,9 @@
             label: "別解1",
             raw: "Yokohama, (which was) once known as a gateway to the world, is now the second most populated city in Japan [the second most populous city in Japan / the second largest city in Japan in terms of population].",
             tpl: "Yokohama, {{|which was}} once known as a gateway to the world, is now {{the second most populated city in Japan|the second most populous city in Japan|the second largest city in Japan in terms of population}}.",
-            hint: "分詞構文/非制限用法 once known as ~ + second most populated city",
-            kw: "once / gateway / populated",
+            routeNote: "Yokohama を主語にし、副詞 once を含む挿入表現のあと、「is now ＋ 日本で2番目に人口の多い都市（city）」の形で結ぶ",
+            hint: "Yokohama, (which was) once known as ~, is now + 「日本で2番目に人口が多い都市」",
+            kw: "Yokohama / once / city",
             parts: [
               { pre: "", target: "Yokohama", post: "," },
               { pre: "", target: "once known as a gateway to the world", post: "," },
@@ -1633,8 +1706,9 @@
             label: "別解2",
             raw: "The population of Yokohama, (which was) formerly known as a gateway to the world, is now the second largest in Japan.",
             tpl: "The population of Yokohama, {{|which was}} formerly known as a gateway to the world, is now the second largest in Japan.",
-            hint: "The population of Yokohama を主語にした構文",
-            kw: "population / formerly / largest",
+            routeNote: "「横浜の人口は（The population of Yokohama）」を主語にし、副詞 formerly（かつて）を用いた挿入表現に続けて「今では日本で2番目に大きい」と結ぶ",
+            hint: "The population of Yokohama, (which was) formerly known as ~, is now the second largest in Japan",
+            kw: "formerly / largest",
             parts: [
               { pre: "The population of Yokohama", target: "", post: "," },
               { pre: "", target: "formerly known as a gateway to the world", post: "," },
@@ -1645,8 +1719,9 @@
             label: "別解3",
             raw: "Yokohama was once known as a gateway to the world, and its population is now the second largest in Japan.",
             tpl: "Yokohama was once known as a gateway to the world, and its population is now the second largest in Japan.",
-            hint: "等位接続詞 and で2文をつなぐ構文",
-            kw: "once / gateway / population",
+            routeNote: "関係詞や分詞の挿入を使わず、等位接続詞 and で2つの節（前半主語 Yokohama・後半主語 its population）をつなぐ重文にする",
+            hint: "Yokohama was once known as ~, and its population is now the second largest in Japan",
+            kw: "once / and / its",
             parts: [
               { pre: "", target: "Yokohama was once known as a gateway to the world", post: "," },
               { pre: "and ", target: "its population is now the second largest in Japan", post: "." }
@@ -1656,8 +1731,9 @@
             label: "別解4",
             raw: "The city of Yokohama, once known as a gateway to the world, now has the second largest population in Japan.",
             tpl: "The city of Yokohama, once known as a gateway to the world, now has the second largest population in Japan.",
-            hint: "The city of Yokohama + 分詞句 once known as ~",
-            kw: "city / once / population",
+            routeNote: "「横浜市は（The city of Yokohama）」を主語にし、関係詞なしの過去分詞句（once known ~）を挿入して「今では2番目に大きい人口を有している（now has）」と結ぶ",
+            hint: "The city of Yokohama, once known as ~, now has the second largest population in Japan",
+            kw: "city / once / have",
             parts: [
               { pre: "", target: "The city of Yokohama", post: "," },
               { pre: "", target: "once known as a gateway to the world", post: "," },
@@ -1677,8 +1753,9 @@
             label: "解答",
             raw: "My father, who used to work [once worked] for a foreign company, always tells [is always telling] me to learn another language in addition to [besides / as well as / on top of] English.",
             tpl: "My father, who {{used to work|once worked}} for a foreign company, {{always tells|is always telling}} me to learn another language {{in addition to|besides|as well as|on top of}} English.",
-            hint: "非制限用法 who used to work ~ + tell O to do + in addition to",
-            kw: "used to / foreign / addition",
+            routeNote: "My father の直後に非制限用法の関係詞節（外資系企業で働いていた）を挿入し、主節は「tell + 人 + to不定詞」＋「英語に加えて」の形で結ぶ",
+            hint: "My father, 非制限用法関係詞節(主格), always tells[is always telling] me to learn another language + 「〜に加えて」 + English",
+            kw: "father / me / learn",
             parts: [
               { pre: "My father", target: "", post: "," },
               { pre: "who ", target: "used to work for a foreign company", post: "," },
@@ -1689,8 +1766,9 @@
             label: "別解1",
             raw: "My father is always telling me that I should learn another language [another foreign language] as well as English, perhaps because he used to work for a foreign company [he used to be an employee of a foreign company].",
             tpl: "My father is always telling me that I should learn {{another language|another foreign language}} as well as English, perhaps because {{he used to work for a foreign company|he used to be an employee of a foreign company}}.",
-            hint: "is always telling me that ~, perhaps because ~",
-            kw: "always / as well as / perhaps",
+            routeNote: "先に進行形（いつも言っている）＋ that節（should を使用）で「英語と同様にもう1つ言語を学ぶべきだ」と述べ、後半に「たぶん昔〜で働いていたからだろう」と理由節を添える",
+            hint: "My father is always telling me that I should learn ~ + 「〜と同様に」 + English, perhaps because + 過去の勤務経験",
+            kw: "should / perhaps / because",
             parts: [
               { pre: "My father ", target: "is always telling me that I should learn another language as well as English", post: "," },
               { pre: "perhaps because ", target: "he used to work for a foreign company", post: "." }
@@ -1700,8 +1778,9 @@
             label: "別解2",
             raw: "My father, having worked for a foreign company, is always telling me that I should learn another language, not only English.",
             tpl: "My father, having worked for a foreign company, is always telling me that I should learn another language, not only English.",
-            hint: "完了分詞構文 having worked ~ の挿入",
-            kw: "having / foreign / not only",
+            routeNote: "My father の直後に完了形の分詞構文（外資系企業で働いた経験があるので）をコンマで挿入し、文末を「英語だけでなく」の3語で結ぶ",
+            hint: "My father, 完了分詞構文(having + p.p. ~), is always telling me that I should learn another language, 「英語だけでなく」",
+            kw: "father / should / only",
             parts: [
               { pre: "My father", target: "", post: "," },
               { pre: "", target: "having worked for a foreign company", post: "," },
@@ -1722,8 +1801,9 @@
             label: "解答",
             raw: "While I was (living) in London studying medicine, I often visited historic buildings (that were) associated with great artists who had lived there [in that city].",
             tpl: "While I was {{|living}} in London studying medicine, I often visited historic buildings {{|that were}} associated with great artists who had lived {{there|in that city}}.",
-            hint: "be associated with ~ + 過去完了 had lived there",
-            kw: "medicine / historic / associated",
+            routeNote: "接続詞 While の節内で分詞構文「医学を勉強しながら（medicine を使用）」を用い、後半は過去分詞（または関係詞＋受動態）で「偉大な芸術家ゆかりの」と修飾する",
+            hint: "While I was (living) in London + 分詞句(medicine), I often visited historic buildings + 「〜ゆかりの」 + great artists + 関係詞節(過去完了)",
+            kw: "While / medicine / historic",
             parts: [
               { pre: "While ", target: "I was in London studying medicine", post: "," },
               { pre: "I ", target: "often visited historic buildings associated with great artists who had lived there", post: "." }
@@ -1733,8 +1813,9 @@
             label: "別解1",
             raw: "While I was (living) in London as a medical student, I often visited historic buildings that [which] had something to do with great artists who had lived there [in that city].",
             tpl: "While I was {{|living}} in London as a medical student, I often visited historic buildings {{that|which}} had something to do with great artists who had lived {{there|in that city}}.",
-            hint: "as a medical student + have something to do with ~",
-            kw: "medical / something / artists",
+            routeNote: "While節では「医学生として」を用い、建造物を修飾する関係詞節の中で「〜と関係がある（have ... to do with の熟語）」を用いて表す",
+            hint: "While I was (living) in London as a medical student, I often visited historic buildings + 関係代名詞 + 「〜と関係があった」 + great artists + 関係詞節(過去完了)",
+            kw: "While / medical / student",
             parts: [
               { pre: "While ", target: "I was in London as a medical student", post: "," },
               { pre: "I ", target: "often visited historic buildings that had something to do with great artists who had lived there", post: "." }
@@ -1744,8 +1825,9 @@
             label: "別解2",
             raw: "During my time in London as a medical student, I often visited historic buildings associated with great artists who had lived there.",
             tpl: "During my time in London as a medical student, I often visited historic buildings associated with great artists who had lived there.",
-            hint: "During my time in London ~ + 過去分詞 associated with",
-            kw: "During / medical / associated",
+            routeNote: "文頭を接続詞節ではなく前置詞句「医学生としてのロンドン滞在中に（my time を使用）」で始め、後半は過去分詞で「〜ゆかりの」と修飾する",
+            hint: "前置詞 + my time in London as a medical student, I often visited historic buildings + 過去分詞句 + 関係詞節(過去完了)",
+            kw: "time / medical / there",
             parts: [
               { pre: "", target: "During my time in London as a medical student", post: "," },
               { pre: "I ", target: "often visited historic buildings associated with great artists who had lived there", post: "." }
@@ -1764,8 +1846,9 @@
             label: "解答",
             raw: "Yesterday(,) I was exhausted [very tired] after [from] (doing) (my) club activities and I fell asleep on the train while reading. I almost missed [nearly missed / almost went past] my station [my stop], but a friend from (the same) junior high school who happened to be on the same train woke me (up).",
             tpl: "Yesterday{{|,}} I was {{exhausted|very tired}} {{after|from}} {{|doing}} {{|my}} club activities and I fell asleep on the train while reading. I {{almost missed|nearly missed|almost went past}} {{my station|my stop}}, but a friend from {{|the same}} junior high school who happened to be on the same train woke me {{|up}}.",
-            hint: "exhausted after club activities + almost missed + happened to be on the same train",
-            kw: "exhausted / miss / happen",
+            routeNote: "2文構成。1文目は Yesterday から始め and で「部活（activities）で疲れ果てていて読書中に眠った（while ＋分詞）」をつなぎ、2文目は「危うく駅を逃しそうになったが、たまたま〜していた友人が起こしてくれた」とする",
+            hint: "Yesterday(,) I was 形容詞 ~ club activities and I fell asleep on the train while reading. I + 「危うく逃しそうになった」 + my station[stop], but a friend ~ + 関係詞節 + woke me (up).",
+            kw: "activities / and / but",
             parts: [
               { pre: "", target: "Yesterday I was exhausted after club activities and I fell asleep on the train while reading", post: "." },
               { pre: "I ", target: "almost missed my station", post: "," },
@@ -1776,8 +1859,9 @@
             label: "別解1",
             raw: "I was so tired after (my) club practice [after (my) sports practice] yesterday that I went to sleep while I was reading on the train. I was about to miss my stop, but a friend from junior high school who happened to be on the same train [take the same train] woke me up.",
             tpl: "I was so tired {{after club practice|after my club practice|after sports practice|after my sports practice}} yesterday that I went to sleep while I was reading on the train. I was about to miss my stop, but a friend from junior high school who happened to {{be on the same train|take the same train}} woke me up.",
-            hint: "so ~ that 構文 + be about to miss my stop + happened to ~",
-            kw: "so / about / happen",
+            routeNote: "2文構成。1文目は I を主語に「so ~ yesterday that ...」構文（「練習＝practice」「眠った＝went to sleep」、while節は過去進行形）を用い、2文目は「もう少しで降りる駅（stop）を逃すところだった」で表す",
+            hint: "I was so tired after ~ practice yesterday that I went to sleep while + 過去進行形. I + 「まさに〜するところだった」 + miss my stop, but a friend ~ + 関係詞節 + woke me up.",
+            kw: "practice / sleep / stop",
             parts: [
               { pre: "I ", target: "was so tired after club practice yesterday that I went to sleep while I was reading on the train", post: "." },
               { pre: "I ", target: "was about to miss my stop", post: "," },
@@ -1788,8 +1872,9 @@
             label: "別解2",
             raw: "Yesterday I fell asleep while reading on the train, because I was exhausted from club activities. I managed to get off at my station, because I was woken up by an old friend from junior high school who happened to be on the same train.",
             tpl: "Yesterday I fell asleep while reading on the train, because I was exhausted from club activities. I managed to get off at my station, because I was woken up by an old friend from junior high school who happened to be on the same train.",
-            hint: "2文とも理由 because節 + managed to get off + was woken up by",
-            kw: "exhausted / manage / woken",
+            routeNote: "2文とも「結果, because 原因」の語順にする。1文目は「眠ってしまった、なぜなら部活で疲れ果てていたから」、2文目は「なんとか自分の駅で降りられた、なぜなら旧友（old friend）に起こされた（受動態）から」と表す",
+            hint: "Yesterday I fell asleep while reading on the train, because I was ~ from club activities. I + 「なんとか〜できた」 + get off at my station, because I + 受動態 + by an old friend ~.",
+            kw: "because / station / old",
             parts: [
               { pre: "", target: "Yesterday I fell asleep while reading on the train", post: "," },
               { pre: "because ", target: "I was exhausted from club activities", post: "." },
@@ -1801,8 +1886,9 @@
             label: "別解3",
             raw: "Yesterday I was so tired after club activities that I fell asleep on the train while reading [while [when] I was reading on the train I fell asleep]. I was so sound asleep that I almost missed my station, but thanks to the friend from junior high school, who took the same train by chance, I woke up and got off at my stop [was able to get off the train / managed to get off the train / did not miss my station].",
             tpl: "Yesterday I was so tired after club activities that {{I fell asleep on the train while reading|while I was reading on the train I fell asleep|when I was reading on the train I fell asleep}}. I was so sound asleep that I almost missed my station, but thanks to the friend from junior high school, who took the same train by chance, I woke up and {{got off at my stop|was able to get off the train|managed to get off the train|did not miss my station}}.",
-            hint: "sound asleep + thanks to ~, who took the same train by chance, ~",
-            kw: "sound / thanks / chance",
+            routeNote: "2文とも so ~ that 構文を使用。2文目は「あまりにぐっすり眠っていたので危うく駅を乗り過ごしそうになったが、偶然同じ電車に乗った（took）友人のおかげで（非制限用法の挿入）、目が覚めて降りられた」と表す",
+            hint: "Yesterday I was so tired after club activities that ~. I was so + 「ぐっすり眠って」 + that I almost missed my station, but + 「〜のおかげで」 + the friend ~, who took the same train + 「偶然に」, I woke up and ~.",
+            kw: "activities / almost / took",
             parts: [
               { pre: "", target: "Yesterday I was so tired after club activities that I fell asleep on the train while reading", post: "." },
               { pre: "I ", target: "was so sound asleep that I almost missed my station", post: "," },
@@ -2212,7 +2298,13 @@
         wake: ['wake', 'woke', 'woken', 'waking', 'wakes'],
         meet: ['meet', 'met', 'meeting', 'meets'],
         eat: ['eat', 'ate', 'eaten', 'eating', 'eats'],
-        try: ['try', 'tried', 'trying', 'tries']
+        try: ['try', 'tried', 'trying', 'tries'],
+        use: ['use', 'uses', 'used', 'using'],
+        do: ['do', 'does', 'did', 'done', 'doing'],
+        sleep: ['sleep', 'slept', 'sleeping', 'sleeps', 'asleep'],
+        study: ['study', 'studies', 'studied', 'studying'],
+        talk: ['talk', 'talks', 'talked', 'talking'],
+        can: ['can', 'cannot']
       };
 
       for (const req of reqList) {
@@ -2557,6 +2649,10 @@
               </div>
             </div>
 
+            <div class="mt-2.5 bg-white border border-indigo-100 rounded-lg px-3 py-2 text-xs text-slate-700 leading-relaxed">
+              <span class="font-bold text-indigo-800">ルート条件:</span> ${ans.routeNote}
+            </div>
+
             <!-- Hidden Progressive Hint Panels -->
             <div id="chunk-hint-syntax" class="hidden mt-3 pt-2.5 border-t border-indigo-100 text-xs text-indigo-950">
               <span class="font-bold">構文のポイント:</span> ${ans.hint} ／ <span class="font-mono">${wordCountSummary}</span>
@@ -2782,16 +2878,23 @@
               return `
                 <div class="p-4 rounded-xl border ${isDone ? 'border-emerald-300 bg-emerald-50/20' : 'border-slate-200 bg-white'} shadow-2xs">
                   <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
                       <span class="px-2.5 py-0.5 rounded text-xs font-bold ${isDone ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-white'}">
                         ${ans.label} ${isDone ? '✓' : ''}
                       </span>
-                      <span class="text-xs text-slate-600 font-medium">${ans.hint}</span>
+                      <span class="text-xs font-mono font-bold bg-indigo-50 text-indigo-900 px-2 py-0.5 rounded border border-indigo-200">【 ${ans.kw} 】</span>
                     </div>
                     <div class="flex items-center gap-2">
-                      <span class="text-[11px] font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded">出だし: "${firstTwoWords}..."</span>
+                      <button onclick="toggleFullHint(${idx})" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1 rounded-lg font-semibold transition">💡 ヒント</button>
                       <button onclick="showSingleFullAnswer(${idx})" class="text-xs text-indigo-600 hover:underline font-medium">解答を見る</button>
                     </div>
+                  </div>
+                  <p class="text-xs text-slate-700 mb-2 leading-relaxed">
+                    <span class="font-bold text-indigo-700">条件:</span> ${ans.routeNote}
+                  </p>
+                  <div id="full-hint-${idx}" class="hidden mb-2.5 p-2.5 bg-indigo-50/60 border border-indigo-100 rounded-lg text-xs text-indigo-950 flex flex-wrap items-center justify-between gap-2">
+                    <span><span class="font-bold">構文骨組み:</span> ${ans.hint}</span>
+                    <span class="font-mono bg-white px-2 py-0.5 rounded border border-indigo-200">出だし: "${firstTwoWords}..."</span>
                   </div>
                   <div class="flex gap-2">
                     <input id="full-input-${idx}" type="text" placeholder="${ans.label}の英文を全文入力..." ${INPUT_ATTRS}
@@ -2811,6 +2914,11 @@
 
         ${renderQuestionNavFooter(q)}
       `;
+    }
+
+    function toggleFullHint(idx) {
+      const el = document.getElementById(`full-hint-${idx}`);
+      if (el) el.classList.toggle('hidden');
     }
 
     function gradeSingleFullAnswer(idx) {
@@ -3286,9 +3394,12 @@
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                       <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-0.5 rounded">${ans.label}</span>
-                      <span class="text-xs font-mono bg-indigo-50 text-indigo-800 px-2 py-0.5 rounded border border-indigo-100">【 ${ans.kw} 】</span>
+                      <span class="text-xs font-mono font-bold bg-indigo-50 text-indigo-800 px-2 py-0.5 rounded border border-indigo-100">【 ${ans.kw} 】</span>
                     </div>
                     <span class="text-xs text-slate-500">${ans.hint}</span>
+                  </div>
+                  <div class="text-xs text-slate-600 bg-slate-50 border border-slate-100 rounded px-2.5 py-1.5">
+                    <span class="font-bold text-slate-700">ルート条件:</span> ${ans.routeNote}
                   </div>
                   <div class="font-mono text-sm md:text-base leading-relaxed text-slate-800 pt-1">
                     ${formatTextbookRaw(ans.raw, true)}
@@ -3563,9 +3674,12 @@
                       <span class="text-[11px] font-mono text-slate-400">Ch.${q.chapter} ${q.section} ${q.num}</span>
                     </div>
                     <p class="text-sm md:text-base font-bold text-slate-800 mb-2">${q.jp}</p>
-                    <div class="mb-3">
+                    <div class="mb-3 flex flex-wrap items-center gap-2">
                       <span class="inline-block font-mono text-xs md:text-sm font-bold bg-indigo-50 text-indigo-900 border border-indigo-200 px-2.5 py-0.5 rounded">
                         【 ${kw} 】
+                      </span>
+                      <span class="text-xs text-slate-600 bg-slate-50 border border-slate-200 px-2.5 py-1 rounded">
+                        <span class="font-bold text-indigo-700">条件:</span> ${targetAns.routeNote}
                       </span>
                     </div>
 
